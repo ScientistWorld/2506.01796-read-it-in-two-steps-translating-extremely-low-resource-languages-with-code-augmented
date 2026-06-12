@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "Smoke test: run the released ZhuangRules rule-application prompts on 8 examples with Qwen2.5-1.5B for no-rule, text-rule, and code-rule settings, then write scores.json."
