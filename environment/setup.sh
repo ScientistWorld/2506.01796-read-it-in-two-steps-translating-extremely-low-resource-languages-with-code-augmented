@@ -16,4 +16,21 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch==2.5.1 \
+  --index-url https://download.pytorch.org/whl/cu121
+
+uv pip install --system \
+  "transformers>=4.45,<5" \
+  accelerate \
+  safetensors \
+  sentencepiece \
+  protobuf \
+  tqdm \
+  numpy \
+  sacrebleu \
+  rank-bm25 \
+  jieba \
+  tiktoken \
+  huggingface-hub \
+  pyzipper

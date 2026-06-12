@@ -17,4 +17,20 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+MODEL_PATH="${MODEL_PATH:-/home/user/checkpoints/Qwen2.5-1.5B-Instruct}"
+LIMIT="${LIMIT:-0}"
+OUTPUTS_DIR="${OUTPUTS_DIR:-outputs}"
+
+mkdir -p "$OUTPUTS_DIR"
+
+for direction in za2zh zh2za; do
+  python method/run_application.py \
+    --model-path "$MODEL_PATH" \
+    --direction "$direction" \
+    --condition no_rule \
+    --num-parallel-sent 0 \
+    --limit "$LIMIT" \
+    --output-path "$OUTPUTS_DIR/${direction}_no_rule.jsonl"
+done
+
+bash scripts/evaluate.sh "$OUTPUTS_DIR"

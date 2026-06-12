@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Evaluate ZhuangRules output JSONL files and write scoring/scores.json."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+from sacrebleu.metrics import BLEU, CHRF
+
+
+METHOD_MAP = {
+    "no_rule": "no_rule",
+    "text_rule": "gold_text_rule",
+    "code_rule": "gold_code_rule",
+}
+
+
+def has_english_char(text: str) -> bool:
+    return any(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in text)
+
+
+def has_chinese_char(text: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in text)
+
+
+def post_process(text: str, lang: str) -> str:
+    text = text.strip()
+    if not text:
+        return text
+    if lang == "za":
+        text = (
+            text.replace("’", "'")
+            .replace("‘", "'")
+            .replace("。", ".")
+            .replace('"', "")
+            .strip()
+        )
+        for marker in ["# target_sentence = ", "# final_results = ", "# final_translation = "]:
+            if marker in text:
+                text = text.split(marker, 1)[1].split("\n", 1)[0].strip()
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        if lines:
+            text = lines[0]
+        match = re.search(r"[A-Za-z][A-Za-z0-9' =.-]*", text)
+        if match and has_english_char(match.group(0)):
+            text = match.group(0).strip()
+    elif lang == "zh":
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        if lines:
+            text = lines[0]
+        if "：" in text:
+            tail = text.rsplit("：", 1)[-1].strip()
+            if has_chinese_char(tail):
+                text = tail
+    if text.endswith(".") or text.endswith("。"):
+        text = text[:-1]
+    return text.strip()
+
+
+def score_file(path: Path, lang: str) -> dict[str, float]:
+    bleu = BLEU(lowercase=True, tokenize="zh" if lang == "zh" else None, effective_order=True)
+    chrfpp = CHRF(word_order=2, lowercase=True)
+
+    by_rule: dict[str, list[dict]] = defaultdict(list)
+    prompt_tokens = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        item = json.loads(line)
+        rule_id = item["id"].split("-")[1]
+        item["gold"] = post_process(item["gold"], lang)
+        item["pred"] = post_process(item["pred"], lang)
+        by_rule[rule_id].append(item)
+        prompt_tokens.append(len(item.get("prompt", "").split()))
+
+    per_rule_bleu = []
+    per_rule_chrf = []
+    for items in by_rule.values():
+        refs = [[item["gold"] for item in items]]
+        preds = [item["pred"] for item in items]
+        per_rule_bleu.append(bleu.corpus_score(preds, refs).score)
+        per_rule_chrf.append(chrfpp.corpus_score(preds, refs).score)
+
+    mean = lambda values: sum(values) / len(values) if values else 0.0
+    return {
+        "bleu": round(float(mean(per_rule_bleu)), 4),
+        "chrf++": round(float(mean(per_rule_chrf)), 4),
+        "avg_prompt_tokens": round(float(mean(prompt_tokens)), 4),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--outputs-dir", default="outputs")
+    parser.add_argument("--scores-path", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    outputs_dir = Path(args.outputs_dir)
+    scores: dict[str, dict] = {"experiments": {}}
+    for direction, lang in [("za2zh", "zh"), ("zh2za", "za")]:
+        exp_name = f"rule_application_{direction}"
+        results = {}
+        for condition, method_name in METHOD_MAP.items():
+            path = outputs_dir / f"{direction}_{condition}.jsonl"
+            if path.exists():
+                results[method_name] = score_file(path, lang)
+        if results:
+            scores["experiments"][exp_name] = {"results": results}
+
+    scores_path = Path(args.scores_path)
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    scores_path.write_text(json.dumps(scores, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(scores, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

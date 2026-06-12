@@ -15,7 +15,11 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-12 04:42] - none
+- Read the paper and identified ZHUANGRULES, code-form grammar rules,
+  rule-by-rule retrieval, and rule application as the core components.
+- Cloned the authors' released repository and extracted the released dataset.
+- Added wrappers, scripts, and scoring references for an initial smoke job.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; first compute job is being submitted.

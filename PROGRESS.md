@@ -2,36 +2,39 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified the core two-step method: rule retrieval plus
+  rule application with code-form grammar rules.
+- Cloned the authors' released `Infinite-set/ZhuangRules` code into
+  `method/ZhuangRules`.
+- Extracted the released ZHUANGRULES data into `data/zhuangrules_release`.
+- Added a rule-application wrapper that uses the authors' prompt builders and a
+  local causal LM.
+- Added an evaluator that reads method outputs and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No completed compute job yet. The first submitted job is a smoke test on 8
+  examples using Qwen2.5-1.5B-Instruct.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the smoke job and inspect outputs.
+- If it succeeds, expand to a larger subset and then full ZHUANGRULES
+  rule-application evaluation.
+- Add reusable evaluation for rule-by-rule retrieval outputs.
+- Run a larger model if Qwen2.5-1.5B is too weak to demonstrate the code-rule
+  benefit.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The upstream `data.zip` uses AES encryption, which default `unzip` cannot
+  extract. The workspace uses `pyzipper`, declared in `environment/setup.sh`.
+- The paper uses 7B/70B/72B LLMs. The initial smoke job uses the locally
+  available Qwen2.5-1.5B checkpoint only to verify the pipeline.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Model scale for first job: the paper reports Qwen2.5-7B/72B and
+  Llama-3.1-70B. The first smoke job uses Qwen2.5-1.5B-Instruct because it is
+  already available locally and is sufficient to test the exact prompt-based
+  procedure. This is a scale deviation, not an algorithm replacement.

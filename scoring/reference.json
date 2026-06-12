@@ -1,0 +1,60 @@
+{
+  "experiments": {
+    "rule_retrieval_za2zh": {
+      "description": "ZhuangRules rule retrieval for Zhuang-to-Chinese translation (paper Table 1).",
+      "weight": 0.25,
+      "primary_metric": "recall",
+      "metrics": {
+        "recall": {"higher_is_better": true, "coefficient": 1.0},
+        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "full_book_qwen72b": {"type": "baseline", "recall": 52.8, "avg_retrieved_rules": 1.8},
+        "rule_by_rule_text_qwen72b": {"type": "baseline", "recall": 89.4, "avg_retrieved_rules": 4.1},
+        "rule_by_rule_code_qwen72b": {"type": "proposed", "recall": 89.6, "avg_retrieved_rules": 3.9}
+      }
+    },
+    "rule_retrieval_zh2za": {
+      "description": "ZhuangRules rule retrieval for Chinese-to-Zhuang translation (paper Table 1).",
+      "weight": 0.25,
+      "primary_metric": "recall",
+      "metrics": {
+        "recall": {"higher_is_better": true, "coefficient": 1.0},
+        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "full_book_qwen72b": {"type": "baseline", "recall": 49.4, "avg_retrieved_rules": 1.8},
+        "rule_by_rule_text_qwen72b": {"type": "baseline", "recall": 84.7, "avg_retrieved_rules": 4.4},
+        "rule_by_rule_code_qwen72b": {"type": "proposed", "recall": 87.1, "avg_retrieved_rules": 4.1}
+      }
+    },
+    "rule_application_za2zh": {
+      "description": "Gold-rule ZhuangRules translation from Zhuang to Chinese with Qwen2.5-72B (paper Table 2).",
+      "weight": 0.25,
+      "primary_metric": "chrf++",
+      "metrics": {
+        "bleu": {"higher_is_better": true, "coefficient": 0.5},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "no_rule": {"type": "baseline", "bleu": 31.2, "chrf++": 28.3},
+        "gold_text_rule": {"type": "baseline", "bleu": 51.4, "chrf++": 50.5},
+        "gold_code_rule": {"type": "proposed", "bleu": 63.3, "chrf++": 61.1}
+      }
+    },
+    "rule_application_zh2za": {
+      "description": "Gold-rule ZhuangRules translation from Chinese to Zhuang with Qwen2.5-72B (paper Table 2).",
+      "weight": 0.25,
+      "primary_metric": "chrf++",
+      "metrics": {
+        "bleu": {"higher_is_better": true, "coefficient": 0.5},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "no_rule": {"type": "baseline", "bleu": 22.1, "chrf++": 49.1},
+        "gold_text_rule": {"type": "baseline", "bleu": 51.8, "chrf++": 78.7},
+        "gold_code_rule": {"type": "proposed", "bleu": 69.3, "chrf++": 86.7}
+      }
+    }
+  }
+}
