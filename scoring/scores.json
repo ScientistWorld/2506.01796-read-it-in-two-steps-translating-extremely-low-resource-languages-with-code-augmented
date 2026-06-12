@@ -3,32 +3,32 @@
     "rule_application_za2zh": {
       "results": {
         "no_rule": {
-          "bleu": 34.2021,
-          "chrf++": 27.028
+          "bleu": 43.1892,
+          "chrf++": 41.628
         },
         "gold_text_rule": {
-          "bleu": 39.5929,
-          "chrf++": 35.6302
+          "bleu": 46.1667,
+          "chrf++": 44.2061
         },
         "gold_code_rule": {
-          "bleu": 44.7719,
-          "chrf++": 41.4062
+          "bleu": 47.7171,
+          "chrf++": 45.6939
         }
       }
     },
     "rule_application_zh2za": {
       "results": {
         "no_rule": {
-          "bleu": 24.9704,
-          "chrf++": 66.3939
+          "bleu": 40.3687,
+          "chrf++": 67.5019
         },
         "gold_text_rule": {
-          "bleu": 19.3067,
-          "chrf++": 64.2543
+          "bleu": 49.4821,
+          "chrf++": 74.686
         },
         "gold_code_rule": {
-          "bleu": 38.8849,
-          "chrf++": 80.6802
+          "bleu": 53.1842,
+          "chrf++": 76.268
         }
       }
     }

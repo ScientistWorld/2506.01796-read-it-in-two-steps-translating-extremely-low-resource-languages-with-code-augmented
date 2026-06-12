@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Smoke test: run the released ZhuangRules rule-application prompts on 8 examples with Qwen2.5-1.5B for no-rule, text-rule, and code-rule settings, then write scores.json."
+test: false
+milestone: method_runs
+notes: "Full rule-application reproduction: run all 608 ZHUANGRULES test examples with Qwen2.5-1.5B for no-rule, text-rule, and code-rule settings in both directions, then write scores.json."
