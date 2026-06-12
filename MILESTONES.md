@@ -31,4 +31,4 @@
   procedure to the full released rule-application test set.
 
 ## Stop Justification
-- Not stopped; full rule-application evaluation is being submitted next.
+- Completed at milestone `method_runs`.
