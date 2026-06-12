@@ -14,8 +14,8 @@ set -e
 cd /home/user
 
 MODEL_PATH="${MODEL_PATH:-/home/user/checkpoints/Qwen2.5-1.5B-Instruct}" \
-LIMIT=8 \
+LIMIT=0 \
 NUM_PARALLEL_SENT=2 \
-MAX_NEW_TOKENS=64 \
-OUTPUTS_DIR=outputs/smoke_qwen25_1p5b \
+MAX_NEW_TOKENS=96 \
+OUTPUTS_DIR=outputs/full_qwen25_1p5b \
 bash scripts/method.sh

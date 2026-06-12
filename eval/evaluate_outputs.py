@@ -66,14 +66,12 @@ def score_file(path: Path, lang: str) -> dict[str, float]:
     chrfpp = CHRF(word_order=2, lowercase=True)
 
     by_rule: dict[str, list[dict]] = defaultdict(list)
-    prompt_tokens = []
     for line in path.read_text(encoding="utf-8").splitlines():
         item = json.loads(line)
         rule_id = item["id"].split("-")[1]
         item["gold"] = post_process(item["gold"], lang)
         item["pred"] = post_process(item["pred"], lang)
         by_rule[rule_id].append(item)
-        prompt_tokens.append(len(item.get("prompt", "").split()))
 
     per_rule_bleu = []
     per_rule_chrf = []
@@ -87,7 +85,6 @@ def score_file(path: Path, lang: str) -> dict[str, float]:
     return {
         "bleu": round(float(mean(per_rule_bleu)), 4),
         "chrf++": round(float(mean(per_rule_chrf)), 4),
-        "avg_prompt_tokens": round(float(mean(prompt_tokens)), 4),
     }
 
 

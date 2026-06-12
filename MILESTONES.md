@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -21,5 +21,14 @@
 - Cloned the authors' released repository and extracted the released dataset.
 - Added wrappers, scripts, and scoring references for an initial smoke job.
 
+### [2026-06-12 04:59] - method_runs
+- The authors' rule-application prompt builders ran end-to-end through a local
+  causal LM on both Zhuang-to-Chinese and Chinese-to-Zhuang examples.
+- The smoke job produced method outputs and `scoring/scores.json` for no-rule,
+  text-rule, and code-rule conditions.
+- On the 8-example smoke slice, code-form rules outperformed the no-rule and
+  text-rule conditions in both directions, so the next job expands the same
+  procedure to the full released rule-application test set.
+
 ## Stop Justification
-- Not stopped; first compute job is being submitted.
+- Not stopped; full rule-application evaluation is being submitted next.
