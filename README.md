@@ -153,6 +153,31 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 </details>
 
+### Iteration 1: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.2h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 04:42] - none
+- Read the paper and identified ZHUANGRULES, code-form grammar rules,
+  rule-by-rule retrieval, and rule application as the core components.
+- Cloned the authors' released repository and extracted the released dataset.
+- Added wrappers, scripts, and scoring references for an initial smoke job.
+
+### [2026-06-12 04:59] - method_runs
+- The authors' rule-application prompt builders ran end-to-end through a local
+  causal LM on both Zhuang-to-Chinese and Chinese-to-Zhuang examples.
+- The smoke job produced method outputs and `scoring/scores.json` for no-rule,
+  text-rule, and code-rule conditions.
+- On the 8-example smoke slice, code-form rules outperformed the no-rule and
+  text-rule conditions in both directions, so the next job expands the same
+  procedure to the full released rule-application test set.
+
+</details>
+
 
 ---
 
@@ -161,4 +186,4 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 **Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `method_runs`.

@@ -8,7 +8,7 @@
   "reproduction": {
     "milestone": "method_runs",
     "status": "error",
-    "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 5:47 AM.",
+    "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Jun 18th, 2026 10:04 PM.",
     "scaffold": "codex",
     "model": "gpt-5.5",
     "profile": "gpt-5.5-medium",
@@ -18,9 +18,9 @@
     "current_iteration_gpu_hours_used": 0.201,
     "total_gpu_hours_used": 0.201,
     "current_iteration_cpu_hours_used": 0.201,
-    "total_cpu_hours_used": 0.201,
+    "total_cpu_hours_used": 0.402,
     "gpu_budget": 30,
-    "duration_sec": 3109.2,
+    "duration_sec": 4015.8,
     "cost_usd": null,
     "input_tokens": 5088024,
     "output_tokens": 27868,
@@ -30,16 +30,13 @@
     "total_input_tokens": 5088024,
     "num_turns": 126,
     "duration_api_ms": null,
-    "num_runs": 1,
+    "num_runs": 2,
     "iteration_count": 0,
     "workflow": "standard",
     "workflow_step": 0,
-    "total_gpu_jobs": 2,
+    "total_gpu_jobs": 4,
     "time_breakdown": {
-      "working": 845.6529266834259,
-      "building": 18.860532760620117,
-      "installing": 202.1580560207367,
-      "waiting": 1131.8781151771545
+      "working": 905.5225887298584
     }
   },
   "agents": [
@@ -83,6 +80,72 @@
         "shell": 103,
         "file_edit": 23
       },
+      "gpu_jobs": [
+        {
+          "run_id": "790596c2-23d",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-2",
+          "hive_job_id": "c5cad3ea",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 120.1,
+          "submitted_at": 1781239802.5084727,
+          "started_at": 1781240175.076396,
+          "completed_at": 1781240295.1392968
+        },
+        {
+          "run_id": "86d9d26b-c28",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-2",
+          "hive_job_id": "e0ae8690",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 602.7,
+          "submitted_at": 1781240551.6716774,
+          "started_at": 1781240595.4105804,
+          "completed_at": 1781241198.122322
+        }
+      ],
+      "progress_log": "### [2026-06-12 04:42] - none\n- Read the paper and identified ZHUANGRULES, code-form grammar rules,\n  rule-by-rule retrieval, and rule application as the core components.\n- Cloned the authors' released repository and extracted the released dataset.\n- Added wrappers, scripts, and scoring references for an initial smoke job.\n\n### [2026-06-12 04:59] - method_runs\n- The authors' rule-application prompt builders ran end-to-end through a local\n  causal LM on both Zhuang-to-Chinese and Chinese-to-Zhuang examples.\n- The smoke job produced method outputs and `scoring/scores.json` for no-rule,\n  text-rule, and code-rule conditions.\n- On the 8-example smoke slice, code-form rules outperformed the no-rule and\n  text-rule conditions in both directions, so the next job expands the same\n  procedure to the full released rule-application test set."
+    },
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1781572424.2263978,
+      "finished_at": 1781573330.8532887,
+      "duration_sec": 906.6,
+      "blocked_sec": 0.0,
+      "status": "error",
+      "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Jun 18th, 2026 10:04 PM.",
+      "milestone": "method_runs",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.201,
+      "total_gpu_hours_used": 0.201,
+      "cpu_hours_used": 0.201,
+      "time_breakdown": {
+        "working": 905.5225887298584
+      },
+      "cost_usd": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_input_tokens": 0,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 0,
+      "num_turns": 0,
+      "duration_api_ms": null,
+      "tool_uses": {},
       "gpu_jobs": [
         {
           "run_id": "790596c2-23d",
