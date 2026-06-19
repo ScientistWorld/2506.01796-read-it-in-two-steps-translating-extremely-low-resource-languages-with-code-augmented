@@ -9,7 +9,10 @@ if [ ! -s "$OUTPUTS_DIR/za2zh_code_rule.jsonl" ]; then
   LIMIT="${LIMIT_APP:-64}" OUTPUTS_DIR="$OUTPUTS_DIR" bash scripts/method.sh
 fi
 
-if [ ! -s "$OUTPUTS_DIR/retrieval_za2zh_code.jsonl" ]; then
+if [ ! -s "$OUTPUTS_DIR/retrieval_za2zh_text.jsonl" ] || \
+   [ ! -s "$OUTPUTS_DIR/retrieval_za2zh_code.jsonl" ] || \
+   [ ! -s "$OUTPUTS_DIR/retrieval_zh2za_text.jsonl" ] || \
+   [ ! -s "$OUTPUTS_DIR/retrieval_zh2za_code.jsonl" ]; then
   MODEL_PATH="${RETRIEVAL_MODEL_PATH:-/home/user/checkpoints/Qwen2.5-7B-Instruct}" \
     LIMIT_RETRIEVAL="${LIMIT_RETRIEVAL:-32}" \
     OUTPUTS_DIR="$OUTPUTS_DIR" \
