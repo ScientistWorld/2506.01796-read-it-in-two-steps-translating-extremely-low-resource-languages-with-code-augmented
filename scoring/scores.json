@@ -34,6 +34,10 @@
     },
     "rule_retrieval_za2zh": {
       "results": {
+        "rule_by_rule_text": {
+          "recall": 34.375,
+          "avg_retrieved_rules": 4.1562
+        },
         "rule_by_rule_code": {
           "recall": 50.0,
           "avg_retrieved_rules": 7.5938
@@ -42,6 +46,10 @@
     },
     "rule_retrieval_zh2za": {
       "results": {
+        "rule_by_rule_text": {
+          "recall": 40.625,
+          "avg_retrieved_rules": 3.125
+        },
         "rule_by_rule_code": {
           "recall": 56.25,
           "avg_retrieved_rules": 4.4375
