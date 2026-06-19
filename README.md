@@ -94,7 +94,8 @@ retrieved code rules during translation.
 This workspace uses the authors' released ZHUANGRULES repository under
 `method/ZhuangRules` and wraps its prompt builders in
 `method/run_application.py` and `method/run_retrieval.py` for local model
-inference.
+inference. `scripts/pipeline.sh` runs the end-to-end setting by applying the
+rules selected in retrieval output files.
 
 ## Main Claims
 
@@ -129,10 +130,12 @@ selection constraint.
 
 ## Baselines and Targets
 
-`scoring/reference.json` contains the paper's reported targets for no-rule,
-gold textual-rule, gold code-rule, and rule-by-rule retrieval settings. The
-reproduced scores may use smaller local models, but should preserve experiment
-names when the protocol matches and should document model-scale deviations.
+`scoring/reference.json` contains the paper's reported numbers for no-rule,
+gold textual-rule, gold code-rule, rule-by-rule retrieval, and optional
+end-to-end retrieved-rule translation settings. `scoring/TARGETS.md` defines
+the currently claimed score surface. The reproduced scores may use smaller
+local models, but should preserve experiment names when the protocol matches
+and should document model-scale deviations.
 
 ## Evaluation Protocol
 
@@ -143,9 +146,10 @@ bash scripts/evaluate.sh <outputs-dir>
 ```
 
 The script scans for application files named like
-`za2zh_code_rule.jsonl` and retrieval files named like
-`retrieval_za2zh_code.jsonl`, computes all available metrics, and writes the
-standard score file.
+`za2zh_code_rule.jsonl`, retrieval files named like
+`retrieval_za2zh_code.jsonl`, and, when present, optional pipeline files named
+like `pipeline_za2zh_code.jsonl`. It computes all available metrics and writes
+the standard score file.
 
 ---
 
@@ -285,12 +289,43 @@ standard score file.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-19 22:45] - core_claim
+- Implemented and ran the paper's prompt-based rule application with no-rule,
+  textual-rule, and code-rule conditions on released ZHUANGRULES examples.
+- Implemented and ran RULE-BY-RULE retrieval with text and code rules.
+- Added the missing end-to-end retrieved-rule application pipeline for the
+  paper's Table 6 setting and prepared a job to regenerate those scores.
+
+### [2026-06-19 22:52] - core_claim
+- Audited the continued workspace against the current files and outputs.
+- Confirmed `scoring/scores.json` contains the validated core application and
+  retrieval experiments, including benefit metrics and retrieval constraints.
+- Aligned `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, `PROGRESS.md`, and
+  `CHECKLIST.md` with the current scored surface; the end-to-end pipeline is
+  implemented but remains an optional unscored extension.
+
+### [2026-06-19 23:08] - core_claim_plus
+- Re-audited the implementation, evaluator, scripts, and documentation from the
+  current worktree.
+- Restored `core_claim_plus`: code-format grammar rules improve translation in
+  both directions, and code-format rule-by-rule retrieval improves recall in
+  both directions while reporting retrieved-rule count as a constraint.
+- Made optional end-to-end pipeline execution opt-in so default reproduction
+  scripts regenerate the current validated score surface.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
