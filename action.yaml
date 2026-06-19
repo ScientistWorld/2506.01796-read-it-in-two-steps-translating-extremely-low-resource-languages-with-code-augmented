@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run BM25 retrieval baseline, apply retrieved text/code rules through the new end-to-end pipeline, regenerate scores.json, and validate comparisons."
+notes: "Run hardened BM25 baseline plus retrieved text/code rule pipeline, regenerate scores.json with end-to-end experiments, and validate comparisons."
