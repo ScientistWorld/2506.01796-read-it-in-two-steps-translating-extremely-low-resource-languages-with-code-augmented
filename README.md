@@ -357,6 +357,40 @@ the standard score file.
 
 </details>
 
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-19 22:45] - core_claim
+- Implemented and ran the paper's prompt-based rule application with no-rule,
+  textual-rule, and code-rule conditions on released ZHUANGRULES examples.
+- Implemented and ran RULE-BY-RULE retrieval with text and code rules.
+- Added the missing end-to-end retrieved-rule application pipeline for the
+  paper's Table 6 setting and prepared a job to regenerate those scores.
+
+### [2026-06-19 22:52] - core_claim
+- Audited the continued workspace against the current files and outputs.
+- Confirmed `scoring/scores.json` contains the validated core application and
+  retrieval experiments, including benefit metrics and retrieval constraints.
+- Aligned `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, `PROGRESS.md`, and
+  `CHECKLIST.md` with the current scored surface; the end-to-end pipeline is
+  implemented but remains an optional unscored extension.
+
+### [2026-06-19 23:08] - core_claim_plus
+- Re-audited the implementation, evaluator, scripts, and documentation from the
+  current worktree.
+- Restored `core_claim_plus`: code-format grammar rules improve translation in
+  both directions, and code-format rule-by-rule retrieval improves recall in
+  both directions while reporting retrieved-rule count as a constraint.
+- Made optional end-to-end pipeline execution opt-in so default reproduction
+  scripts regenerate the current validated score surface.
+
+</details>
+
 
 ---
 
