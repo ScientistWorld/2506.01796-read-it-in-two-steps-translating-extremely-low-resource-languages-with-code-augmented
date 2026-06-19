@@ -19,7 +19,7 @@ set -e
 cd /home/user
 
 LIMIT="${LIMIT:-64}" bash scripts/method.sh
-MODEL_PATH="${RETRIEVAL_MODEL_PATH:-/home/user/checkpoints/Qwen2.5-7B-Instruct}" \
+MODEL_PATH="${RETRIEVAL_MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-7B-Instruct}" \
   LIMIT_RETRIEVAL="${LIMIT_RETRIEVAL:-32}" \
   bash scripts/retrieval.sh
 if [ "${RUN_PIPELINE:-0}" = "1" ]; then

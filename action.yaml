@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hidden hash train/test split; 30 train metric values, 30 test metric values across 10 matched experiment-method pairs; regenerated test scores after enlarging hidden test slice; no nulls, no byte-identical slices, post-design validator passes."
+notes: "Repointed public Qwen model downloads to data/downloads with executable curl fetches and aligned script defaults."

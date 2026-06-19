@@ -19,7 +19,7 @@ set -e
 cd /home/user
 
 BASELINE_NAME="${1:-no_rule}"
-MODEL_PATH="${MODEL_PATH:-/home/user/checkpoints/Qwen2.5-1.5B-Instruct}"
+MODEL_PATH="${MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-1.5B-Instruct}"
 LIMIT="${LIMIT:-0}"
 OUTPUTS_DIR="${OUTPUTS_DIR:-outputs}"
 

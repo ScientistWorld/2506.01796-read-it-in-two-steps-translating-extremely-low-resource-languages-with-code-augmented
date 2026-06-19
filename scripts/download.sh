@@ -19,34 +19,40 @@ set -e
 
 cd /home/user
 
-mkdir -p data/downloads checkpoints
+mkdir -p data/downloads/models
 
-if [ ! -e checkpoints/Qwen2.5-1.5B-Instruct/config.json ]; then
-  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
-    --local-dir checkpoints/Qwen2.5-1.5B-Instruct
-fi
-
-download_qwen25_7b_file() {
-  local name="$1"
-  local url="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/${name}"
-  if [ ! -s "checkpoints/Qwen2.5-7B-Instruct/${name}" ]; then
+download_hf_file() {
+  local repo="$1"
+  local dest_dir="$2"
+  local name="$3"
+  local url="https://huggingface.co/${repo}/resolve/main/${name}"
+  if [ ! -s "${dest_dir}/${name}" ]; then
     curl -L --fail --retry 5 --continue-at - \
-      -o "checkpoints/Qwen2.5-7B-Instruct/${name}" "$url"
+      -o "${dest_dir}/${name}" "$url"
   fi
 }
 
-mkdir -p checkpoints/Qwen2.5-7B-Instruct
-download_qwen25_7b_file config.json
-download_qwen25_7b_file generation_config.json
-download_qwen25_7b_file merges.txt
-download_qwen25_7b_file model.safetensors.index.json
-download_qwen25_7b_file tokenizer.json
-download_qwen25_7b_file tokenizer_config.json
-download_qwen25_7b_file vocab.json
-download_qwen25_7b_file model-00001-of-00004.safetensors
-download_qwen25_7b_file model-00002-of-00004.safetensors
-download_qwen25_7b_file model-00003-of-00004.safetensors
-download_qwen25_7b_file model-00004-of-00004.safetensors
+mkdir -p data/downloads/models/Qwen2.5-1.5B-Instruct
+download_hf_file Qwen/Qwen2.5-1.5B-Instruct data/downloads/models/Qwen2.5-1.5B-Instruct config.json
+download_hf_file Qwen/Qwen2.5-1.5B-Instruct data/downloads/models/Qwen2.5-1.5B-Instruct generation_config.json
+download_hf_file Qwen/Qwen2.5-1.5B-Instruct data/downloads/models/Qwen2.5-1.5B-Instruct merges.txt
+download_hf_file Qwen/Qwen2.5-1.5B-Instruct data/downloads/models/Qwen2.5-1.5B-Instruct model.safetensors
+download_hf_file Qwen/Qwen2.5-1.5B-Instruct data/downloads/models/Qwen2.5-1.5B-Instruct tokenizer.json
+download_hf_file Qwen/Qwen2.5-1.5B-Instruct data/downloads/models/Qwen2.5-1.5B-Instruct tokenizer_config.json
+download_hf_file Qwen/Qwen2.5-1.5B-Instruct data/downloads/models/Qwen2.5-1.5B-Instruct vocab.json
+
+mkdir -p data/downloads/models/Qwen2.5-7B-Instruct
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct config.json
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct generation_config.json
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct merges.txt
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct model.safetensors.index.json
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct tokenizer.json
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct tokenizer_config.json
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct vocab.json
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct model-00001-of-00004.safetensors
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct model-00002-of-00004.safetensors
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct model-00003-of-00004.safetensors
+download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct model-00004-of-00004.safetensors
 
 if [ ! -e data/downloads/ZhuangRules-main.zip ]; then
   wget -O data/downloads/ZhuangRules-main.zip \

@@ -5,7 +5,7 @@ set -e
 
 cd /home/user
 
-MODEL_PATH="${MODEL_PATH:-/home/user/checkpoints/Qwen2.5-1.5B-Instruct}"
+MODEL_PATH="${MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-1.5B-Instruct}"
 LIMIT="${LIMIT_RETRIEVAL:-32}"
 BATCH_SIZE="${RETRIEVAL_BATCH_SIZE:-4}"
 MAX_NEW_TOKENS="${RETRIEVAL_MAX_NEW_TOKENS:-32}"
