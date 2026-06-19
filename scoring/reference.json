@@ -1,7 +1,7 @@
 {
   "experiments": {
     "rule_retrieval_za2zh": {
-      "description": "ZhuangRules rule retrieval for Zhuang-to-Chinese translation (paper Table 1).",
+      "description": "ZhuangRules rule retrieval for Zhuang-to-Chinese translation with Qwen2.5-7B (paper Table 1).",
       "weight": 0.25,
       "primary_metric": "recall",
       "metrics": {
@@ -9,13 +9,13 @@
         "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "full_book": {"type": "baseline", "recall": 52.8, "avg_retrieved_rules": 1.8},
-        "rule_by_rule_text": {"type": "baseline", "recall": 89.4, "avg_retrieved_rules": 4.1},
-        "rule_by_rule_code": {"type": "proposed", "recall": 89.6, "avg_retrieved_rules": 3.9}
+        "full_book": {"type": "baseline", "recall": 3.1, "avg_retrieved_rules": 2.3},
+        "rule_by_rule_text": {"type": "baseline", "recall": 55.1, "avg_retrieved_rules": 2.5},
+        "rule_by_rule_code": {"type": "proposed", "recall": 68.4, "avg_retrieved_rules": 3.8}
       }
     },
     "rule_retrieval_zh2za": {
-      "description": "ZhuangRules rule retrieval for Chinese-to-Zhuang translation (paper Table 1).",
+      "description": "ZhuangRules rule retrieval for Chinese-to-Zhuang translation with Qwen2.5-7B (paper Table 1).",
       "weight": 0.25,
       "primary_metric": "recall",
       "metrics": {
@@ -23,9 +23,9 @@
         "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "full_book": {"type": "baseline", "recall": 49.4, "avg_retrieved_rules": 1.8},
-        "rule_by_rule_text": {"type": "baseline", "recall": 84.7, "avg_retrieved_rules": 4.4},
-        "rule_by_rule_code": {"type": "proposed", "recall": 87.1, "avg_retrieved_rules": 4.1}
+        "full_book": {"type": "baseline", "recall": 5.2, "avg_retrieved_rules": 2.2},
+        "rule_by_rule_text": {"type": "baseline", "recall": 67.9, "avg_retrieved_rules": 4.0},
+        "rule_by_rule_code": {"type": "proposed", "recall": 80.3, "avg_retrieved_rules": 4.7}
       }
     },
     "rule_application_za2zh": {

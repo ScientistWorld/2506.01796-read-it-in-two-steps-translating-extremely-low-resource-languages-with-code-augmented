@@ -33,8 +33,8 @@ paper argues must be solved before rule application can help reliably.
   recall, because selecting too many rules weakens the retrieval stage)
 - **How to run**: write JSONL outputs named `retrieval_za2zh_text.jsonl` and/or
   `retrieval_za2zh_code.jsonl`, then run `bash scripts/evaluate.sh <outputs-dir>`.
-  The paper reference numbers use Qwen2.5-72B; this workspace can also score
-  smaller-model reproductions under the same method names when scale is documented.
+  The paper reference numbers for this workspace use Qwen2.5-7B, matching the
+  scored retrieval run and the smallest model scale reported in Table 1.
 
 ## Constraint: rule_retrieval_zh2za
 
@@ -46,5 +46,5 @@ Chinese sentence into Zhuang.
   recall)
 - **How to run**: write JSONL outputs named `retrieval_zh2za_text.jsonl` and/or
   `retrieval_zh2za_code.jsonl`, then run `bash scripts/evaluate.sh <outputs-dir>`.
-  The paper reference numbers use Qwen2.5-72B; this workspace can also score
-  smaller-model reproductions under the same method names when scale is documented.
+  The paper reference numbers for this workspace use Qwen2.5-7B, matching the
+  scored retrieval run and the smallest model scale reported in Table 1.

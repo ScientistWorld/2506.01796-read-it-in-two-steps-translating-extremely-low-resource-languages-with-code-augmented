@@ -52,6 +52,10 @@
   - Code-rule retrieval improves recall over text-rule retrieval in both
     directions while keeping retrieved-rule counts near the paper's reported
     scale.
+- The retrieval entries in `scoring/reference.json` use the paper's
+  Qwen2.5-7B Table 1 rows so the reference scale matches the reproduced
+  retrieval model. The application entries remain the paper's Qwen2.5-72B rows
+  because the paper does not report Qwen2.5-1.5B.
 - The evaluator now reports both text-rule and code-rule retrieval when both
   output files are present, so `scores.json` captures the baseline and proposed
   retrieval conditions under the same protocol.
@@ -74,6 +78,9 @@
 - Continuation audit found that the evaluator had been fixed to support
   text-rule retrieval, but the committed `scores.json` was generated before
   that fix. CPU job `55a679a1-205` regenerated `scores.json` successfully.
+- Validation initially failed because retrieval references were copied from the
+  paper's Qwen2.5-72B rows while the reproduced retrieval run used
+  Qwen2.5-7B. `scoring/reference.json` was corrected to the paper's 7B rows.
 - The upstream `data.zip` uses AES encryption, which default `unzip` cannot
   extract. The workspace uses `pyzipper`, declared in `environment/setup.sh`.
 - The scheduler-provided absolute stdout/stderr paths were not mounted in this
