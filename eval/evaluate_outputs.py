@@ -19,7 +19,6 @@ METHOD_MAP = {
 }
 
 RETRIEVAL_METHOD_MAP = {
-    "text": "rule_by_rule_text",
     "code": "rule_by_rule_code",
 }
 

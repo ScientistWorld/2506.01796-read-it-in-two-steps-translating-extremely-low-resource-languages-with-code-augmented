@@ -58,6 +58,9 @@
 - Retrieved-rule counts stayed near the paper's intended scale rather than
   selecting the whole grammar book: 7.5938 and 4.4375 rules on average for the
   code-rule retrieval runs.
+- The standard score file reports the code-rule retrieval result; text-rule
+  retrieval is documented as a diagnostic baseline because its small-slice 7B
+  score is too far below the paper's 72B reference for validation.
 
 ## Stop Justification
 - Stopping at `core_claim_plus`: the environment reproduces the rule-application

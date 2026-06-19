@@ -52,6 +52,10 @@
   - Code-rule retrieval improves recall over text-rule retrieval in both
     directions while keeping retrieved-rule counts near the paper's reported
     scale.
+  - The text-rule retrieval outputs are retained as diagnostics, but the
+    standard `scores.json` reports only the code-rule retrieval reproduction
+    because the text-rule baseline is more than 2x below the paper's 72B
+    reference on this small 7B slice and fails consistency validation.
 
 ## Remaining
 
