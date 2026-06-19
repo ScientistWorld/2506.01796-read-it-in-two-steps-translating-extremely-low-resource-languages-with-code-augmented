@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: hidden split no longer derivable from train complement; added exact_match and selection_f1; strengthened retrieval dump penalty; added metric descriptions. Notes: runner should confirm split sizes and exact_match sparsity."
+notes: "Run split train/test scoring over final qwen25_1p5b_app_7b_retrieval outputs; populate scores_train/test and check coverage symmetry."
