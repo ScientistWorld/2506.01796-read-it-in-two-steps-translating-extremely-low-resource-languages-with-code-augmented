@@ -9,9 +9,9 @@
         "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "full_book_qwen72b": {"type": "baseline", "recall": 52.8, "avg_retrieved_rules": 1.8},
-        "rule_by_rule_text_qwen72b": {"type": "baseline", "recall": 89.4, "avg_retrieved_rules": 4.1},
-        "rule_by_rule_code_qwen72b": {"type": "proposed", "recall": 89.6, "avg_retrieved_rules": 3.9}
+        "full_book": {"type": "baseline", "recall": 52.8, "avg_retrieved_rules": 1.8},
+        "rule_by_rule_text": {"type": "baseline", "recall": 89.4, "avg_retrieved_rules": 4.1},
+        "rule_by_rule_code": {"type": "proposed", "recall": 89.6, "avg_retrieved_rules": 3.9}
       }
     },
     "rule_retrieval_zh2za": {
@@ -23,9 +23,9 @@
         "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "full_book_qwen72b": {"type": "baseline", "recall": 49.4, "avg_retrieved_rules": 1.8},
-        "rule_by_rule_text_qwen72b": {"type": "baseline", "recall": 84.7, "avg_retrieved_rules": 4.4},
-        "rule_by_rule_code_qwen72b": {"type": "proposed", "recall": 87.1, "avg_retrieved_rules": 4.1}
+        "full_book": {"type": "baseline", "recall": 49.4, "avg_retrieved_rules": 1.8},
+        "rule_by_rule_text": {"type": "baseline", "recall": 84.7, "avg_retrieved_rules": 4.4},
+        "rule_by_rule_code": {"type": "proposed", "recall": 87.1, "avg_retrieved_rules": 4.1}
       }
     },
     "rule_application_za2zh": {

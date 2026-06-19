@@ -16,3 +16,16 @@ released ZHUANGRULES test set under the corresponding reverse-direction
 benchmark. This direction is important because the paper reports that applying
 language knowledge is harder when generating the extremely low-resource
 language, so improvements here are a stronger test of task success.
+
+## rule_retrieval_za2zh
+
+Tests whether the system can identify the grammar rule needed for a
+Zhuang-to-Chinese test item without being given the answer directly. This
+experiment measures whether better translation quality is supported by the
+upstream selection stage rather than only by an oracle rule setting.
+
+## rule_retrieval_zh2za
+
+Tests the same rule-selection ability in the Chinese-to-Zhuang direction. This
+is a constraint on the end-to-end claim: a system should improve translation by
+finding the right linguistic information, not by depending on gold rules.

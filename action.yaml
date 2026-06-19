@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Full rule-application reproduction: run all 608 ZHUANGRULES test examples with Qwen2.5-1.5B for no-rule, text-rule, and code-rule settings in both directions, then write scores.json."
+milestone: core_claim
+notes: "Run the newly added RULE-BY-RULE retrieval reproduction on a 32-example ZHUANGRULES slice with Qwen2.5-1.5B, then evaluate retrieval plus existing full rule-application outputs."

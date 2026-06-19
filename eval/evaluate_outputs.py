@@ -18,6 +18,11 @@ METHOD_MAP = {
     "code_rule": "gold_code_rule",
 }
 
+RETRIEVAL_METHOD_MAP = {
+    "text": "rule_by_rule_text",
+    "code": "rule_by_rule_code",
+}
+
 
 def has_english_char(text: str) -> bool:
     return any(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in text)
@@ -88,6 +93,23 @@ def score_file(path: Path, lang: str) -> dict[str, float]:
     }
 
 
+def score_retrieval_file(path: Path) -> dict[str, float]:
+    recalls = []
+    retrieved_counts = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        item = json.loads(line)
+        retrieved_rule_ids = item.get("retrieved_rule_ids", item.get("predicted_rule_ids", []))
+        gold_rule_id = item.get("gold_rule_id") or item["id"].split("-test-", 1)[0]
+        recalls.append(1.0 if gold_rule_id in retrieved_rule_ids else 0.0)
+        retrieved_counts.append(float(len(set(retrieved_rule_ids))))
+
+    mean = lambda values: sum(values) / len(values) if values else 0.0
+    return {
+        "recall": round(float(mean(recalls) * 100.0), 4),
+        "avg_retrieved_rules": round(float(mean(retrieved_counts)), 4),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--outputs-dir", default="outputs")
@@ -103,6 +125,16 @@ def main() -> None:
             path = outputs_dir / f"{direction}_{condition}.jsonl"
             if path.exists():
                 results[method_name] = score_file(path, lang)
+        if results:
+            scores["experiments"][exp_name] = {"results": results}
+
+    for direction in ["za2zh", "zh2za"]:
+        exp_name = f"rule_retrieval_{direction}"
+        results = {}
+        for condition, method_name in RETRIEVAL_METHOD_MAP.items():
+            path = outputs_dir / f"retrieval_{direction}_{condition}.jsonl"
+            if path.exists():
+                results[method_name] = score_retrieval_file(path)
         if results:
             scores["experiments"][exp_name] = {"results": results}
 

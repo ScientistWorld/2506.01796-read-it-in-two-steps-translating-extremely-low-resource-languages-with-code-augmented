@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -30,5 +30,16 @@
   text-rule conditions in both directions, so the next job expands the same
   procedure to the full released rule-application test set.
 
+### [2026-06-19 00:00] - core_claim
+- The full 608-example ZHUANGRULES rule-application job completed with
+  Qwen2.5-1.5B-Instruct.
+- Code-form grammar rules improved over both no-rule and text-rule conditions
+  in both translation directions:
+  - Zhuang-to-Chinese chrF++: no-rule 41.6280, text-rule 44.2061, code-rule 45.6939.
+  - Chinese-to-Zhuang chrF++: no-rule 67.5019, text-rule 74.6860, code-rule 76.2680.
+- Added a rule-by-rule retrieval runner and method-independent retrieval
+  evaluator so the next job can score the paper's retrieval bottleneck directly.
+
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. The next submitted job extends the reproduction with
+  rule-by-rule retrieval scores on a 32-example slice.
