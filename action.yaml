@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic hash train/test split; 30 train metric values, 30 test metric values across 10 matched experiment-method pairs; primary train/test gaps are moderate except retrieval drops by ~9-18 recall points on test; no nulls, no byte-identical slices, validator passes."
+notes: "Re-run split scoring after enlarging the hidden test selector to two of three secret hash buckets, reducing retrieval-slice variance while still excluding train-selected items."

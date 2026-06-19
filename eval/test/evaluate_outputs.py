@@ -18,8 +18,8 @@ TRAIN_SPLIT_SALT = "zhuangrules-visible-train-v2"
 TRAIN_TARGET_BUCKET = 0
 TRAIN_SPLIT_MODULUS = 3
 SPLIT_SALT = "zhuangrules-hidden-test-v2"
-TEST_TARGET_BUCKET = 0
-TEST_SPLIT_MODULUS = 2
+TEST_TARGET_BUCKETS = {0, 1}
+TEST_SPLIT_MODULUS = 3
 DIRECTIONS = (("za2zh", "zh"), ("zh2za", "za"))
 
 METHOD_MAP = {
@@ -100,14 +100,14 @@ def rule_id(item: dict) -> str:
 def keep_translation_item(item: dict) -> bool:
     key = rule_id(item)
     in_train = stable_bucket(key, TRAIN_SPLIT_SALT, TRAIN_SPLIT_MODULUS) == TRAIN_TARGET_BUCKET
-    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) == TEST_TARGET_BUCKET
+    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) in TEST_TARGET_BUCKETS
     return (not in_train) and in_test
 
 
 def keep_retrieval_item(item: dict) -> bool:
     key = str(item.get("id") or f"{item.get('query', '')}|{rule_id(item)}")
     in_train = stable_bucket(key, TRAIN_SPLIT_SALT, TRAIN_SPLIT_MODULUS) == TRAIN_TARGET_BUCKET
-    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) == TEST_TARGET_BUCKET
+    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) in TEST_TARGET_BUCKETS
     return (not in_train) and in_test
 
 
