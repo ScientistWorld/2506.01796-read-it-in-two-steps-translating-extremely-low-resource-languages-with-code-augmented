@@ -23,12 +23,12 @@ selection constraint.
 
 ## Baselines and Targets
 
-`scoring/reference.json` contains the paper's reported numbers for no-rule,
-gold textual-rule, gold code-rule, rule-by-rule retrieval, and optional
-end-to-end retrieved-rule translation settings. `scoring/TARGETS.md` defines
-the currently claimed score surface. The reproduced scores may use smaller
-local models, but should preserve experiment names when the protocol matches
-and should document model-scale deviations.
+`scoring/reference.json` contains the paper's reported numbers for the
+translation-quality settings, grammar-selection settings, and optional
+end-to-end settings. `scoring/TARGETS.md` defines the currently claimed score
+surface. The reproduced scores may use smaller local models, but should
+preserve experiment names when the protocol matches and should document
+model-scale deviations.
 
 ## Evaluation Protocol
 
@@ -42,4 +42,6 @@ The script scans for application files named like
 `za2zh_code_rule.jsonl`, retrieval files named like
 `retrieval_za2zh_code.jsonl`, and, when present, optional pipeline files named
 like `pipeline_za2zh_code.jsonl`. It computes all available metrics and writes
-the standard score file.
+the standard score file. These names are artifact interface labels; future
+methods may produce them by any internal procedure that satisfies the required
+row fields.

@@ -49,3 +49,13 @@
 - Prepared a GPU validation job to run the implemented retrieved-rule
   application pipeline from existing retrieval artifacts, then regenerate all
   score files inside the reproducible container.
+
+### [2026-06-19 23:55] - core_claim_plus
+- Completed final verification of method/problem separation, scoring
+  coefficients, train/test wiring, download portability, and root cleanliness.
+- Backfilled the newly declared auxiliary metrics into `scoring/scores.json`
+  from existing method artifacts and confirmed `python validate.py --compare`
+  passes.
+- Kept `core_claim_plus`: the gym validates rule application and rule
+  retrieval in both directions; optional end-to-end pipeline scoring remains a
+  documented extension.
