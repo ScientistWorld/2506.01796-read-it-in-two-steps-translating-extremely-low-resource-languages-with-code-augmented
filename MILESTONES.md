@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -49,6 +49,18 @@
 - Downloaded Qwen2.5-7B-Instruct and prepared a 7B retrieval rerun without
   changing the paper's RULE-BY-RULE procedure.
 
+### [2026-06-19 00:00] - core_claim_plus
+- Reran rule-by-rule retrieval on the same 32-example slice with
+  Qwen2.5-7B-Instruct.
+- Code-rule retrieval improved recall over text-rule retrieval in both
+  directions: 50.0000 vs 34.3750 for Zhuang-to-Chinese and 56.2500 vs 40.6250
+  for Chinese-to-Zhuang.
+- Retrieved-rule counts stayed near the paper's intended scale rather than
+  selecting the whole grammar book: 7.5938 and 4.4375 rules on average for the
+  code-rule retrieval runs.
+
 ## Stop Justification
-- Not stopped. The next submitted job extends the reproduction with
-  rule-by-rule retrieval scores on a 32-example slice at 7B model scale.
+- Stopping at `core_claim_plus`: the environment reproduces the rule-application
+  code-rule benefit on the full released test set and the rule-retrieval
+  code-rule benefit on a 7B, 32-example slice. Remaining work is scale-up rather
+  than a missing core implementation.

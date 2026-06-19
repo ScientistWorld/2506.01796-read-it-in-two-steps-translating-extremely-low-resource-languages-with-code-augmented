@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Rerun RULE-BY-RULE retrieval on the same 32-example ZHUANGRULES slice with Qwen2.5-7B-Instruct to improve the retrieved-rule-count constraint, then evaluate with existing full rule-application outputs."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the core code-rule application benefit on the full ZHUANGRULES test set and the code-rule retrieval benefit on a 7B 32-example slice; environment, scripts, and scoring are packaged."

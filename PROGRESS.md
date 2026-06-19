@@ -43,13 +43,21 @@
   - This run verifies the retrieval pipeline, but the 1.5B model selects nearly
     all candidate rules. The next job reruns the same retrieval procedure with
     Qwen2.5-7B-Instruct, the smallest model scale reported by the paper.
+- Rule-by-rule retrieval rerun (`outputs/qwen25_1p5b_app_7b_retrieval`, 32
+  examples per direction, Qwen2.5-7B-Instruct):
+  - Zhuang-to-Chinese: text recall/avg-rules 34.3750/4.1562, code
+    50.0000/7.5938.
+  - Chinese-to-Zhuang: text recall/avg-rules 40.6250/3.1250, code
+    56.2500/4.4375.
+  - Code-rule retrieval improves recall over text-rule retrieval in both
+    directions while keeping retrieved-rule counts near the paper's reported
+    scale.
 
 ## Remaining
 
-- Run the rule-by-rule retrieval job at Qwen2.5-7B scale and compare code-rule
-  retrieval with text-rule retrieval.
-- If 7B retrieval is still poorly calibrated, add BM25 top-k retrieval as a
-  scored paper baseline so future agents have a non-LLM retrieval reference.
+- Optional extensions: run the full 608-example retrieval benchmark with
+  Qwen2.5-7B, run full rule application with 7B, and add BM25 top-k retrieval
+  as a scored paper baseline.
 
 ## Issues
 
@@ -65,6 +73,8 @@
 - Qwen2.5-7B-Instruct was downloaded into
   `checkpoints/Qwen2.5-7B-Instruct` after the 1.5B retrieval run selected
   almost every candidate rule. The paired fetch is in `scripts/download.sh`.
+  The 7B retrieval run fixed the low-precision selection issue on the scored
+  slice, although its recall remains below the paper's 72B-scale numbers.
 - Local validation of `scores.json` could not be re-run in this shell because
   `sacrebleu` is installed via the container setup overlay rather than the
   login shell Python. `python validate.py --reference-only` passes, and the
@@ -75,6 +85,6 @@
 - Model scale: the paper reports Qwen2.5-7B/72B and Llama-3.1-70B. The
   completed rule-application jobs use Qwen2.5-1.5B-Instruct because it was
   already available locally and is sufficient to test the exact prompt-based
-  procedure. The next retrieval job uses Qwen2.5-7B-Instruct to reduce this
-  scale deviation for the retrieval stage. These are scale deviations, not
-  algorithm replacements.
+  procedure. The retrieval rerun uses Qwen2.5-7B-Instruct to reduce this scale
+  deviation for the retrieval stage. These are scale deviations, not algorithm
+  replacements.
