@@ -5,8 +5,9 @@
       "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
-        "recall": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
+        "recall": {"higher_is_better": true, "coefficient": 1.0, "description": "Percentage of examples whose gold grammar rule appears in the retrieved set."},
+        "selection_f1": {"higher_is_better": true, "coefficient": 0.8, "description": "Per-example F1 for selecting the single required grammar rule, penalizing broad rule dumps."},
+        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.8, "description": "Average number of unique grammar rules returned per example; lower is better at fixed recall."}
       },
       "results": {
         "bm25_top1": {"type": "baseline", "recall": 26.3, "avg_retrieved_rules": 1.0},
@@ -21,8 +22,9 @@
       "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
-        "recall": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
+        "recall": {"higher_is_better": true, "coefficient": 1.0, "description": "Percentage of examples whose gold grammar rule appears in the retrieved set."},
+        "selection_f1": {"higher_is_better": true, "coefficient": 0.8, "description": "Per-example F1 for selecting the single required grammar rule, penalizing broad rule dumps."},
+        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.8, "description": "Average number of unique grammar rules returned per example; lower is better at fixed recall."}
       },
       "results": {
         "bm25_top1": {"type": "baseline", "recall": 13.5, "avg_retrieved_rules": 1.0},
@@ -37,8 +39,9 @@
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline translation-quality metric."},
+        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
       },
       "results": {
         "no_rule": {"type": "baseline", "bleu": 31.2, "chrf++": 28.3},
@@ -51,8 +54,9 @@
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline translation-quality metric."},
+        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
       },
       "results": {
         "no_rule": {"type": "baseline", "bleu": 22.1, "chrf++": 49.1},
@@ -65,8 +69,9 @@
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline end-to-end translation-quality metric."},
+        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
       },
       "results": {
         "rule_by_rule_text_to_text_rule": {"type": "baseline", "chrf++": 46.8},
@@ -78,8 +83,9 @@
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline end-to-end translation-quality metric."},
+        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
       },
       "results": {
         "rule_by_rule_text_to_text_rule": {"type": "baseline", "chrf++": 69.9},

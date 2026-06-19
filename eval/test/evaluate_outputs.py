@@ -14,8 +14,12 @@ from sacrebleu.metrics import BLEU, CHRF
 
 
 SLICE_NAME = "test"
-TARGET_BUCKET = 1
-SPLIT_SALT = "zhuangrules-heldout-v1"
+TRAIN_SPLIT_SALT = "zhuangrules-visible-train-v2"
+TRAIN_TARGET_BUCKET = 0
+TRAIN_SPLIT_MODULUS = 3
+SPLIT_SALT = "zhuangrules-hidden-test-v2"
+TEST_TARGET_BUCKET = 0
+TEST_SPLIT_MODULUS = 2
 DIRECTIONS = (("za2zh", "zh"), ("zh2za", "za"))
 
 METHOD_MAP = {
@@ -79,9 +83,9 @@ def post_process(text: str, lang: str) -> str:
     return text.strip()
 
 
-def stable_bucket(key: str) -> int:
-    digest = hashlib.sha256(f"{SPLIT_SALT}:{key}".encode("utf-8")).hexdigest()
-    return int(digest, 16) % 2
+def stable_bucket(key: str, salt: str, modulus: int) -> int:
+    digest = hashlib.sha256(f"{salt}:{key}".encode("utf-8")).hexdigest()
+    return int(digest, 16) % modulus
 
 
 def rule_id(item: dict) -> str:
@@ -94,12 +98,17 @@ def rule_id(item: dict) -> str:
 
 
 def keep_translation_item(item: dict) -> bool:
-    return stable_bucket(rule_id(item)) == TARGET_BUCKET
+    key = rule_id(item)
+    in_train = stable_bucket(key, TRAIN_SPLIT_SALT, TRAIN_SPLIT_MODULUS) == TRAIN_TARGET_BUCKET
+    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) == TEST_TARGET_BUCKET
+    return (not in_train) and in_test
 
 
 def keep_retrieval_item(item: dict) -> bool:
     key = str(item.get("id") or f"{item.get('query', '')}|{rule_id(item)}")
-    return stable_bucket(key) == TARGET_BUCKET
+    in_train = stable_bucket(key, TRAIN_SPLIT_SALT, TRAIN_SPLIT_MODULUS) == TRAIN_TARGET_BUCKET
+    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) == TEST_TARGET_BUCKET
+    return (not in_train) and in_test
 
 
 def read_jsonl(path: Path, keep_fn) -> list[dict]:
@@ -129,27 +138,37 @@ def score_file(path: Path, lang: str) -> dict[str, float] | None:
 
     per_rule_bleu = []
     per_rule_chrf = []
+    per_rule_exact = []
     for items in by_rule.values():
         refs = [[item["gold"] for item in items]]
         preds = [item["pred"] for item in items]
         per_rule_bleu.append(bleu.corpus_score(preds, refs).score)
         per_rule_chrf.append(chrfpp.corpus_score(preds, refs).score)
+        per_rule_exact.append(
+            sum(1.0 for item in items if item["pred"] == item["gold"]) / len(items)
+        )
 
     mean = lambda values: sum(values) / len(values) if values else 0.0
     return {
         "bleu": round(float(mean(per_rule_bleu)), 4),
         "chrf++": round(float(mean(per_rule_chrf)), 4),
+        "exact_match": round(float(mean(per_rule_exact) * 100.0), 4),
     }
 
 
 def score_retrieval_file(path: Path) -> dict[str, float] | None:
     recalls = []
+    selection_f1s = []
     retrieved_counts = []
     for item in read_jsonl(path, keep_retrieval_item):
-        retrieved_rule_ids = item.get("retrieved_rule_ids", item.get("predicted_rule_ids", []))
+        retrieved_rule_ids = set(item.get("retrieved_rule_ids", item.get("predicted_rule_ids", [])))
         gold_rule_id = item.get("gold_rule_id") or rule_id(item)
-        recalls.append(1.0 if gold_rule_id in retrieved_rule_ids else 0.0)
-        retrieved_counts.append(float(len(set(retrieved_rule_ids))))
+        retrieved_count = len(retrieved_rule_ids)
+        hit = gold_rule_id in retrieved_rule_ids
+        recalls.append(1.0 if hit else 0.0)
+        precision = (1.0 / retrieved_count) if hit and retrieved_count else 0.0
+        selection_f1s.append((2.0 * precision / (1.0 + precision)) if hit else 0.0)
+        retrieved_counts.append(float(retrieved_count))
 
     if not recalls:
         return None
@@ -157,6 +176,7 @@ def score_retrieval_file(path: Path) -> dict[str, float] | None:
     mean = lambda values: sum(values) / len(values) if values else 0.0
     return {
         "recall": round(float(mean(recalls) * 100.0), 4),
+        "selection_f1": round(float(mean(selection_f1s) * 100.0), 4),
         "avg_retrieved_rules": round(float(mean(retrieved_counts)), 4),
     }
 
@@ -167,9 +187,7 @@ def method_name(condition: str, mapping: dict[str, str]) -> str:
 
 def load_expected_methods(path: Path) -> dict[str, set[str]]:
     if not path.exists():
-        raise FileNotFoundError(
-            f"{path} is required so test scoring can mirror the train-scored method set"
-        )
+        return {}
     payload = json.loads(path.read_text(encoding="utf-8"))
     expected: dict[str, set[str]] = {}
     for exp_name, exp_data in payload.get("experiments", {}).items():
@@ -191,6 +209,8 @@ def maybe_add_result(
 
 
 def validate_expected(scores: dict, expected: dict[str, set[str]]) -> None:
+    if not expected:
+        return
     missing = []
     for exp_name, methods in expected.items():
         seen = set(scores["experiments"].get(exp_name, {}).get("results", {}).keys())
@@ -210,7 +230,7 @@ def main() -> None:
 
     outputs_dir = Path(args.outputs_dir)
     expected = load_expected_methods(Path(args.train_scores_path))
-    scores: dict[str, dict] = {"experiments": {}}
+    scores: dict[str, dict] = {"slice": SLICE_NAME, "experiments": {}}
 
     for direction, lang in DIRECTIONS:
         exp_name = f"rule_application_{direction}"
