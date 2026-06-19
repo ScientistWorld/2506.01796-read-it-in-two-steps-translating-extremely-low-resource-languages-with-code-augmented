@@ -31,6 +31,30 @@
           "chrf++": 76.268
         }
       }
+    },
+    "rule_retrieval_za2zh": {
+      "results": {
+        "rule_by_rule_text": {
+          "recall": 90.625,
+          "avg_retrieved_rules": 102.2188
+        },
+        "rule_by_rule_code": {
+          "recall": 90.625,
+          "avg_retrieved_rules": 98.8438
+        }
+      }
+    },
+    "rule_retrieval_zh2za": {
+      "results": {
+        "rule_by_rule_text": {
+          "recall": 96.875,
+          "avg_retrieved_rules": 106.2812
+        },
+        "rule_by_rule_code": {
+          "recall": 93.75,
+          "avg_retrieved_rules": 95.75
+        }
+      }
     }
   }
 }
