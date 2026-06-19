@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run split train/test scoring over final qwen25_1p5b_app_7b_retrieval outputs; populate scores_train/test and check coverage symmetry."
+notes: "Deterministic hash train/test split; 30 train metric values, 30 test metric values across 10 matched experiment-method pairs; primary train/test gaps are moderate except retrieval drops by ~9-18 recall points on test; no nulls, no byte-identical slices, validator passes."
