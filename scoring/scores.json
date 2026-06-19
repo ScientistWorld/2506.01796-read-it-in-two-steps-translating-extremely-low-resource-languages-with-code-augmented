@@ -35,24 +35,24 @@
     "rule_retrieval_za2zh": {
       "results": {
         "rule_by_rule_text": {
-          "recall": 90.625,
-          "avg_retrieved_rules": 102.2188
+          "recall": 34.375,
+          "avg_retrieved_rules": 4.1562
         },
         "rule_by_rule_code": {
-          "recall": 90.625,
-          "avg_retrieved_rules": 98.8438
+          "recall": 50.0,
+          "avg_retrieved_rules": 7.5938
         }
       }
     },
     "rule_retrieval_zh2za": {
       "results": {
         "rule_by_rule_text": {
-          "recall": 96.875,
-          "avg_retrieved_rules": 106.2812
+          "recall": 40.625,
+          "avg_retrieved_rules": 3.125
         },
         "rule_by_rule_code": {
-          "recall": 93.75,
-          "avg_retrieved_rules": 95.75
+          "recall": 56.25,
+          "avg_retrieved_rules": 4.4375
         }
       }
     }
