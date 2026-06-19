@@ -34,3 +34,10 @@
 - Prepared a GPU job to run the implemented end-to-end retrieved-rule
   translation pipeline and regenerate train/test scores. Milestone remains
   `core_claim_plus` until those job results are available.
+
+### [2026-06-19 23:37] - core_claim_plus
+- Completed final verification of folder structure, scoring, train/test
+  wiring, method-agnostic documentation, and download URL reachability.
+- Kept `core_claim_plus`: the scored surface covers rule application and rule
+  retrieval in both directions; the optional end-to-end pipeline remains
+  implemented but unscored.

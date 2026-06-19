@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
-test: true
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Run end-to-end retrieved-rule translation pipeline from existing retrieval artifacts and regenerate train/test scores with data-owned labels."
+notes: "Final verification passed for the core_claim_plus gym; docs now state data-owned labels and optional pipeline remains unscored."

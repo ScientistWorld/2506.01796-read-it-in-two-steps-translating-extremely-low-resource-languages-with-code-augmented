@@ -4,9 +4,11 @@ Evaluation reads method outputs from an outputs directory and writes
 `scoring/scores.json`. It does not import from `method/`, so future methods can
 be scored as long as they write the same JSONL formats.
 
-Application rows must contain `id`, `query`, `gold`, `pred`, `condition`, and
-`direction`. Retrieval rows must contain `id`, `query`, `gold_rule_id`,
-`retrieved_rule_ids`, `condition`, and `direction`.
+Application rows must contain at least `id` and `pred`. Retrieval rows must
+contain at least `id` and `retrieved_rule_ids`. The evaluator loads references
+and gold grammar-rule ids independently from `data/`; any `gold` or
+`gold_rule_id` fields in method outputs are ignored and kept only for
+backward-compatible artifact readability.
 
 ## Metrics
 

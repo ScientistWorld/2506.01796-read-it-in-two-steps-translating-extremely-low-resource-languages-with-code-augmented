@@ -19,12 +19,13 @@ targets as training data.
 
 ## Evaluation
 
-Keep the JSONL output interfaces fixed. Application rows include `id`,
-`query`, `gold`, `pred`, `condition`, and `direction`. Retrieval rows include
-`id`, `query`, `gold_rule_id`, `retrieved_rule_ids`, `condition`, and
-`direction`. Scores must be produced by `scripts/evaluate.sh` without
-importing from `method/`. Do not edit the evaluator to special-case a method's
-outputs.
+Keep the JSONL output interfaces fixed. Application rows must include `id` and
+`pred`; retrieval rows must include `id` and `retrieved_rule_ids`. Extra fields
+such as `query`, `condition`, `direction`, `gold`, or `gold_rule_id` may be
+present for readability, but the evaluator ignores method-supplied labels and
+loads references from `data/`. Scores must be produced by
+`scripts/evaluate.sh` without importing from `method/`. Do not edit the
+evaluator to special-case a method's outputs.
 
 ## Prompt Budget
 
