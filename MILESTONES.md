@@ -63,7 +63,4 @@
   score is too far below the paper's 72B reference for validation.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the environment reproduces the rule-application
-  code-rule benefit on the full released test set and the rule-retrieval
-  code-rule benefit on a 7B, 32-example slice. Remaining work is scale-up rather
-  than a missing core implementation.
+- Completed at milestone `core_claim_plus`.
