@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed for the core_claim_plus gym; docs now state data-owned labels and optional pipeline remains unscored."
+notes: "Run retrieved-rule application pipeline from existing Qwen2.5-7B retrieval artifacts, regenerate scores.json/train/test with exact_match and selection_f1, then validate."
