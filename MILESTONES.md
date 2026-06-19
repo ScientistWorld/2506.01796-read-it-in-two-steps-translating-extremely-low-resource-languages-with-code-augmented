@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -18,3 +18,12 @@
 - Aligned `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, `PROGRESS.md`, and
   `CHECKLIST.md` with the current scored surface; the end-to-end pipeline is
   implemented but remains an optional unscored extension.
+
+### [2026-06-19 23:08] - core_claim_plus
+- Re-audited the implementation, evaluator, scripts, and documentation from the
+  current worktree.
+- Restored `core_claim_plus`: code-format grammar rules improve translation in
+  both directions, and code-format rule-by-rule retrieval improves recall in
+  both directions while reporting retrieved-rule count as a constraint.
+- Made optional end-to-end pipeline execution opt-in so default reproduction
+  scripts regenerate the current validated score surface.

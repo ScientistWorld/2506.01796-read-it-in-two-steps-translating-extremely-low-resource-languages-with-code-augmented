@@ -20,6 +20,9 @@
   retrieved text/code rules. The pipeline is implemented and evaluable, but it
   is not part of the current claimed score surface because no pipeline output
   files have been generated yet.
+- Default `scripts/run.sh` and `scripts/reproduce.sh` regenerate the current
+  validated score surface. The optional end-to-end pipeline can be run with
+  `RUN_PIPELINE=1` or directly through `scripts/pipeline.sh`.
 
 ## Results
 
@@ -63,6 +66,10 @@
 - The evaluator now reports both text-rule and code-rule retrieval when both
   output files are present, so `scores.json` captures the baseline and proposed
   retrieval conditions under the same protocol.
+- These results restore `core_claim_plus`: the code-rule application advantage
+  holds in both translation directions, and the code-rule retrieval advantage
+  holds in both retrieval directions with retrieved-rule count reported as a
+  constraint.
 - A continuation audit found that retrieval and application were previously
   scored independently. `method/run_application.py` now supports
   `retrieved_text_rule` and `retrieved_code_rule`, and `scripts/pipeline.sh`
@@ -73,10 +80,10 @@
 ## Remaining
 
 - Optional extensions for a future agent: run `scripts/pipeline.sh` to score
-  the end-to-end retrieved-rule translation experiments from Table 6, run the
-  full 608-example retrieval benchmark with Qwen2.5-7B, run full rule
-  application with 7B, and reproduce the multi-rule application setting from
-  Table 5.
+  the end-to-end retrieved-rule translation experiments from Table 6
+  (`RUN_PIPELINE=1` in the top-level scripts), run the full 608-example
+  retrieval benchmark with Qwen2.5-7B, run full rule application with 7B, and
+  reproduce the multi-rule application setting from Table 5.
 
 ## Issues
 
@@ -111,6 +118,9 @@
   four experiments actually present in `scoring/scores.json`; unscored
   end-to-end pipeline support remains documented as future work rather than as
   a claimed score target.
+- A subsequent continuation audit made the optional pipeline opt-in in
+  `scripts/run.sh` and `scripts/reproduce.sh`, then restored the milestone to
+  `core_claim_plus` based on the four validated scored experiments.
 
 ## Deviations from Paper
 

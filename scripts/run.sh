@@ -20,6 +20,8 @@ if [ ! -s "$OUTPUTS_DIR/retrieval_za2zh_text.jsonl" ] || \
 fi
 
 LIMIT=0 OUTPUTS_DIR="$OUTPUTS_DIR" bash scripts/baseline.sh bm25
-LIMIT="${PIPELINE_LIMIT:-32}" OUTPUTS_DIR="$OUTPUTS_DIR" bash scripts/pipeline.sh
+if [ "${RUN_PIPELINE:-0}" = "1" ]; then
+  LIMIT="${PIPELINE_LIMIT:-32}" OUTPUTS_DIR="$OUTPUTS_DIR" bash scripts/pipeline.sh
+fi
 bash scripts/evaluate.sh "$OUTPUTS_DIR"
 python validate.py --compare

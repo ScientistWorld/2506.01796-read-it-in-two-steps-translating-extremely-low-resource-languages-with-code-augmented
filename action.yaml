@@ -4,5 +4,5 @@
 action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Core claim reproduced and packaged: method/eval/scoring/docs are runnable and validated; optional end-to-end pipeline support is implemented but unscored."
+milestone: core_claim_plus
+notes: "Core claim plus restored after audit: application and retrieval claims are reproduced on both directions with runnable method/eval/scoring/docs; optional pipeline remains opt-in."
