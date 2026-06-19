@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Re-run split scoring after enlarging the hidden test selector to two of three secret hash buckets, reducing retrieval-slice variance while still excluding train-selected items."
+notes: "Hidden hash train/test split; 30 train metric values, 30 test metric values across 10 matched experiment-method pairs; regenerated test scores after enlarging hidden test slice; no nulls, no byte-identical slices, post-design validator passes."
