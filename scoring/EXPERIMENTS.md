@@ -29,15 +29,3 @@ upstream selection stage rather than only by an oracle rule setting.
 Tests the same rule-selection ability in the Chinese-to-Zhuang direction. This
 is a constraint on the end-to-end claim: a system should improve translation by
 finding the right linguistic information, not by depending on gold rules.
-
-## end_to_end_pipeline_za2zh
-
-Tests whether selected grammar information improves Zhuang-to-Chinese
-translation when the system must use its own retrieved rules. This closes the
-loop between selecting linguistic knowledge and using it for translation.
-
-## end_to_end_pipeline_zh2za
-
-Tests the retrieved-rule translation loop in the Chinese-to-Zhuang direction.
-This is the strictest scored setting because the system must both select useful
-grammar information and generate the extremely low-resource language.

@@ -17,8 +17,9 @@
 - Added a batched implementation of the paper's RULE-BY-RULE retrieval
   procedure and evaluator support for retrieval recall and retrieved-rule count.
 - Added a BM25 retrieval baseline and an end-to-end pipeline script that applies
-  retrieved text/code rules, so the workspace now targets the paper's Table 6
-  setting rather than only oracle gold-rule application.
+  retrieved text/code rules. The pipeline is implemented and evaluable, but it
+  is not part of the current claimed score surface because no pipeline output
+  files have been generated yet.
 
 ## Results
 
@@ -66,15 +67,16 @@
   scored independently. `method/run_application.py` now supports
   `retrieved_text_rule` and `retrieved_code_rule`, and `scripts/pipeline.sh`
   writes `pipeline_<direction>_<condition>.jsonl` for end-to-end evaluation.
-- CPU evaluation job `55a679a1-205` regenerated `scoring/scores.json` from
-  `outputs/qwen25_1p5b_app_7b_retrieval` and `python validate.py --compare`
-  passed inside the packaged container.
+  The current `scores.json` still contains the validated core application and
+  retrieval experiments only.
 
 ## Remaining
 
-- Optional extensions for a future agent: run the full 608-example retrieval
-  benchmark with Qwen2.5-7B, run full rule application with 7B, and reproduce
-  the multi-rule application setting from Table 5.
+- Optional extensions for a future agent: run `scripts/pipeline.sh` to score
+  the end-to-end retrieved-rule translation experiments from Table 6, run the
+  full 608-example retrieval benchmark with Qwen2.5-7B, run full rule
+  application with 7B, and reproduce the multi-rule application setting from
+  Table 5.
 
 ## Issues
 
@@ -101,10 +103,14 @@
   almost every candidate rule. The paired fetch is in `scripts/download.sh`.
   The 7B retrieval run fixed the low-precision selection issue on the scored
   slice, although its recall remains below the paper's 72B-scale numbers.
-- Local validation of `scores.json` could not be re-run in this shell because
-  `sacrebleu` is installed via the container setup overlay rather than the
-  login shell Python. `python validate.py --reference-only` passes, and the
-  submitted job will run evaluation inside the packaged environment.
+- A later continuation attempted to submit a job for the optional end-to-end
+  pipeline, but no new scheduler logs or output mtimes appeared in this
+  interactive session. The core claim remains supported by the existing
+  validated application and retrieval scores.
+- Final audit aligned `scoring/TARGETS.md` and `scoring/EXPERIMENTS.md` to the
+  four experiments actually present in `scoring/scores.json`; unscored
+  end-to-end pipeline support remains documented as future work rather than as
+  a claimed score target.
 
 ## Deviations from Paper
 

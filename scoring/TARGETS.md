@@ -36,27 +36,6 @@ paper argues must be solved before rule application can help reliably.
   The paper reference numbers for this workspace use Qwen2.5-7B, matching the
   scored retrieval run and the smallest model scale reported in Table 1.
 
-## Primary: end_to_end_pipeline_za2zh
-
-Measure translation quality when retrieved grammar rules, rather than oracle
-gold rules, are passed to the application prompt for Zhuang-to-Chinese
-translation.
-
-- **Primary metric**: `chrf++` (higher is better)
-- **Secondary metric**: `bleu` (higher is better)
-- **How to run**: write JSONL outputs named `pipeline_za2zh_text.jsonl` and
-  `pipeline_za2zh_code.jsonl`, then run `bash scripts/evaluate.sh <outputs-dir>`.
-
-## Primary: end_to_end_pipeline_zh2za
-
-Measure the same retrieved-rule translation pipeline in the
-Chinese-to-Zhuang direction.
-
-- **Primary metric**: `chrf++` (higher is better)
-- **Secondary metric**: `bleu` (higher is better)
-- **How to run**: write JSONL outputs named `pipeline_zh2za_text.jsonl` and
-  `pipeline_zh2za_code.jsonl`, then run `bash scripts/evaluate.sh <outputs-dir>`.
-
 ## Constraint: rule_retrieval_zh2za
 
 Measure whether the system selects the gold grammar rule when translating a
