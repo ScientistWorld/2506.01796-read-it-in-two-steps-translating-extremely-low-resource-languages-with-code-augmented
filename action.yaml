@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run the newly added RULE-BY-RULE retrieval reproduction on a 32-example ZHUANGRULES slice with Qwen2.5-1.5B, then evaluate retrieval plus existing full rule-application outputs."
+notes: "Rerun RULE-BY-RULE retrieval on the same 32-example ZHUANGRULES slice with Qwen2.5-7B-Instruct to improve the retrieved-rule-count constraint, then evaluate with existing full rule-application outputs."

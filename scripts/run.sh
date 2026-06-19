@@ -13,9 +13,12 @@ set -e
 
 cd /home/user
 
-MODEL_PATH="${MODEL_PATH:-/home/user/checkpoints/Qwen2.5-1.5B-Instruct}" \
+mkdir -p outputs/qwen25_1p5b_app_7b_retrieval
+cp outputs/full_qwen25_1p5b/*_rule.jsonl outputs/qwen25_1p5b_app_7b_retrieval/
+
+MODEL_PATH="${MODEL_PATH:-/home/user/checkpoints/Qwen2.5-7B-Instruct}" \
 LIMIT_RETRIEVAL=32 \
 RETRIEVAL_BATCH_SIZE=4 \
 RETRIEVAL_MAX_NEW_TOKENS=32 \
-OUTPUTS_DIR=outputs/full_qwen25_1p5b \
+OUTPUTS_DIR=outputs/qwen25_1p5b_app_7b_retrieval \
 bash scripts/retrieval.sh

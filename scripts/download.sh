@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 3.5 GB
-# Estimated disk usage after extraction: 3.6 GB
+# Estimated total download size: 18.5 GB
+# Estimated disk usage after extraction: 18.6 GB
 #
 # This script writes to workspace-local paths so a future user with just the
 # workspace can run it and get every required artifact.
@@ -25,6 +25,28 @@ if [ ! -e checkpoints/Qwen2.5-1.5B-Instruct/config.json ]; then
   huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
     --local-dir checkpoints/Qwen2.5-1.5B-Instruct
 fi
+
+download_qwen25_7b_file() {
+  local name="$1"
+  local url="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/${name}"
+  if [ ! -s "checkpoints/Qwen2.5-7B-Instruct/${name}" ]; then
+    curl -L --fail --retry 5 --continue-at - \
+      -o "checkpoints/Qwen2.5-7B-Instruct/${name}" "$url"
+  fi
+}
+
+mkdir -p checkpoints/Qwen2.5-7B-Instruct
+download_qwen25_7b_file config.json
+download_qwen25_7b_file generation_config.json
+download_qwen25_7b_file merges.txt
+download_qwen25_7b_file model.safetensors.index.json
+download_qwen25_7b_file tokenizer.json
+download_qwen25_7b_file tokenizer_config.json
+download_qwen25_7b_file vocab.json
+download_qwen25_7b_file model-00001-of-00004.safetensors
+download_qwen25_7b_file model-00002-of-00004.safetensors
+download_qwen25_7b_file model-00003-of-00004.safetensors
+download_qwen25_7b_file model-00004-of-00004.safetensors
 
 if [ ! -e data/downloads/ZhuangRules-main.zip ]; then
   wget -O data/downloads/ZhuangRules-main.zip \

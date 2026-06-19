@@ -40,6 +40,15 @@
 - Added a rule-by-rule retrieval runner and method-independent retrieval
   evaluator so the next job can score the paper's retrieval bottleneck directly.
 
+### [2026-06-19 00:00] - core_claim
+- The first rule-by-rule retrieval job completed on a 32-example slice with
+  Qwen2.5-1.5B-Instruct and wrote retrieval scores for both directions.
+- The retrieval pipeline is valid, but the 1.5B model selected nearly all
+  rules, so its high recall does not reproduce the paper's low retrieved-rule
+  count constraint.
+- Downloaded Qwen2.5-7B-Instruct and prepared a 7B retrieval rerun without
+  changing the paper's RULE-BY-RULE procedure.
+
 ## Stop Justification
 - Not stopped. The next submitted job extends the reproduction with
-  rule-by-rule retrieval scores on a 32-example slice.
+  rule-by-rule retrieval scores on a 32-example slice at 7B model scale.

@@ -34,13 +34,22 @@
 - These full-set results support the core rule-application claim: representing
   the grammar rule as code improves translation over both no-rule and textual
   rule conditions in both directions.
+- Rule-by-rule retrieval job (`outputs/full_qwen25_1p5b`, 32 examples per
+  direction, Qwen2.5-1.5B-Instruct):
+  - Zhuang-to-Chinese: text recall/avg-rules 90.6250/102.2188, code
+    90.6250/98.8438.
+  - Chinese-to-Zhuang: text recall/avg-rules 96.8750/106.2812, code
+    93.7500/95.7500.
+  - This run verifies the retrieval pipeline, but the 1.5B model selects nearly
+    all candidate rules. The next job reruns the same retrieval procedure with
+    Qwen2.5-7B-Instruct, the smallest model scale reported by the paper.
 
 ## Remaining
 
-- Run the new rule-by-rule retrieval job and compare code-rule retrieval with
-  text-rule retrieval.
-- Run a larger model if Qwen2.5-1.5B is too weak to demonstrate the code-rule
-  benefit.
+- Run the rule-by-rule retrieval job at Qwen2.5-7B scale and compare code-rule
+  retrieval with text-rule retrieval.
+- If 7B retrieval is still poorly calibrated, add BM25 top-k retrieval as a
+  scored paper baseline so future agents have a non-LLM retrieval reference.
 
 ## Issues
 
@@ -53,6 +62,9 @@
 - The paper uses 7B/70B/72B LLMs. The current reproduction uses the locally
   available Qwen2.5-1.5B checkpoint to keep GPU cost bounded while preserving
   the prompt-based procedure.
+- Qwen2.5-7B-Instruct was downloaded into
+  `checkpoints/Qwen2.5-7B-Instruct` after the 1.5B retrieval run selected
+  almost every candidate rule. The paired fetch is in `scripts/download.sh`.
 - Local validation of `scores.json` could not be re-run in this shell because
   `sacrebleu` is installed via the container setup overlay rather than the
   login shell Python. `python validate.py --reference-only` passes, and the
@@ -61,6 +73,8 @@
 ## Deviations from Paper
 
 - Model scale: the paper reports Qwen2.5-7B/72B and Llama-3.1-70B. The
-  current jobs use Qwen2.5-1.5B-Instruct because it is already available
-  locally and is sufficient to test the exact prompt-based procedure. This is a
-  scale deviation, not an algorithm replacement.
+  completed rule-application jobs use Qwen2.5-1.5B-Instruct because it was
+  already available locally and is sufficient to test the exact prompt-based
+  procedure. The next retrieval job uses Qwen2.5-7B-Instruct to reduce this
+  scale deviation for the retrieval stage. These are scale deviations, not
+  algorithm replacements.
