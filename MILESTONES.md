@@ -19,3 +19,7 @@
 ### [2026-06-19 00:00] - core_claim_plus
 - Added and ran the paper's RULE-BY-RULE retrieval procedure on a 32-example slice with Qwen2.5-7B.
 - Code-rule retrieval improves recall over text-rule retrieval in both translation directions while keeping retrieved-rule counts near the paper's scale.
+
+### [2026-06-19 22:35] - core_claim_plus
+- Regenerated `scoring/scores.json` in CPU job `55a679a1-205` after adding text-rule retrieval scoring.
+- `python validate.py --compare` passed inside the packaged container.

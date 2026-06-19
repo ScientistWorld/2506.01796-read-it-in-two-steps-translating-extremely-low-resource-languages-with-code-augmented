@@ -55,12 +55,16 @@
 - The evaluator now reports both text-rule and code-rule retrieval when both
   output files are present, so `scores.json` captures the baseline and proposed
   retrieval conditions under the same protocol.
+- CPU evaluation job `55a679a1-205` regenerated `scoring/scores.json` from
+  `outputs/qwen25_1p5b_app_7b_retrieval` and `python validate.py --compare`
+  passed inside the packaged container.
 
 ## Remaining
 
-- Optional extensions: run the full 608-example retrieval benchmark with
-  Qwen2.5-7B, run full rule application with 7B, and add BM25 top-k retrieval
-  as a scored paper baseline.
+- Optional extensions for a future agent: run the full 608-example retrieval
+  benchmark with Qwen2.5-7B, run full rule application with 7B, add BM25
+  top-k retrieval as a separate scored baseline, and reproduce the multi-rule
+  application setting from Table 5.
 
 ## Issues
 
@@ -69,8 +73,7 @@
   problem, evaluation, method, and overview documents.
 - Continuation audit found that the evaluator had been fixed to support
   text-rule retrieval, but the committed `scores.json` was generated before
-  that fix. A CPU evaluation job is submitted to regenerate `scores.json` from
-  `outputs/qwen25_1p5b_app_7b_retrieval`.
+  that fix. CPU job `55a679a1-205` regenerated `scores.json` successfully.
 - The upstream `data.zip` uses AES encryption, which default `unzip` cannot
   extract. The workspace uses `pyzipper`, declared in `environment/setup.sh`.
 - The scheduler-provided absolute stdout/stderr paths were not mounted in this
