@@ -1,128 +1,151 @@
 # Overview
-# Overview
 
-This paper studies whether LLMs can use grammar books for extremely
-low-resource translation. It introduces ZHUANGRULES, a controlled Zhuang-Chinese
-dataset with grammar rules, examples, lexicons, and code-form rule
-representations.
+**Paper ID:** 2506.01796
 
-The central claim is that grammar use should be split into retrieval and
-application, and that code-form grammar rules improve both stages. The current
-workspace packages the released data and implements the rule-application
-reproduction path for no-rule, textual-rule, and code-rule prompts.
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+**Title:** Read it in Two Steps: Translating Extremely Low-Resource Languages
+with Code-Augmented Grammar Books
+
+**Domain:** Low-resource machine translation / LLM prompting
+
+**TL;DR:** The paper shows that grammar-book translation works better when the
+model first retrieves relevant rules and then applies grammar rules represented
+as code-like procedural functions.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper studies whether LLMs can use grammar books for extremely low-resource
+translation. It introduces ZHUANGRULES, a controlled Zhuang-Chinese dataset with
+grammar rules, examples, lexicons, interlinear gloss annotations, and code-form
+rule representations. The paper finds that rule retrieval is a major bottleneck
+and that code-format grammar rules improve both retrieval and translation rule
+application.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- On ZHUANGRULES, gold code rules improve average translation quality over gold
+  textual rules in the paper's Table 2.
+- RULE-BY-RULE retrieval substantially improves recall over full-book prompting,
+  and code rules further improve retrieval in most reported settings.
+- Combining code rules with rule-by-rule retrieval improves end-to-end chrF++
+  over full-book textual grammar prompting in the paper's Table 6.
 
 ---
 
-# Problem Definition
 # Problem
 
 Translate between Zhuang and Chinese in an extremely low-resource setting where
-the model is given a sentence-level bilingual lexicon and a grammar book.
+no supervised training corpus is assumed. Each test item provides a source
+sentence and a sentence-level bilingual lexicon; the workspace also provides a
+small grammar-resource collection and example material.
 
-The reusable task is to produce translations for ZHUANGRULES examples. Each
-example includes a source sentence, target reference, lexical translations for
-the source words, and the grammar-rule metadata needed for controlled
-evaluation. A method may use the grammar resources, lexicon, and examples
-provided in `data/`, but evaluation only reads the method's generated JSONL
-outputs.
-
-Success is measured by translation quality on Zhuang-to-Chinese and
-Chinese-to-Zhuang examples, plus rule-retrieval quality when retrieval outputs
-are available.
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The reusable task is to produce translations for the released ZHUANGRULES
+examples. A method may use the grammar resources, lexicon, and examples under
+`data/`, but evaluation reads only the generated JSONL outputs.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a general language model use limited linguistic resources to translate an
+extremely low-resource language more accurately than it can with lexical
+information alone?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Most languages do not have enough parallel data for conventional machine
+translation training. A good solution would make existing dictionaries,
+grammars, and small example sets useful for translation without requiring a new
+large corpus.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should produce higher-quality translations in both
+directions and, when it performs grammar selection, should identify relevant
+grammar entries without simply selecting the whole resource for every sentence.
 
 ---
 
-# Paper's Method
 # Method
 
 The paper decomposes grammar-book translation into two stages:
 
 1. Retrieve the grammar rules relevant to a source sentence.
-2. Apply the selected rule or rules in an LLM prompt to generate the translation.
-
-The proposed method represents grammar rules as code-like Python pseudocode.
-Each code rule has a natural-language description and a function body that
-spells out the procedural translation or rule-checking steps. The best-practice
-pipeline converts grammar-book rules to code, performs rule-by-rule relevance
-classification over code rules, then prompts the LLM to translate using the
-retrieved code rules and lexical dictionary.
-
-This workspace uses the authors' released repository under `method/ZhuangRules`
-and wraps its prompt builders in `method/run_application.py` for reproducible
-local-model inference.
-How the paper approaches the problem, i.e. the paper's core contributions.
+2. Apply the selected rule or rules in an LLM prompt to generate the
+   translation.
 
 ## Key Contribution
 
-<!-- What is the paper's main contribution? -->
+The key contribution is representing grammar rules as code-like Python
+pseudocode. Each code rule contains a short description and a function body that
+spells out the procedural steps for applying the rule during translation.
 
 ## Approach
 
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
+For rule retrieval, the paper compares full-book prompting with a
+RULE-BY-RULE strategy. The latter asks the model to judge each candidate rule's
+relevance to a test sentence independently, reducing the context length and
+turning retrieval into repeated binary decisions.
+
+For rule application, the model receives the test sentence, a bilingual
+lexicon, optional parallel examples, and either no grammar rule, a textual
+grammar rule, or a code-format grammar rule. It then greedily decodes the
+translation. The proposed best-practice pipeline converts grammar entries to
+code, performs rule-by-rule retrieval over the code entries, and applies the
+retrieved code rules during translation.
+
+This workspace uses the authors' released ZHUANGRULES repository under
+`method/ZhuangRules` and wraps its prompt builders in
+`method/run_application.py` and `method/run_retrieval.py` for local model
+inference.
 
 ## Main Claims
 
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The primary claim is that code-format grammar rules improve translation quality
+when the relevant rule is supplied. A second claim is that code-format rules and
+rule-by-rule retrieval improve the rule-selection bottleneck. Together these
+support the end-to-end claim that grammar books are more useful when rules are
+selected and represented procedurally.
 
 ---
 
 # Evaluation
-# Evaluation
 
-Evaluation reads JSONL output files from an outputs directory. Each line must
-contain `id`, `query`, `gold`, `pred`, `prompt`, `condition`, and `direction`.
-`scripts/evaluate.sh` calls `eval/evaluate_outputs.py` and writes
-`scoring/scores.json`.
+Evaluation reads method outputs from an outputs directory and writes
+`scoring/scores.json`. It does not import from `method/`, so future methods can
+be scored as long as they write the same JSONL formats.
 
-Translation experiments use corpus BLEU and chrF++ averaged by grammar rule, as
-in the paper's released evaluator. The current implemented evaluator supports:
-
-- `rule_application_za2zh`
-- `rule_application_zh2za`
-
-The paper's reported reference values in `scoring/reference.json` also include
-rule retrieval recall and average retrieved rule count from Table 1. Retrieval
-output evaluation remains the next expansion after the smoke job.
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Application rows must contain `id`, `query`, `gold`, `pred`, `condition`, and
+`direction`. Retrieval rows must contain `id`, `query`, `gold_rule_id`,
+`retrieved_rule_ids`, `condition`, and `direction`.
 
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Translation quality is measured with corpus BLEU and chrF++ averaged by
+grammar-rule group. Higher values are better.
+
+Grammar selection is measured with recall, the percentage of examples whose
+gold grammar entry appears in the retrieved set. The evaluator also reports the
+average number of retrieved rules. Higher recall is better; for a fixed recall,
+fewer retrieved rules is better because selecting too many rules weakens the
+selection constraint.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+`scoring/reference.json` contains the paper's reported targets for no-rule,
+gold textual-rule, gold code-rule, and rule-by-rule retrieval settings. The
+reproduced scores may use smaller local models, but should preserve experiment
+names when the protocol matches and should document model-scale deviations.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run:
+
+```bash
+bash scripts/evaluate.sh <outputs-dir>
+```
+
+The script scans for application files named like
+`za2zh_code_rule.jsonl` and retrieval files named like
+`retrieval_za2zh_code.jsonl`, computes all available metrics, and writes the
+standard score file.
 
 ---
 
@@ -232,12 +255,39 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-19 00:00] - none
+- Started from a partially initialized ZHUANGRULES reproduction workspace.
+- Identified the paper's central claim: code-format grammar rules improve both rule retrieval and rule application for extremely low-resource translation.
+
+### [2026-06-19 00:00] - method_runs
+- The released ZHUANGRULES data and upstream prompt builders are wired into local wrappers.
+- Rule-application prompts run end-to-end with a local Qwen2.5 model and write reusable JSONL outputs.
+
+### [2026-06-19 00:00] - core_claim
+- Full released ZHUANGRULES rule-application evaluation with Qwen2.5-1.5B shows code rules outperform both no-rule and textual-rule conditions in both directions.
+- Evaluation writes `scoring/scores.json` from generated outputs rather than paper constants.
+
+### [2026-06-19 00:00] - core_claim_plus
+- Added and ran the paper's RULE-BY-RULE retrieval procedure on a 32-example slice with Qwen2.5-7B.
+- Code-rule retrieval improves recall over text-rule retrieval in both translation directions while keeping retrieved-rule counts near the paper's scale.
+
+### [2026-06-19 22:35] - core_claim_plus
+- Regenerated `scoring/scores.json` in CPU job `55a679a1-205` after adding text-rule retrieval scoring.
+- `python validate.py --compare` passed inside the packaged container.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
