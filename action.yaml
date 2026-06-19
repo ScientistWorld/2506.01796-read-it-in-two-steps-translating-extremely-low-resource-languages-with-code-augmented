@@ -1,8 +1,9 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 1
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim plus restored after audit: application and retrieval claims are reproduced on both directions with runnable method/eval/scoring/docs; optional pipeline remains opt-in."
+notes: ""
