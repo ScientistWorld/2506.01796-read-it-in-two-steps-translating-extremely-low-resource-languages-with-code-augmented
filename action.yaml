@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Repointed public Qwen model downloads to data/downloads with executable curl fetches and aligned script defaults."
+notes: "Run end-to-end retrieved-rule translation pipeline from existing retrieval artifacts and regenerate train/test scores with data-owned labels."

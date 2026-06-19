@@ -31,6 +31,11 @@ RETRIEVAL_METHOD_MAP = {
 }
 
 
+def load_references(data_path: Path) -> dict[str, dict]:
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    return {item["id"]: item for item in data}
+
+
 def has_english_char(text: str) -> bool:
     return any(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in text)
 
@@ -73,15 +78,18 @@ def post_process(text: str, lang: str) -> str:
     return text.strip()
 
 
-def score_file(path: Path, lang: str) -> dict[str, float]:
+def score_file(path: Path, lang: str, references: dict[str, dict]) -> dict[str, float]:
     bleu = BLEU(lowercase=True, tokenize="zh" if lang == "zh" else None, effective_order=True)
     chrfpp = CHRF(word_order=2, lowercase=True)
 
     by_rule: dict[str, list[dict]] = defaultdict(list)
     for line in path.read_text(encoding="utf-8").splitlines():
         item = json.loads(line)
-        rule_id = item["id"].split("-")[1]
-        item["gold"] = post_process(item["gold"], lang)
+        item_id = item["id"]
+        if item_id not in references:
+            raise KeyError(f"{path} contains unknown example id: {item_id}")
+        rule_id = item_id.split("-")[1]
+        item["gold"] = post_process(references[item_id][lang], lang)
         item["pred"] = post_process(item["pred"], lang)
         by_rule[rule_id].append(item)
 
@@ -106,7 +114,7 @@ def score_retrieval_file(path: Path) -> dict[str, float]:
     for line in path.read_text(encoding="utf-8").splitlines():
         item = json.loads(line)
         retrieved_rule_ids = item.get("retrieved_rule_ids", item.get("predicted_rule_ids", []))
-        gold_rule_id = item.get("gold_rule_id") or item["id"].split("-test-", 1)[0]
+        gold_rule_id = item["id"].split("-test-", 1)[0]
         recalls.append(1.0 if gold_rule_id in retrieved_rule_ids else 0.0)
         retrieved_counts.append(float(len(set(retrieved_rule_ids))))
 
@@ -121,9 +129,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--outputs-dir", default="outputs")
     parser.add_argument("--scores-path", default="scoring/scores.json")
+    parser.add_argument("--data-path", default="data/zhuangrules_release/data/zhuangrules_v0_for_test.json")
     args = parser.parse_args()
 
     outputs_dir = Path(args.outputs_dir)
+    references = load_references(Path(args.data_path))
     scores: dict[str, dict] = {"experiments": {}}
     for direction, lang in [("za2zh", "zh"), ("zh2za", "za")]:
         exp_name = f"rule_application_{direction}"
@@ -131,7 +141,7 @@ def main() -> None:
         for condition, method_name in METHOD_MAP.items():
             path = outputs_dir / f"{direction}_{condition}.jsonl"
             if path.exists():
-                results[method_name] = score_file(path, lang)
+                results[method_name] = score_file(path, lang, references)
         if results:
             scores["experiments"][exp_name] = {"results": results}
 
@@ -141,7 +151,7 @@ def main() -> None:
         for condition, method_name in PIPELINE_METHOD_MAP.items():
             path = outputs_dir / f"pipeline_{direction}_{condition}.jsonl"
             if path.exists():
-                results[method_name] = score_file(path, lang)
+                results[method_name] = score_file(path, lang, references)
         if results:
             scores["experiments"][exp_name] = {"results": results}
 

@@ -76,6 +76,9 @@
   writes `pipeline_<direction>_<condition>.jsonl` for end-to-end evaluation.
   The current `scores.json` still contains the validated core application and
   retrieval experiments only.
+- The evaluator now loads translation references and gold rule ids from
+  `data/zhuangrules_release/data/zhuangrules_v0_for_test.json` instead of
+  trusting labels embedded in method output JSONL artifacts.
 
 ## Remaining
 
@@ -121,6 +124,11 @@
 - A subsequent continuation audit made the optional pipeline opt-in in
   `scripts/run.sh` and `scripts/reproduce.sh`, then restored the milestone to
   `core_claim_plus` based on the four validated scored experiments.
+- A new continuation prepared `scripts/run.sh` to run the optional end-to-end
+  pipeline from the existing Qwen2.5-7B retrieval artifacts and then regenerate
+  train/test scores. Local syntax checks passed; local score regeneration could
+  not be run outside the container because `sacrebleu` is installed by
+  `environment/setup.sh`, not on the login-node Python.
 
 ## Deviations from Paper
 

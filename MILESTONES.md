@@ -27,3 +27,10 @@
   both directions while reporting retrieved-rule count as a constraint.
 - Made optional end-to-end pipeline execution opt-in so default reproduction
   scripts regenerate the current validated score surface.
+
+### [2026-06-19 23:32] - core_claim_plus
+- Hardened evaluation so labels are loaded from `data/`, not from method
+  output artifacts.
+- Prepared a GPU job to run the implemented end-to-end retrieved-rule
+  translation pipeline and regenerate train/test scores. Milestone remains
+  `core_claim_plus` until those job results are available.
