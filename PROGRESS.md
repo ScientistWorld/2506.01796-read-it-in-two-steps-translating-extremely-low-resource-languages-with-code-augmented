@@ -129,6 +129,11 @@
   train/test scores. Local syntax checks passed; local score regeneration could
   not be run outside the container because `sacrebleu` is installed by
   `environment/setup.sh`, not on the login-node Python.
+- Current continuation fixed the main evaluator to report `exact_match` and
+  `selection_f1`, matching the metrics already produced by the train/test
+  evaluators. The next submitted job runs the Table 6-style retrieved-rule
+  application pipeline on the existing retrieval artifacts, then regenerates
+  `scores.json`, `scores_train.json`, and `scores_test.json`.
 
 ## Deviations from Paper
 

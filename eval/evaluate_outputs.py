@@ -95,32 +95,43 @@ def score_file(path: Path, lang: str, references: dict[str, dict]) -> dict[str, 
 
     per_rule_bleu = []
     per_rule_chrf = []
+    per_rule_exact = []
     for items in by_rule.values():
         refs = [[item["gold"] for item in items]]
         preds = [item["pred"] for item in items]
         per_rule_bleu.append(bleu.corpus_score(preds, refs).score)
         per_rule_chrf.append(chrfpp.corpus_score(preds, refs).score)
+        per_rule_exact.append(
+            sum(1.0 for item in items if item["pred"] == item["gold"]) / len(items)
+        )
 
     mean = lambda values: sum(values) / len(values) if values else 0.0
     return {
         "bleu": round(float(mean(per_rule_bleu)), 4),
         "chrf++": round(float(mean(per_rule_chrf)), 4),
+        "exact_match": round(float(mean(per_rule_exact) * 100.0), 4),
     }
 
 
 def score_retrieval_file(path: Path) -> dict[str, float]:
     recalls = []
+    selection_f1s = []
     retrieved_counts = []
     for line in path.read_text(encoding="utf-8").splitlines():
         item = json.loads(line)
-        retrieved_rule_ids = item.get("retrieved_rule_ids", item.get("predicted_rule_ids", []))
+        retrieved_rule_ids = set(item.get("retrieved_rule_ids", item.get("predicted_rule_ids", [])))
         gold_rule_id = item["id"].split("-test-", 1)[0]
-        recalls.append(1.0 if gold_rule_id in retrieved_rule_ids else 0.0)
-        retrieved_counts.append(float(len(set(retrieved_rule_ids))))
+        retrieved_count = len(retrieved_rule_ids)
+        hit = gold_rule_id in retrieved_rule_ids
+        recalls.append(1.0 if hit else 0.0)
+        precision = (1.0 / retrieved_count) if hit and retrieved_count else 0.0
+        selection_f1s.append((2.0 * precision / (1.0 + precision)) if hit else 0.0)
+        retrieved_counts.append(float(retrieved_count))
 
     mean = lambda values: sum(values) / len(values) if values else 0.0
     return {
         "recall": round(float(mean(recalls) * 100.0), 4),
+        "selection_f1": round(float(mean(selection_f1s) * 100.0), 4),
         "avg_retrieved_rules": round(float(mean(retrieved_counts)), 4),
     }
 

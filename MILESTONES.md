@@ -41,3 +41,11 @@
 - Kept `core_claim_plus`: the scored surface covers rule application and rule
   retrieval in both directions; the optional end-to-end pipeline remains
   implemented but unscored.
+
+### [2026-06-19 23:40] - core_claim_plus
+- Added `exact_match` and `selection_f1` to the main evaluator so
+  `scoring/scores.json` matches the metric contract already used by the
+  train/test evaluators.
+- Prepared a GPU validation job to run the implemented retrieved-rule
+  application pipeline from existing retrieval artifacts, then regenerate all
+  score files inside the reproducible container.

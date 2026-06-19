@@ -8,52 +8,26 @@ MODEL_PATH="${MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-1.5B-Instruct
 LIMIT="${LIMIT:-32}"
 export OUTPUTS_DIR MODEL_PATH LIMIT
 
-if [ ! -d "$MODEL_PATH" ]; then
-  echo "Missing local model directory: $MODEL_PATH" >&2
-  echo "Run scripts/download.sh on an internet-enabled node before submitting." >&2
-  exit 2
-fi
-
-for direction in za2zh zh2za; do
-  for condition in text code; do
-    retrieval_path="$OUTPUTS_DIR/retrieval_${direction}_${condition}.jsonl"
-    if [ ! -s "$retrieval_path" ]; then
-      echo "Missing retrieval artifact for pipeline job: $retrieval_path" >&2
-      exit 2
-    fi
-  done
+for required in \
+  "$MODEL_PATH/config.json" \
+  "$OUTPUTS_DIR/za2zh_no_rule.jsonl" \
+  "$OUTPUTS_DIR/za2zh_text_rule.jsonl" \
+  "$OUTPUTS_DIR/za2zh_code_rule.jsonl" \
+  "$OUTPUTS_DIR/zh2za_no_rule.jsonl" \
+  "$OUTPUTS_DIR/zh2za_text_rule.jsonl" \
+  "$OUTPUTS_DIR/zh2za_code_rule.jsonl" \
+  "$OUTPUTS_DIR/retrieval_za2zh_text.jsonl" \
+  "$OUTPUTS_DIR/retrieval_za2zh_code.jsonl" \
+  "$OUTPUTS_DIR/retrieval_zh2za_text.jsonl" \
+  "$OUTPUTS_DIR/retrieval_zh2za_code.jsonl"; do
+  if [ ! -s "$required" ]; then
+    echo "Missing required scored artifact: $required" >&2
+    exit 2
+  fi
 done
 
 bash scripts/pipeline.sh
-
+bash scripts/evaluate.sh "$OUTPUTS_DIR"
 bash scripts/evaluate_train.sh "$OUTPUTS_DIR"
 bash scripts/evaluate_test.sh "$OUTPUTS_DIR"
-
-python - <<'PY'
-import json
-from pathlib import Path
-
-train = json.loads(Path("scoring/scores_train.json").read_text(encoding="utf-8"))
-test = json.loads(Path("scoring/scores_test.json").read_text(encoding="utf-8"))
-
-train_pairs = {
-    (exp, method)
-    for exp, data in train.get("experiments", {}).items()
-    for method in data.get("results", {})
-}
-test_pairs = {
-    (exp, method)
-    for exp, data in test.get("experiments", {}).items()
-    for method in data.get("results", {})
-}
-if train_pairs != test_pairs:
-    missing_test = sorted(train_pairs - test_pairs)
-    missing_train = sorted(test_pairs - train_pairs)
-    raise SystemExit(
-        "train/test method coverage mismatch\n"
-        f"missing from test: {missing_test}\n"
-        f"missing from train: {missing_train}"
-    )
-
-print(f"Scored {len(train_pairs)} experiment/method pairs on train and test.")
-PY
+python validate.py --compare
