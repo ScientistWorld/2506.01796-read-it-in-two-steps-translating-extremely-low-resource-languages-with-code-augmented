@@ -2,13 +2,15 @@
   "experiments": {
     "rule_retrieval_za2zh": {
       "description": "ZhuangRules rule retrieval for Zhuang-to-Chinese translation with Qwen2.5-7B (paper Table 1).",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
         "recall": {"higher_is_better": true, "coefficient": 1.0},
         "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
+        "bm25_top1": {"type": "baseline", "recall": 26.3, "avg_retrieved_rules": 1.0},
+        "bm25_top5": {"type": "baseline", "recall": 41.6, "avg_retrieved_rules": 5.0},
         "full_book": {"type": "baseline", "recall": 3.1, "avg_retrieved_rules": 2.3},
         "rule_by_rule_text": {"type": "baseline", "recall": 55.1, "avg_retrieved_rules": 2.5},
         "rule_by_rule_code": {"type": "proposed", "recall": 68.4, "avg_retrieved_rules": 3.8}
@@ -16,13 +18,15 @@
     },
     "rule_retrieval_zh2za": {
       "description": "ZhuangRules rule retrieval for Chinese-to-Zhuang translation with Qwen2.5-7B (paper Table 1).",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
         "recall": {"higher_is_better": true, "coefficient": 1.0},
         "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
+        "bm25_top1": {"type": "baseline", "recall": 13.5, "avg_retrieved_rules": 1.0},
+        "bm25_top5": {"type": "baseline", "recall": 27.3, "avg_retrieved_rules": 5.0},
         "full_book": {"type": "baseline", "recall": 5.2, "avg_retrieved_rules": 2.2},
         "rule_by_rule_text": {"type": "baseline", "recall": 67.9, "avg_retrieved_rules": 4.0},
         "rule_by_rule_code": {"type": "proposed", "recall": 80.3, "avg_retrieved_rules": 4.7}
@@ -30,7 +34,7 @@
     },
     "rule_application_za2zh": {
       "description": "Gold-rule ZhuangRules translation from Zhuang to Chinese with Qwen2.5-72B (paper Table 2).",
-      "weight": 0.25,
+      "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
         "bleu": {"higher_is_better": true, "coefficient": 0.5},
@@ -44,7 +48,7 @@
     },
     "rule_application_zh2za": {
       "description": "Gold-rule ZhuangRules translation from Chinese to Zhuang with Qwen2.5-72B (paper Table 2).",
-      "weight": 0.25,
+      "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
         "bleu": {"higher_is_better": true, "coefficient": 0.5},
@@ -54,6 +58,32 @@
         "no_rule": {"type": "baseline", "bleu": 22.1, "chrf++": 49.1},
         "gold_text_rule": {"type": "baseline", "bleu": 51.8, "chrf++": 78.7},
         "gold_code_rule": {"type": "proposed", "bleu": 69.3, "chrf++": 86.7}
+      }
+    },
+    "end_to_end_pipeline_za2zh": {
+      "description": "End-to-end ZhuangRules translation from Zhuang to Chinese after rule-by-rule retrieval with Qwen2.5-72B (paper Table 6).",
+      "weight": 0.15,
+      "primary_metric": "chrf++",
+      "metrics": {
+        "bleu": {"higher_is_better": true, "coefficient": 0.5},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "rule_by_rule_text_to_text_rule": {"type": "baseline", "chrf++": 46.8},
+        "rule_by_rule_code_to_code_rule": {"type": "proposed", "chrf++": 55.7}
+      }
+    },
+    "end_to_end_pipeline_zh2za": {
+      "description": "End-to-end ZhuangRules translation from Chinese to Zhuang after rule-by-rule retrieval with Qwen2.5-72B (paper Table 6).",
+      "weight": 0.15,
+      "primary_metric": "chrf++",
+      "metrics": {
+        "bleu": {"higher_is_better": true, "coefficient": 0.5},
+        "chrf++": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "rule_by_rule_text_to_text_rule": {"type": "baseline", "chrf++": 69.9},
+        "rule_by_rule_code_to_code_rule": {"type": "proposed", "chrf++": 74.3}
       }
     }
   }

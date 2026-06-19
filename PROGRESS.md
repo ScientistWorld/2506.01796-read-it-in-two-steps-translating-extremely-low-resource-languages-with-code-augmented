@@ -16,6 +16,9 @@
   Qwen2.5-1.5B-Instruct.
 - Added a batched implementation of the paper's RULE-BY-RULE retrieval
   procedure and evaluator support for retrieval recall and retrieved-rule count.
+- Added a BM25 retrieval baseline and an end-to-end pipeline script that applies
+  retrieved text/code rules, so the workspace now targets the paper's Table 6
+  setting rather than only oracle gold-rule application.
 
 ## Results
 
@@ -59,6 +62,10 @@
 - The evaluator now reports both text-rule and code-rule retrieval when both
   output files are present, so `scores.json` captures the baseline and proposed
   retrieval conditions under the same protocol.
+- A continuation audit found that retrieval and application were previously
+  scored independently. `method/run_application.py` now supports
+  `retrieved_text_rule` and `retrieved_code_rule`, and `scripts/pipeline.sh`
+  writes `pipeline_<direction>_<condition>.jsonl` for end-to-end evaluation.
 - CPU evaluation job `55a679a1-205` regenerated `scoring/scores.json` from
   `outputs/qwen25_1p5b_app_7b_retrieval` and `python validate.py --compare`
   passed inside the packaged container.
@@ -66,9 +73,8 @@
 ## Remaining
 
 - Optional extensions for a future agent: run the full 608-example retrieval
-  benchmark with Qwen2.5-7B, run full rule application with 7B, add BM25
-  top-k retrieval as a separate scored baseline, and reproduce the multi-rule
-  application setting from Table 5.
+  benchmark with Qwen2.5-7B, run full rule application with 7B, and reproduce
+  the multi-rule application setting from Table 5.
 
 ## Issues
 

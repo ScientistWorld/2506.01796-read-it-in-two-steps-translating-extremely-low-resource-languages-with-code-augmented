@@ -18,9 +18,16 @@ METHOD_MAP = {
     "code_rule": "gold_code_rule",
 }
 
+PIPELINE_METHOD_MAP = {
+    "text": "rule_by_rule_text_to_text_rule",
+    "code": "rule_by_rule_code_to_code_rule",
+}
+
 RETRIEVAL_METHOD_MAP = {
     "text": "rule_by_rule_text",
     "code": "rule_by_rule_code",
+    "bm25_top1": "bm25_top1",
+    "bm25_top5": "bm25_top5",
 }
 
 
@@ -123,6 +130,16 @@ def main() -> None:
         results = {}
         for condition, method_name in METHOD_MAP.items():
             path = outputs_dir / f"{direction}_{condition}.jsonl"
+            if path.exists():
+                results[method_name] = score_file(path, lang)
+        if results:
+            scores["experiments"][exp_name] = {"results": results}
+
+    for direction, lang in [("za2zh", "zh"), ("zh2za", "za")]:
+        exp_name = f"end_to_end_pipeline_{direction}"
+        results = {}
+        for condition, method_name in PIPELINE_METHOD_MAP.items():
+            path = outputs_dir / f"pipeline_{direction}_{condition}.jsonl"
             if path.exists():
                 results[method_name] = score_file(path, lang)
         if results:

@@ -29,7 +29,8 @@ retrieved code rules during translation.
 This workspace uses the authors' released ZHUANGRULES repository under
 `method/ZhuangRules` and wraps its prompt builders in
 `method/run_application.py` and `method/run_retrieval.py` for local model
-inference.
+inference. `scripts/pipeline.sh` runs the end-to-end setting by applying the
+rules selected in retrieval output files.
 
 ## Main Claims
 

@@ -18,5 +18,8 @@ set -e
 
 cd /home/user
 
-bash scripts/method.sh
-bash scripts/retrieval.sh
+LIMIT="${LIMIT:-64}" bash scripts/method.sh
+MODEL_PATH="${RETRIEVAL_MODEL_PATH:-/home/user/checkpoints/Qwen2.5-7B-Instruct}" \
+  LIMIT_RETRIEVAL="${LIMIT_RETRIEVAL:-32}" \
+  bash scripts/retrieval.sh
+LIMIT="${PIPELINE_LIMIT:-32}" bash scripts/pipeline.sh

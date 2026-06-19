@@ -22,9 +22,10 @@ selection constraint.
 ## Baselines and Targets
 
 `scoring/reference.json` contains the paper's reported targets for no-rule,
-gold textual-rule, gold code-rule, and rule-by-rule retrieval settings. The
-reproduced scores may use smaller local models, but should preserve experiment
-names when the protocol matches and should document model-scale deviations.
+gold textual-rule, gold code-rule, rule-by-rule retrieval, and end-to-end
+retrieved-rule translation settings. The reproduced scores may use smaller
+local models, but should preserve experiment names when the protocol matches
+and should document model-scale deviations.
 
 ## Evaluation Protocol
 
@@ -35,6 +36,7 @@ bash scripts/evaluate.sh <outputs-dir>
 ```
 
 The script scans for application files named like
-`za2zh_code_rule.jsonl` and retrieval files named like
-`retrieval_za2zh_code.jsonl`, computes all available metrics, and writes the
+`za2zh_code_rule.jsonl`, retrieval files named like
+`retrieval_za2zh_code.jsonl`, and pipeline files named like
+`pipeline_za2zh_code.jsonl`, computes all available metrics, and writes the
 standard score file.
