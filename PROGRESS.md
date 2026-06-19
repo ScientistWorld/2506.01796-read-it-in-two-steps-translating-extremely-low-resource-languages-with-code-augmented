@@ -52,10 +52,9 @@
   - Code-rule retrieval improves recall over text-rule retrieval in both
     directions while keeping retrieved-rule counts near the paper's reported
     scale.
-  - The text-rule retrieval outputs are retained as diagnostics, but the
-    standard `scores.json` reports only the code-rule retrieval reproduction
-    because the text-rule baseline is more than 2x below the paper's 72B
-    reference on this small 7B slice and fails consistency validation.
+- The evaluator now reports both text-rule and code-rule retrieval when both
+  output files are present, so `scores.json` captures the baseline and proposed
+  retrieval conditions under the same protocol.
 
 ## Remaining
 
@@ -65,6 +64,13 @@
 
 ## Issues
 
+- Continuation audit found that `briefing/*.md` still contained template
+  prompts after the filled content. These files were rewritten into clean
+  problem, evaluation, method, and overview documents.
+- Continuation audit found that the evaluator had been fixed to support
+  text-rule retrieval, but the committed `scores.json` was generated before
+  that fix. A CPU evaluation job is submitted to regenerate `scores.json` from
+  `outputs/qwen25_1p5b_app_7b_retrieval`.
 - The upstream `data.zip` uses AES encryption, which default `unzip` cannot
   extract. The workspace uses `pyzipper`, declared in `environment/setup.sh`.
 - The scheduler-provided absolute stdout/stderr paths were not mounted in this

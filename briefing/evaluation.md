@@ -1,30 +1,40 @@
 # Evaluation
-# Evaluation
 
-Evaluation reads JSONL output files from an outputs directory. Each line must
-contain `id`, `query`, `gold`, `pred`, `prompt`, `condition`, and `direction`.
-`scripts/evaluate.sh` calls `eval/evaluate_outputs.py` and writes
-`scoring/scores.json`.
+Evaluation reads method outputs from an outputs directory and writes
+`scoring/scores.json`. It does not import from `method/`, so future methods can
+be scored as long as they write the same JSONL formats.
 
-Translation experiments use corpus BLEU and chrF++ averaged by grammar rule, as
-in the paper's released evaluator. The current implemented evaluator supports:
-
-- `rule_application_za2zh`
-- `rule_application_zh2za`
-
-The paper's reported reference values in `scoring/reference.json` also include
-rule retrieval recall and average retrieved rule count from Table 1. Retrieval
-output evaluation remains the next expansion after the smoke job.
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Application rows must contain `id`, `query`, `gold`, `pred`, `condition`, and
+`direction`. Retrieval rows must contain `id`, `query`, `gold_rule_id`,
+`retrieved_rule_ids`, `condition`, and `direction`.
 
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Translation quality is measured with corpus BLEU and chrF++ averaged by
+grammar-rule group. Higher values are better.
+
+Grammar selection is measured with recall, the percentage of examples whose
+gold grammar entry appears in the retrieved set. The evaluator also reports the
+average number of retrieved rules. Higher recall is better; for a fixed recall,
+fewer retrieved rules is better because selecting too many rules weakens the
+selection constraint.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+`scoring/reference.json` contains the paper's reported targets for no-rule,
+gold textual-rule, gold code-rule, and rule-by-rule retrieval settings. The
+reproduced scores may use smaller local models, but should preserve experiment
+names when the protocol matches and should document model-scale deviations.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run:
+
+```bash
+bash scripts/evaluate.sh <outputs-dir>
+```
+
+The script scans for application files named like
+`za2zh_code_rule.jsonl` and retrieval files named like
+`retrieval_za2zh_code.jsonl`, computes all available metrics, and writes the
+standard score file.
