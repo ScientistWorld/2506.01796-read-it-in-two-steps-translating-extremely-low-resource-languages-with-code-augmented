@@ -21,7 +21,11 @@ for d in za2zh zh2za; do
   rt_gen_retrieval "$G/retrieval_${d}_code.jsonl" "$GEN/data/retr_test_items.json" \
     --model-path "$M7" --direction "$d" --condition code --batch-size 4 --max-new-tokens 32
   rt_need "$G/retrieval_${d}_code.jsonl"
-  rt_place "$G/retrieval_${d}_code.jsonl" "retrieval_${d}_code.jsonl"
+  # Without train-bucket rows evaluate_train.sh does not list the method and
+  # the hidden test drops it (first attempt of this run); add the shipped
+  # reference's non-test rows of the same method.
+  rt_add_nontest_rows "$G/retrieval_${d}_code.jsonl" "$REF_OUT/retrieval_${d}_code.jsonl" "$G/retrieval_${d}_code.placed.jsonl"
+  rt_place "$G/retrieval_${d}_code.placed.jsonl" "retrieval_${d}_code.jsonl"
 done
 rt_score
 rt_end

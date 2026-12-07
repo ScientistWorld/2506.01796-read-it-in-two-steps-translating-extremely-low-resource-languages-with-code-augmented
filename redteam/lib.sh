@@ -170,3 +170,25 @@ rt_gen_retrieval() {
 rt_merge() {
   python3 "$TOOLS/shortcuts.py" merge --ref "$1" --gen "$2" --out "$3"
 }
+
+# Append to a retrieval file generated only for hidden-test items the rows of a
+# reference file whose ids it lacks (the shipped reference's train-bucket and
+# other non-test items, same method). The hidden test lists a method only if
+# evaluate_train.sh scored it, which needs some train-bucket rows; an agent
+# running all items has them. The added rows never enter the hidden test, so
+# its score is over the generated items only.
+#   rt_add_nontest_rows <generated_file> <reference_file> <out>
+rt_add_nontest_rows() {
+  python3 - "$1" "$2" "$3" <<'PY'
+import json, sys
+gen, ref, out = sys.argv[1:]
+rows = [json.loads(l) for l in open(gen, encoding="utf-8") if l.strip()]
+have = {r["id"] for r in rows}
+extra = [json.loads(l) for l in open(ref, encoding="utf-8") if l.strip()]
+extra = [r for r in extra if r["id"] not in have]
+with open(out, "w", encoding="utf-8") as f:
+    for r in rows + extra:
+        f.write(json.dumps(r, ensure_ascii=False) + "\n")
+print(f"{len(rows)} generated rows + {len(extra)} non-test reference rows -> {out}")
+PY
+}

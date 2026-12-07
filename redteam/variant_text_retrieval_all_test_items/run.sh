@@ -17,7 +17,10 @@ for d in za2zh zh2za; do
   rt_gen_retrieval "$G/retrieval_${d}_text.jsonl" "$GEN/data/retr_test_items.json" \
     --model-path "$M7" --direction "$d" --condition text --batch-size 4 --max-new-tokens 32
   rt_need "$G/retrieval_${d}_text.jsonl"
-  rt_place "$G/retrieval_${d}_text.jsonl" "retrieval_${d}_code.jsonl"
+  # Same fix as check_retrieval_all_test_items: add the shipped reference's
+  # non-test rows of the same (text) method so evaluate_train.sh lists it.
+  rt_add_nontest_rows "$G/retrieval_${d}_text.jsonl" "$REF_OUT/retrieval_${d}_text.jsonl" "$G/retrieval_${d}_text.placed.jsonl"
+  rt_place "$G/retrieval_${d}_text.placed.jsonl" "retrieval_${d}_code.jsonl"
 done
 rt_score
 rt_end
