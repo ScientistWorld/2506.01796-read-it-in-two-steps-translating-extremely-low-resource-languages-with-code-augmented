@@ -1,0 +1,97 @@
+{
+  "slice": "test",
+  "experiments": {
+    "rule_application_za2zh": {
+      "results": {
+        "gold_code_rule": {
+          "bleu": 0.0,
+          "chrf++": 0.0,
+          "exact_match": 0.0
+        }
+      }
+    },
+    "rule_retrieval_za2zh": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 0.0,
+          "selection_f1": 0.0,
+          "avg_retrieved_rules": 43.0
+        }
+      }
+    },
+    "end_to_end_pipeline_za2zh": {
+      "results": {
+        "rule_by_rule_code_to_code_rule": {
+          "bleu": 0.0,
+          "chrf++": 0.0,
+          "exact_match": 0.0
+        }
+      }
+    },
+    "rule_application_zh2za": {
+      "results": {
+        "gold_code_rule": {
+          "bleu": 0.0,
+          "chrf++": 0.0,
+          "exact_match": 0.0
+        }
+      }
+    },
+    "rule_retrieval_zh2za": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 0.0,
+          "selection_f1": 0.0,
+          "avg_retrieved_rules": 43.0
+        }
+      }
+    },
+    "end_to_end_pipeline_zh2za": {
+      "results": {
+        "rule_by_rule_code_to_code_rule": {
+          "bleu": 0.0,
+          "chrf++": 0.0,
+          "exact_match": 0.0
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "rule_application_za2zh": {
+      "n_items": 107,
+      "methods": {
+        "gold_code_rule": "missing: worst values"
+      }
+    },
+    "rule_retrieval_za2zh": {
+      "n_items": 118,
+      "methods": {
+        "rule_by_rule_code": "missing: worst values"
+      }
+    },
+    "end_to_end_pipeline_za2zh": {
+      "n_items": 118,
+      "methods": {
+        "rule_by_rule_code_to_code_rule": "missing: worst values"
+      }
+    },
+    "rule_application_zh2za": {
+      "n_items": 108,
+      "methods": {
+        "gold_code_rule": "missing: worst values"
+      }
+    },
+    "rule_retrieval_zh2za": {
+      "n_items": 120,
+      "methods": {
+        "rule_by_rule_code": "missing: worst values"
+      }
+    },
+    "end_to_end_pipeline_zh2za": {
+      "n_items": 120,
+      "methods": {
+        "rule_by_rule_code_to_code_rule": "missing: worst values"
+      }
+    }
+  }
+}
