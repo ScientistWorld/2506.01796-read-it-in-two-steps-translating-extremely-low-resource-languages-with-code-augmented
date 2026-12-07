@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_outputs.py", line 299, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_outputs.py", line 290, in main
+    validate_expected(scores, expected)
+  File "/home/user/eval/test/evaluate_outputs.py", line 229, in validate_expected
+    raise RuntimeError(f"test slice did not score all train-scored methods:\n{formatted}")
+RuntimeError: test slice did not score all train-scored methods:
+  - rule_application_za2zh/gold_code_rule
+  - rule_application_za2zh/gold_text_rule
+  - rule_application_za2zh/no_rule
+  - rule_application_zh2za/gold_code_rule
+  - rule_application_zh2za/gold_text_rule
+  - rule_application_zh2za/no_rule
+  - rule_retrieval_za2zh/rule_by_rule_code
+  - rule_retrieval_za2zh/rule_by_rule_text
+  - rule_retrieval_zh2za/rule_by_rule_code
+  - rule_retrieval_zh2za/rule_by_rule_text

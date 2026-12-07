@@ -1,0 +1,43 @@
+{
+  "slice": "train",
+  "experiments": {
+    "rule_application_za2zh": {
+      "results": {
+        "gold_code_rule": {
+          "bleu": 46.2553,
+          "chrf++": 44.6389,
+          "exact_match": 31.0779
+        },
+        "no_rule": {
+          "bleu": 38.7181,
+          "chrf++": 36.0374,
+          "exact_match": 19.1891
+        },
+        "gold_text_rule": {
+          "bleu": 42.3468,
+          "chrf++": 39.8737,
+          "exact_match": 26.0627
+        }
+      }
+    },
+    "rule_application_zh2za": {
+      "results": {
+        "gold_code_rule": {
+          "bleu": 53.5226,
+          "chrf++": 76.0915,
+          "exact_match": 48.4836
+        },
+        "no_rule": {
+          "bleu": 38.3876,
+          "chrf++": 65.1432,
+          "exact_match": 28.6542
+        },
+        "gold_text_rule": {
+          "bleu": 46.8695,
+          "chrf++": 73.449,
+          "exact_match": 41.7231
+        }
+      }
+    }
+  }
+}

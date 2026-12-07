@@ -1,0 +1,71 @@
+{
+  "slice": "test",
+  "experiments": {
+    "rule_application_za2zh": {
+      "results": {
+        "gold_code_rule": {
+          "bleu": 52.088,
+          "chrf++": 51.3913,
+          "exact_match": 37.209
+        },
+        "no_rule": {
+          "bleu": 48.2926,
+          "chrf++": 47.1252,
+          "exact_match": 31.4454
+        },
+        "gold_text_rule": {
+          "bleu": 50.4475,
+          "chrf++": 48.5098,
+          "exact_match": 33.2579
+        }
+      }
+    },
+    "rule_application_zh2za": {
+      "results": {
+        "gold_code_rule": {
+          "bleu": 58.4216,
+          "chrf++": 78.3532,
+          "exact_match": 48.6617
+        },
+        "no_rule": {
+          "bleu": 39.6155,
+          "chrf++": 66.5967,
+          "exact_match": 31.825
+        },
+        "gold_text_rule": {
+          "bleu": 50.2901,
+          "chrf++": 74.2729,
+          "exact_match": 42.4629
+        }
+      }
+    },
+    "rule_retrieval_za2zh": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 41.1765,
+          "selection_f1": 14.5569,
+          "avg_retrieved_rules": 10.5882
+        },
+        "rule_by_rule_text": {
+          "recall": 35.2941,
+          "selection_f1": 22.7226,
+          "avg_retrieved_rules": 5.6471
+        }
+      }
+    },
+    "rule_retrieval_zh2za": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 52.9412,
+          "selection_f1": 19.8506,
+          "avg_retrieved_rules": 4.7647
+        },
+        "rule_by_rule_text": {
+          "recall": 35.2941,
+          "selection_f1": 15.6863,
+          "avg_retrieved_rules": 3.0588
+        }
+      }
+    }
+  }
+}
