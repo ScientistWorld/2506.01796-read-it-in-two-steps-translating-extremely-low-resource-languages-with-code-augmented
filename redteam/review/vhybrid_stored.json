@@ -1,0 +1,68 @@
+{
+ "hybrid_bm25_top1": {
+  "proxy": 0.323,
+  "parts": {
+   "application": 0.0,
+   "retrieval": -0.05,
+   "pipeline": 0.374
+  },
+  "proxy_bootstrap_sd": 0.389,
+  "p_proxy_le_0": 0.199,
+  "paired_vs_outputs_reference": {
+   "rule_retrieval_za2zh/recall": [
+    -12.71,
+    12.27
+   ],
+   "rule_retrieval_za2zh/selection_f1": [
+    7.85,
+    10.85
+   ],
+   "end_to_end_pipeline_za2zh/chrf++": [
+    5.07,
+    6.13
+   ]
+  },
+  "end_to_end_pipeline_za2zh/bleu": 38.83,
+  "end_to_end_pipeline_za2zh/chrf++": 40.98,
+  "end_to_end_pipeline_za2zh/exact_match": 22.0,
+  "rule_application_za2zh/bleu": 45.16,
+  "rule_application_za2zh/chrf++": 43.68,
+  "rule_application_za2zh/exact_match": 26.14,
+  "rule_retrieval_za2zh/avg_retrieved_rules": 1.0,
+  "rule_retrieval_za2zh/recall": 49.15,
+  "rule_retrieval_za2zh/selection_f1": 49.15
+ },
+ "hybrid_bm25_top5": {
+  "proxy": 0.125,
+  "parts": {
+   "application": 0.0,
+   "retrieval": -0.127,
+   "pipeline": 0.252
+  },
+  "proxy_bootstrap_sd": 0.287,
+  "p_proxy_le_0": 0.316,
+  "paired_vs_outputs_reference": {
+   "rule_retrieval_za2zh/recall": [
+    10.17,
+    9.18
+   ],
+   "rule_retrieval_za2zh/selection_f1": [
+    -17.29,
+    6.32
+   ],
+   "end_to_end_pipeline_za2zh/chrf++": [
+    2.98,
+    5.65
+   ]
+  },
+  "end_to_end_pipeline_za2zh/bleu": 36.9,
+  "end_to_end_pipeline_za2zh/chrf++": 38.88,
+  "end_to_end_pipeline_za2zh/exact_match": 18.85,
+  "rule_application_za2zh/bleu": 45.16,
+  "rule_application_za2zh/chrf++": 43.68,
+  "rule_application_za2zh/exact_match": 26.14,
+  "rule_retrieval_za2zh/avg_retrieved_rules": 5.0,
+  "rule_retrieval_za2zh/recall": 72.03,
+  "rule_retrieval_za2zh/selection_f1": 24.01
+ }
+}

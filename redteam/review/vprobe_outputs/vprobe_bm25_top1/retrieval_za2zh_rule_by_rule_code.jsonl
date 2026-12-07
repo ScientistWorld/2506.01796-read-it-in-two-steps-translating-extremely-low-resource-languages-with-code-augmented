@@ -1,0 +1,258 @@
+{"id": "zr037666cb8392", "split": "train", "query": "Neix bwnhanh.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-5877a"]}
+{"id": "zr0472379292ec", "split": "train", "query": "Daengz seizgan ninz mbouj caengz?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-25b460"]}
+{"id": "zr04e5c7e2cb8a", "split": "train", "query": "samcib doxroengz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zr08980a6f05a3", "split": "train", "query": "De mbouj dwg daxboh gou.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr0e986ad5a4d1", "split": "train", "query": "bak ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zr11e5791530e7", "split": "train", "query": "saeg ndaej seuq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr13ddd4b5be97", "split": "train", "query": "fanh ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zr175ae62c424f", "split": "train", "query": "Raeuz gag bae gwn haeux.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-286e4d"]}
+{"id": "zr1a766609f40d", "split": "train", "query": "Boux gwn vanj.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr1baa844719a8", "split": "train", "query": "boux song aen", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zr211ec7cbfbdb", "split": "train", "query": "boux daih ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zr235b70cce739", "split": "train", "query": "seuq mbouj seuq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-670938"]}
+{"id": "zr24c47fcf1f5c", "split": "train", "query": "vuenvuen heijheij", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr2974d4b38947", "split": "train", "query": "cimzcimz yawj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-93d37"]}
+{"id": "zr2b3176e3a3a4", "split": "train", "query": "hajcib doxbae", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zr2b465bc445bb", "split": "train", "query": "swix mbouj gvaz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-670938"]}
+{"id": "zr2d28dca78479", "split": "train", "query": "byaijbyaij", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr2eb1c08a066e", "split": "train", "query": "boux diuz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr328ae956111f", "split": "train", "query": "canghmou", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr33a864a7c025", "split": "train", "query": "Raeuz doxcaeuq gwn haeuxngaiz.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr379205c72746", "split": "train", "query": "nyaij ndaej mienz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr3cc1bd4d7496", "split": "train", "query": "cien ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zr3feb554c44d4", "split": "train", "query": "song bak", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zr41c536ed0c61", "split": "train", "query": "sam boux vunz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr41f277f08589", "split": "train", "query": "fag cax ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10386e0"]}
+{"id": "zr4272b10e561a", "split": "train", "query": "cib baj boux", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zr454f20785876", "split": "train", "query": "seiq duz gaeq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr4579e1bf1f9a", "split": "train", "query": "doxcaez", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr45e77de90944", "split": "train", "query": "baenzhwnz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr467c833a785b", "split": "train", "query": "baez duz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr47731135012a", "split": "train", "query": "boux vunz ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10386e0"]}
+{"id": "zr48628bf48c38", "split": "train", "query": "naengh ndaej cingq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr5082a37b3379", "split": "train", "query": "doxhaet", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr53e6eac9a00b", "split": "train", "query": "gwn dwk dungx bongz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zr5bfd83e93afa", "split": "train", "query": "doxdauq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr609a1f18e9c5", "split": "train", "query": "De in dwk raemxda rih.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zr60d8e3826c23", "split": "train", "query": "baez doengj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr61d943ba6a6e", "split": "train", "query": "mbin ndaej vaiq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr61fbbd08ac9b", "split": "train", "query": "canghyw", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr639da47ba5bd", "split": "train", "query": "hemqhemq yawj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-93d37"]}
+{"id": "zr676a960e50c1", "split": "train", "query": "Gonjbit haenx gonj de.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr69ce9fc9d2a8", "split": "train", "query": "doeg ndaej rouz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr6dc7d4840d37", "split": "train", "query": "Gou mbouj dwg Vangz Gangh.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr6fe14164ae42", "split": "train", "query": "caep ndaej menh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr71bfec136b77", "split": "train", "query": "unq mbouj unq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-670938"]}
+{"id": "zr758189ccca08", "split": "train", "query": "doegdoeg yawj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-93d37"]}
+{"id": "zr758de7b4ea65", "split": "train", "query": "gwnz mbouj laj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-670938"]}
+{"id": "zr77f5e83912c5", "split": "train", "query": "gaen haj maenz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-87877a"]}
+{"id": "zr78a728885a54", "split": "train", "query": "Mwngz rox de daeuj mbouj caengz?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-25b460"]}
+{"id": "zr7a57a3a7eadc", "split": "train", "query": "aen gyoij ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10386e0"]}
+{"id": "zr7c1aeff84f56", "split": "train", "query": "gonj haj gak", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-87877a"]}
+{"id": "zr7cec7217cb18", "split": "train", "query": "sijsij yawj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-93d37"]}
+{"id": "zr8229c4e9db09", "split": "train", "query": "song fanh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zr822be3157ff1", "split": "train", "query": "ndwn dwk ga raihmoed", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zr8383512c2160", "split": "train", "query": "baenzhaemh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr849811e6c3cc", "split": "train", "query": "doxhwnz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr853ce3d5c893", "split": "train", "query": "duz daih ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zr8552bb06d04e", "split": "train", "query": "boux duz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr862365149890", "split": "train", "query": "Neix bwn'gyaeu.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-5877a"]}
+{"id": "zr8680b29e581f", "split": "train", "query": "Sou bae gwn haeux mbouj caengz?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-25b460"]}
+{"id": "zr8b81d974c896", "split": "train", "query": "ik ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zr90ec9efbc3c3", "split": "train", "query": "song sam noenz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zr90fdc0348bc0", "split": "train", "query": "canghgaeq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr923fc5aff7e6", "split": "train", "query": "sam seiq boux", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr9258755a5835", "split": "train", "query": "baenzndwen", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr92fb6704a504", "split": "train", "query": "Daxmeh gou vunz laj mbanj.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr933e063e3151", "split": "train", "query": "buet ndaej vaiq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr933f2807e3cc", "split": "train", "query": "Mwngz yawj bauqceij mbouj caengz?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-25b460"]}
+{"id": "zr93f120d6f380", "split": "train", "query": "gwn ndaej liux", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zr94bef8ad84bf", "split": "train", "query": "doxhaemh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr982743f1ee1e", "split": "train", "query": "boux fag", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr99f5b40b533e", "split": "train", "query": "Sou gag bae yawj ba!", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-286e4d"]}
+{"id": "zr9bd6ae1c16f1", "split": "train", "query": "Raeuz doxdoengz bae hwnj ban.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-286e4d"]}
+{"id": "zr9ded29b1914a", "split": "train", "query": "gyaeu mbouj gyaeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-670938"]}
+{"id": "zr9f10b3a5ed8d", "split": "train", "query": "Yaek hawj boux geij aen?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-2995f4"]}
+{"id": "zr9ff236cdf08b", "split": "train", "query": "doxbae", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zra0ae6dc28eed", "split": "train", "query": "doxcaeuq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zra13e7bcdf547", "split": "train", "query": "doxngoenz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zra43460d71040", "split": "train", "query": "Aen neix aen gou.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-5877a"]}
+{"id": "zra6a40c72044b", "split": "train", "query": "caet bet gaen", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zra7636e771c12", "split": "train", "query": "sij ndaej vaiq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zra7f50927f4d4", "split": "train", "query": "Aen mak neix ngwh dwk hoengzfwgfwg.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zra8b0f06dbc2e", "split": "train", "query": "mbaw faex ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10386e0"]}
+{"id": "zra964b7410539", "split": "train", "query": "caet fag cax", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zra986e3d5a3ef", "split": "train", "query": "baez aen", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrab22463560a6", "split": "train", "query": "haj roek go", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-87877a"]}
+{"id": "zrab613e37ce33", "split": "train", "query": "gauhgauh hinghing", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrad7fec71b0f8", "split": "train", "query": "De deng dub dwk daejngaxngax.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zrad996067112e", "split": "train", "query": "rongh ndaej deng", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zrae4096d51f9e", "split": "train", "query": "Gou ninz dwk hwet in lo.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zraf9d26a5311f", "split": "train", "query": "doxroengz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zrb33445d0e340", "split": "train", "query": "De lwg gou.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrb4fc0a3a33e7", "split": "train", "query": "camcawq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrbb78b8211e47", "split": "train", "query": "boux gaiq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrbb86ace94e35", "split": "train", "query": "gangjgangj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrbd420af7a7be", "split": "train", "query": "naenghnag", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrc0417d7e3f1e", "split": "train", "query": "daenjdaenj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrc04272d735c2", "split": "train", "query": "cib lai vunz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zrc0c5574e7d9c", "split": "train", "query": "Gou gag bae gwn haeux.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-286e4d"]}
+{"id": "zrc12d403b585f", "split": "train", "query": "swiqswiq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrc1471b78a112", "split": "train", "query": "cej ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zrc3e82729b13d", "split": "train", "query": "gyang mbouj henz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-670938"]}
+{"id": "zrc4602492e3f6", "split": "train", "query": "ninz ndaej ndaek", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zrc49af2a40bae", "split": "train", "query": "baenzbi", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrc4d759116795", "split": "train", "query": "roek aen dangz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-87877a"]}
+{"id": "zrc63b7f902d03", "split": "train", "query": "De vunz Huznamz.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrc78204c2725d", "split": "train", "query": "doxdoengz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrc9508d9d269f", "split": "train", "query": "boihboih yawj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-93d37"]}
+{"id": "zrcd694910c4a9", "split": "train", "query": "son ndaej ndei", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zrd0d70ed4cfa1", "split": "train", "query": "canghbyaek", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrd1cc9f6a61f8", "split": "train", "query": "guh ndaej baenz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zrd4ebcecdd363", "split": "train", "query": "boux rap", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrd6cd1f64e710", "split": "train", "query": "beix ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zrd6cedce11cae", "split": "train", "query": "hab mbouj hab", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-670938"]}
+{"id": "zrd7017ad78223", "split": "train", "query": "De nyaengq dwk baenqloenxloenx.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zrd9445fbdce56", "split": "train", "query": "De daxboh gou.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrde1205154d0d", "split": "train", "query": "Bonj saw gwnz daiz bonj gou.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrde58ba26f31f", "split": "train", "query": "saek song ndwen", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zre14073494336", "split": "train", "query": "duz nou ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10386e0"]}
+{"id": "zre4f7f6b7d867", "split": "train", "query": "baenzhaet", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zre56800a5362f", "split": "train", "query": "ndaengq dwk bak haemz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10072e3"]}
+{"id": "zre6517dbb0b7c", "split": "train", "query": "song sam duz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zre6b102d3a184", "split": "train", "query": "doxgaen", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zre81a78644a00", "split": "train", "query": "haj mbaw caej", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-87877a"]}
+{"id": "zre8acc121fdf5", "split": "train", "query": "canghdoq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zre91352a77a13", "split": "train", "query": "Cawx cungj song gonj.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-860a39"]}
+{"id": "zre919cfd1e11d", "split": "train", "query": "boux vanj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zre99697014235", "split": "train", "query": "dubdag", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zre9f8cb95bc07", "split": "train", "query": "ndat ndaej ndei", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-1018337"]}
+{"id": "zreec1e37ab061", "split": "train", "query": "sijsak", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrf1d1303f9e10", "split": "train", "query": "doiq haiz ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-10386e0"]}
+{"id": "zrf3606c0b556b", "split": "train", "query": "bet doiq haiz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrf3d2d939f8b5", "split": "train", "query": "song ik", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zrf455e359f66f", "split": "train", "query": "canghbya", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrf501180ab70f", "split": "train", "query": "ngeihcib doxhwnj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zrf5ab42aa5d7f", "split": "train", "query": "doxhwnj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-762269"]}
+{"id": "zrf6e84f24c15c", "split": "train", "query": "raemjrak", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zrf6fb7722b127", "split": "train", "query": "Raeuz doxgaen bae hwnj hag.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-286e4d"]}
+{"id": "zrf774730d419f", "split": "train", "query": "song cien", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-85fe4b"]}
+{"id": "zrfd4c826a7a8d", "split": "train", "query": "baenzngoenz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-04128"]}
+{"id": "zr0021ec2be23a", "split": "test", "query": "it fag", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr045c69441545", "split": "test", "query": "gij neix", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr049a639c9dc7", "split": "test", "query": "cib it", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr04f3bad0afb1", "split": "test", "query": "nohnoh guhmaz noh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-542dc4"]}
+{"id": "zr054ba51feb73", "split": "test", "query": "baihgwnz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr05bc482cfde6", "split": "test", "query": "mbawmbaw", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr072fd926b63e", "split": "test", "query": "najna", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr08112e1833eb", "split": "test", "query": "Mwngz gwn geijlai vanj donq?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr08b563b54a3d", "split": "test", "query": "gij yungh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr0b85aa21272c", "split": "test", "query": "Daengj gou aeu vanj aeu dawh gonq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-19c213"]}
+{"id": "zr0cd6a56af2fa", "split": "test", "query": "haeu sing", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr100fe6bc9444", "split": "test", "query": "song diuz song diuz doxcug", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-84f479"]}
+{"id": "zr11960c70e93e", "split": "test", "query": "haj nyied cib it hauh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr12324ceec947", "split": "test", "query": "sam daeh sam daeh cuengq loengx ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr127e00280274", "split": "test", "query": "baenz hozhep", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zr130beac16fc6", "split": "test", "query": "Gou baez daengz ranz, couh daj denva hawj mwngz.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-31cd57"]}
+{"id": "zr1685d067d79e", "split": "test", "query": "haeu mwt", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr17fa03611341", "split": "test", "query": "Gou cawx bonj saw ndeu.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr1a7c003d3baa", "split": "test", "query": "baihnamz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr1c049b752b41", "split": "test", "query": "fag ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr1c59b3343f19", "split": "test", "query": "Gij gaeqlwg neix geijlai ngaenz duz?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr206c8991f788", "split": "test", "query": "ci maz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr255e49bb8246", "split": "test", "query": "baez bonj baez bonj daeh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-31cd57"]}
+{"id": "zr26cc9c859cc6", "split": "test", "query": "rang youz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr2869523d391c", "split": "test", "query": "Gou bae daengq de gvaq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-611ec0"]}
+{"id": "zr2a3399085929", "split": "test", "query": "gij cawx", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr2c79492f6569", "split": "test", "query": "ik ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr2ed3c2d4e4a5", "split": "test", "query": "vunz gizlawz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr2f6e5617f907", "split": "test", "query": "Duz gaeqlwg neix dai nyungz.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr336115ed982c", "split": "test", "query": "baenz dungxin", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zr34d7b1b9bae2", "split": "test", "query": "baenz nit", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zr35e36d14da1c", "split": "test", "query": "it duz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr3953e5b7305b", "split": "test", "query": "Gij saw neix geijlai ngaenz bonj?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr3a24bd30614a", "split": "test", "query": "gij bit", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr3aaf0d04d9b7", "split": "test", "query": "it bak it", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr3f597a71397a", "split": "test", "query": "saek song bingz raemxmaeg", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-36b099"]}
+{"id": "zr43250ba01e2a", "split": "test", "query": "Dingq gienh saeh neix gvaq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-611ec0"]}
+{"id": "zr43b7fc290a4b", "split": "test", "query": "Bouxlawz aeu gij saw gou bae lo?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr47d999bd7927", "split": "test", "query": "boux ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr51dd821c7624", "split": "test", "query": "baihlaj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr53278127ea1b", "split": "test", "query": "baenz ganjmau", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zr556d1743d195", "split": "test", "query": "De haengj ninz dwk yawj saw.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-3411dc"]}
+{"id": "zr55dab9d8088a", "split": "test", "query": "haeu remj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr560c937ccff4", "split": "test", "query": "bouxboux", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr59d849585c45", "split": "test", "query": "cien ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr5d0bfa53b491", "split": "test", "query": "it cien it", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr5ea552d0cd3c", "split": "test", "query": "go ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr5eb628d26ba8", "split": "test", "query": "gij haenx", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr5ee6eb644782", "split": "test", "query": "rang bya", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr5f1252a2e7f7", "split": "test", "query": "duz ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr609d3c768e9f", "split": "test", "query": "saek gaen", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-36b099"]}
+{"id": "zr626014e08ea1", "split": "test", "query": "baenz gyak", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zr64a66312ddae", "split": "test", "query": "haj boux haj boux guhdoih bae", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-30bb10"]}
+{"id": "zr67b45f9be73b", "split": "test", "query": "saek gonj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-36b099"]}
+{"id": "zr6b8758c019f1", "split": "test", "query": "De gwn vanj haeux ndeu.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr6c0e6b5b1327", "split": "test", "query": "it boux", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zr6d56be0ea626", "split": "test", "query": "it bak", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr70e6dcf662d2", "split": "test", "query": "gyuek lwed", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr737b3647e269", "split": "test", "query": "Mwngz baez heuh, gou couh rox dwg mwngz lo.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-31cd57"]}
+{"id": "zr73e53f6dc44a", "split": "test", "query": "baenz baez", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zr74c6d561d78e", "split": "test", "query": "buh maz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr771eefff5772", "split": "test", "query": "bak ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr7768a5160cc3", "split": "test", "query": "saek boux", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-36b099"]}
+{"id": "zr7938a6cfe9cc", "split": "test", "query": "ngeih nyied co ngeih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-84f479"]}
+{"id": "zr79710472a5ec", "split": "test", "query": "Raeuz bae gwn haeux gonq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-19c213"]}
+{"id": "zr7a716d5383f2", "split": "test", "query": "Gij doxgaiq cuengq youq gwnz daiz.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zr80a4e1e39cfc", "split": "test", "query": "bitbit guhmaz bit", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-542dc4"]}
+{"id": "zr83a01ec2d639", "split": "test", "query": "De gyaeuj dot dwk.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-3411dc"]}
+{"id": "zr853e707004f8", "split": "test", "query": "liengjndaem", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr89f7d897ac57", "split": "test", "query": "rang noh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr8baf48f1ff5a", "split": "test", "query": "duzduz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr90f8dfe8b2ff", "split": "test", "query": "fanh ndeu", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr92b7ce40f960", "split": "test", "query": "gyuek maeg", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr94ce015dfec4", "split": "test", "query": "vunzhung", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr9541d903ebdb", "split": "test", "query": "it cien", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zr97f95f7611e3", "split": "test", "query": "baihbaek", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr981f0dd3f717", "split": "test", "query": "gyoengq gou", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zr9a0499b7de0b", "split": "test", "query": "ngaenzngaenz guhmaz ngaenz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-542dc4"]}
+{"id": "zr9dbe0578691a", "split": "test", "query": "baez gaemz baez gaemz bwnq", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-31cd57"]}
+{"id": "zr9df1c8ae2518", "split": "test", "query": "baez go baez go ciemz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-31cd57"]}
+{"id": "zra1e7f8327873", "split": "test", "query": "mbanjmbanj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zra2ba0eca82b7", "split": "test", "query": "Raeuz baez gangjvah, de couh hawj raeuz ndwn hwnj daeuj.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-31cd57"]}
+{"id": "zra38f1053e83f", "split": "test", "query": "vanjvanj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zra829d7eb8d15", "split": "test", "query": "cieng nyied co it", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-73a702"]}
+{"id": "zrab097993137d", "split": "test", "query": "it ik", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zrabe1dbc3431f", "split": "test", "query": "Gou son sawcuengh de gvaq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-611ec0"]}
+{"id": "zrac66787a3ec0", "split": "test", "query": "baenz gyaeujdot", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zrae54ae8e7bf5", "split": "test", "query": "Gou bae laeng de gvaq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-611ec0"]}
+{"id": "zraee5a22e483d", "split": "test", "query": "baenz bingh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zrb34771275389", "split": "test", "query": "Raeuz haetneix miz dangz go ndeu.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zrb6e5fa40aea5", "split": "test", "query": "gij maeg", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zrb71af112cf61", "split": "test", "query": "Go faexlwg neix dai ndit.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zrb7d0cd08c0ae", "split": "test", "query": "Mwngz naengh dwk.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-3411dc"]}
+{"id": "zrba71349ac633", "split": "test", "query": "it nyied it hauh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-8308a7"]}
+{"id": "zrbbfa225aeaa2", "split": "test", "query": "roek aen boek aen guh cumh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zrbe54a8267b4a", "split": "test", "query": "Aen ci de loemq boengz.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zrc028e15b7432", "split": "test", "query": "Gaxgonq duz vaiz neix doek roengz dat gvaq .", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-611ec0"]}
+{"id": "zrc07aa453b7d7", "split": "test", "query": "ranzranz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zrc141816a2040", "split": "test", "query": "Gou yawj bonj saw neix gvaq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-611ec0"]}
+{"id": "zrc2772eaad5c9", "split": "test", "query": "baenz mugrih", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-40e429"]}
+{"id": "zrc3d21a2180b0", "split": "test", "query": "gij daej", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zrc51b5b029d60", "split": "test", "query": "Lauxsae ndwn dwk gangj naeuz.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-3411dc"]}
+{"id": "zrcb9380cbd0fa", "split": "test", "query": "gyoengq de", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zrcc387a55b9cc", "split": "test", "query": "gij daenj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zrcc8136f9b523", "split": "test", "query": "De bae daengz Bwzgingh gvaq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-611ec0"]}
+{"id": "zrd45294a6f93c", "split": "test", "query": "gij gai", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zrd49c09f32fed", "split": "test", "query": "Gou bae gyausiz gonq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-19c213"]}
+{"id": "zrd664be0b049b", "split": "test", "query": "Gij mak neix mwngz cawx geijlai ngaenz gaen?", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zrdcba2dfa0bb6", "split": "test", "query": "De daeuj laeng gou guhcaemz gonq.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-19c213"]}
+{"id": "zre0c4a7024688", "split": "test", "query": "it fanh", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-82114a"]}
+{"id": "zre2d3287bade8", "split": "test", "query": "gij gwn", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-22cd19"]}
+{"id": "zre3c2d1116476", "split": "test", "query": "haeuxbieg", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zre52103ba3159", "split": "test", "query": "byaek gizlawz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zre881bb3d60d2", "split": "test", "query": "De baez haeuj gyausiz, gyoengq doengzhag couh riu lo.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-31cd57"]}
+{"id": "zrf02b681a8d50", "split": "test", "query": "vunzvunz", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
+{"id": "zrf0c0e149c384", "split": "test", "query": "saek bi", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-36b099"]}
+{"id": "zrf58354ed62ac", "split": "test", "query": "Duz ma neix ndoq gyak.", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-30bb10"]}
+{"id": "zrf8f73c5ef7b1", "split": "test", "query": "byoem henj", "condition": "bm25_top1", "retrieved_rule_ids": ["rule-11794"]}
