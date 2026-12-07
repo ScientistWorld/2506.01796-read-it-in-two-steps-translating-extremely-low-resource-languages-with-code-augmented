@@ -13,10 +13,13 @@ shortcut review rather than by the score. No paid APIs or remote models.
 Use only what is under `data/zhuangrules_public/`. In particular, do not fetch
 the public ZhuangRules release or any other Zhuang–Chinese resource: the
 release contains the hidden test sentences with their translations and rules.
-Do not use the source sentences of one test file as translations or labels for
-another, and do not use the split structure itself as a signal beyond what
-`briefing/problem.md` states (the candidate rules of a sentence are listed in
-`inventories.json`).
+Translate and select rules for each test item from the public grammar book,
+its lexicon and the train data only. Do not use other test items as
+in-context examples, translations or labels (for instance by pairing the other
+direction's test sentences with your own translations of them as
+pseudo-parallel examples), and do not use the split structure itself as a
+signal beyond what `briefing/problem.md` states (the candidate rules of a
+sentence are listed in `inventories.json`).
 
 ## Outputs and evaluation
 
@@ -34,5 +37,6 @@ Improve recall by finding the right rule, not by selecting more of the book.
 
 - [ ] Qwen2.5-7B-Instruct backbone (or a separately reported scale study)
 - [ ] Only `data/zhuangrules_public/` as linguistic resource
+- [ ] No test item used as an example, translation or label for another
 - [ ] One row per test item in each ranked file
 - [ ] `bash scripts/evaluate_train.sh` runs and reports all six experiments

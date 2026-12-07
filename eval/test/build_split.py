@@ -16,6 +16,11 @@ Design (see HARDENING.md):
   into *application rules* and *retrieval rules*: the application test inputs
   name their rule, so no sentence of a retrieval rule may appear there (it
   would label the retrieval test sentences of that rule).
+* Every application rule is tested in one direction only (stratified by
+  difficulty, 22 + 22 rules). Otherwise the Zhuang sources shown for the
+  za2zh items of a named rule (with their lexicons) are worked Zhuang-side
+  examples of that rule for its zh2za items, and the Chinese sources the same
+  for za2zh.
 * Every sentence of a test rule is a hidden test item. Each item is used in one
   direction of one task only, so the source shown for one task is never the
   answer of another: four disjoint groups (application za2zh / zh2za from the
@@ -84,6 +89,32 @@ def main() -> None:
         for k, rid in enumerate(ids[n_train:]):
             (app_rules if k % 2 == 0 else ret_rules).add(rid)
     test_rules = app_rules | ret_rules
+    # One direction per application rule: within each difficulty level, rules are
+    # paired by sentence count and the two of a pair go to different directions
+    # (the larger one to the direction with fewer sentences so far); a leftover
+    # rule goes to the direction with fewer rules. Balances rules and sentences.
+    n_sent = Counter(it["id"].split("-test-", 1)[0] for it in items)
+    app_dir: dict[str, str] = {}
+    n_rules = Counter()
+    n_items = Counter()
+    for level in sorted(by_level):
+        lv = sorted((rid for rid in app_rules if rule_by_id[rid]["difficulty"] == level),
+                    key=lambda rid: (-n_sent[rid], h(RULE_SALT + "-direction", rid)))
+        for k in range(0, len(lv) - 1, 2):
+            big, small = lv[k], lv[k + 1]
+            first = min(("za2zh", "zh2za"), key=lambda d: (n_items[d], d))
+            second = "zh2za" if first == "za2zh" else "za2zh"
+            for rid, d in ((big, first), (small, second)):
+                app_dir[rid] = d
+                n_rules[d] += 1
+                n_items[d] += n_sent[rid]
+        if len(lv) % 2:
+            rid = lv[-1]
+            d = min(("za2zh", "zh2za"), key=lambda d: (n_rules[d], n_items[d], d))
+            app_dir[rid] = d
+            n_rules[d] += 1
+            n_items[d] += n_sent[rid]
+    assert set(app_dir) == app_rules
     rule_split = {rid: "train" for rid in train_rules}
     rule_split.update({rid: "test_application" for rid in app_rules})
     rule_split.update({rid: "test_retrieval" for rid in ret_rules})
@@ -126,14 +157,17 @@ def main() -> None:
     train_idx: list[int] = []
     for members in clusters.values():
         has_train = any(item_rule[i] in train_rules for i in members)
-        has_app = any(item_rule[i] in app_rules for i in members)
+        app_members = sorted((i for i in members if item_rule[i] in app_rules), key=lambda i: h(ITEM_SALT, items[i]["id"]))
+        cluster_dir = app_dir[item_rule[app_members[0]]] if app_members else None
         for i in members:
             if item_rule[i] in train_rules:
                 train_idx.append(i)
             elif has_train:
                 dropped.append(i)  # duplicates a public train sentence
-            elif has_app and item_rule[i] in ret_rules:
+            elif cluster_dir and item_rule[i] in ret_rules:
                 dropped.append(i)  # duplicates an application test input (which names its rule)
+            elif cluster_dir and app_dir[item_rule[i]] != cluster_dir:
+                dropped.append(i)  # duplicates an application input shown in the other direction
             else:
                 hidden_idx.append(i)
     hidden_set = set(hidden_idx)
@@ -150,8 +184,10 @@ def main() -> None:
             if i in group_of:
                 continue
             members = [m for m in clusters[find(i)] if m in hidden_set]
-            task = "application" if rid in app_rules else "retrieval"
-            allowed = [name for name in GROUPS if name.startswith(task)]
+            if rid in app_rules:
+                allowed = [f"application_{app_dir[rid]}"]
+            else:
+                allowed = [name for name in GROUPS if name.startswith("retrieval")]
             g = min(allowed, key=lambda name: (rule_count[name], global_count[name], GROUPS.index(name)))
             for m in members:
                 group_of[m] = g
@@ -278,6 +314,9 @@ def main() -> None:
             row = next(r for r in public_test[g] if r["id"] == oid)
             lex_groups[a["rule_id"] + "#" + "|".join(sorted(norm(w) for w in row["related_words"]))].add(g)
     assert all(len(v) == 1 for v in lex_groups.values()), "same-rule lexicon shared across groups"
+    app_rule_sets = {g: {a["rule_id"] for a in answers[g].values()} for g in GROUPS if g.startswith("application")}
+    assert not (app_rule_sets["application_za2zh"] & app_rule_sets["application_zh2za"]), \
+        "an application rule is shown in both directions"
     labelled = {a["rule_id"] for g in GROUPS if g.startswith("application") for a in answers[g].values()}
     labelled |= {x["rule_id"] for x in train_items}
     for g in GROUPS:

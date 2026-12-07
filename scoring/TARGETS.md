@@ -1,8 +1,9 @@
 # Evaluation Targets
 
 All targets are scored on hidden sentences of the 87 test rules (107–119
-sentences per experiment, disjoint across experiments; application on 44 rules,
-retrieval and end-to-end on the other 43) by `scripts/evaluate_test.sh`; the
+sentences per experiment, disjoint across experiments; application on 22 rules
+per direction, each application rule in one direction only; retrieval and
+end-to-end on the other 43 rules) by `scripts/evaluate_test.sh`; the
 same metrics on the 140 visible train sentences come from
 `scripts/evaluate_train.sh`. File names and scoring rules:
 `briefing/evaluation.md`. Reference model scale: Qwen2.5-7B-Instruct (the
@@ -17,7 +18,7 @@ zero-shot). Ranked file: `application_<dir>_gold_code_rule.jsonl`.
 - Paper claim reproduced: code-form rules beat textual rules, which beat no
   rule, in both directions.
 
-## Benefit + constraint: rule_retrieval_za2zh / rule_retrieval_zh2za (weight 0.2 each)
+## Benefit + constraint: rule_retrieval_za2zh / rule_retrieval_zh2za (weight 0.15 each)
 
 Finding the required rule among the candidate rules (paper Table 1). Ranked
 file: `retrieval_<dir>_rule_by_rule_code.jsonl`.
@@ -27,9 +28,12 @@ file: `retrieval_<dir>_rule_by_rule_code.jsonl`.
   (lower is better). Selecting the whole 43-rule inventory gives 100 recall,
   4.5 selection F1 and 43 rules.
 - Paper claim reproduced: rule-by-rule judgement with code-form rules beats
-  textual rules and BM25 on recall while selecting few rules.
+  textual rules on recall (both directions) at a similar number of selected
+  rules, and beats BM25 top-1 on recall and BM25 top-5 on selection F1 and
+  rule count (BM25 top-5 reaches higher za2zh recall only by selecting 5
+  rules per sentence).
 
-## Benefit: end_to_end_pipeline_za2zh / end_to_end_pipeline_zh2za (weight 0.15 each)
+## Benefit: end_to_end_pipeline_za2zh / end_to_end_pipeline_zh2za (weight 0.2 each)
 
 Translation quality with no rule given (paper Table 6). Ranked file:
 `pipeline_<dir>_rule_by_rule_code_to_code_rule.jsonl`.

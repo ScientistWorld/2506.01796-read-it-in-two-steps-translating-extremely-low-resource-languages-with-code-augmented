@@ -18,7 +18,9 @@ Everything under `data/zhuangrules_public/` (see `data/README.md`):
 - all 109 rules; 22 *train rules* come with all their example sentences and
   translations (`train.json`, 140 sentences); the other 87 *test rules* publish
   no example sentence at all (44 of them are used for the application test
-  inputs, 43 for the retrieval test inputs, see `split` in `rules.json`);
+  inputs, 43 for the retrieval test inputs, see `split` in `rules.json`).
+  Each application rule is tested in one direction only (22 rules per
+  direction), so no sentence of a named rule is shown in the other direction;
 - test inputs, each a source sentence plus its lexicon, under opaque ids:
   - `test_application_<dir>.json`: the required rule is given (`rule_id`);
   - `test_retrieval_<dir>.json`: the rule is not given. These sentences are

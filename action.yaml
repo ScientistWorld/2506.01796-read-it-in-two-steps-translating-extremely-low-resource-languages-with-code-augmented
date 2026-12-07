@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening verification: 7B reference + baselines on the new hidden split (scripts/reproduce.sh), 14B/1.5B/7B-rerun variants, then redteam/hardening/harness.py scores variants and shortcuts through scripts/evaluate_test.sh and restores the reference scores."
+notes: "Final hardening check: application rules split by direction (regenerate application outputs), reference + baselines rescored, 14B/1.5B/7B-rerun variants, extra audit cases (ensemble, transductive examples, previous-split leak), hidden-test audit harness."

@@ -17,7 +17,8 @@ sentences.
 | `test_retrieval_za2zh.json` / `test_retrieval_zh2za.json` | hidden-answer inputs without the rule (sentences of the retrieval rules): `id`, source sentence, `related_words`. Used for rule retrieval and for end-to-end translation. |
 
 Every test sentence belongs to a test rule, appears in exactly one of the four
-test files, and has an opaque id. Its translation and its rule (for the
+test files, and has an opaque id. Each application rule appears in one of the
+two application files only (22 rules each). Its translation and its rule (for the
 retrieval files) are held only by the hidden evaluator.
 
 `downloads/` (gitignored) holds the model weights fetched by

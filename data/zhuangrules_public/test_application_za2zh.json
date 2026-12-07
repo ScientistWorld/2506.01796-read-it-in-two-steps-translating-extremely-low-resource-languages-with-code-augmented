@@ -10,12 +10,11 @@
   }
  },
  {
-  "id": "zr003cc36458e4",
-  "rule_id": "rule-929412",
-  "za": "aensuj",
+  "id": "zr04e70fecaa61",
+  "rule_id": "rule-52ee4f",
+  "za": "mbiengjgwnz",
   "related_words": {
-   "aen": "个",
-   "suj": "锁"
+   "baihgwnz": "上面"
   }
  },
  {
@@ -31,24 +30,22 @@
   }
  },
  {
-  "id": "zr0976a7f79963",
-  "rule_id": "rule-479b9a",
-  "za": "Gonq hwnj dangz doeg caemh ndaej.",
+  "id": "zr08510415c9df",
+  "rule_id": "rule-794cd0",
+  "za": "fanh aen",
   "related_words": {
-   "hwnj": "上",
-   "gonq": "之前",
-   "caemh": "也",
-   "doeg": "读",
-   "ndaej": "可以",
-   "dangz": "课"
+   "fanh": "万",
+   "it": "一",
+   "aen": "个"
   }
  },
  {
-  "id": "zr0d125076401e",
-  "rule_id": "rule-555234",
-  "za": "gyoengq lwgnyez",
+  "id": "zr0cb886b2f103",
+  "rule_id": "rule-705ef3",
+  "za": "laeg li laegluemz",
   "related_words": {
-   "lwgnyez": "孩子"
+   "laegluemz": "很深",
+   "laeg": "深"
   }
  },
  {
@@ -62,40 +59,42 @@
   }
  },
  {
-  "id": "zr0fbabd1cc0d5",
-  "rule_id": "rule-20b9a1",
-  "za": "ngoenznaengz",
-  "related_words": {
-   "ngoenz": "天"
-  }
- },
- {
-  "id": "zr120eaaf3e05f",
-  "rule_id": "rule-538a08",
-  "za": "Ndaw ranz youzyouz mbouj miz, gyugyu mbouj miz.",
-  "related_words": {
-   "gyu": "盐",
-   "mbouj": "不",
-   "youz": "油",
-   "ndaw ranz": "家里",
-   "miz": "有"
-  }
- },
- {
-  "id": "zr1256afc946a5",
-  "rule_id": "rule-1643c6",
-  "za": "gwnzgwnz lajlaj",
-  "related_words": {
-   "laj": "下",
-   "gwnz": "上"
-  }
- },
- {
   "id": "zr127916a3ec5e",
   "rule_id": "rule-5877a",
   "za": "haemhbonz",
   "related_words": {
    "haemh": "晚上"
+  }
+ },
+ {
+  "id": "zr13259a312675",
+  "rule_id": "rule-641594",
+  "za": "raemj ri raemjrak",
+  "related_words": {
+   "-ak": "词尾音节",
+   "raemj": "砍"
+  }
+ },
+ {
+  "id": "zr143437b136d5",
+  "rule_id": "rule-81f371",
+  "za": "boux daih it",
+  "related_words": {
+   "boux": "个",
+   "it": "一",
+   "ndeu": "一",
+   "daih": "第"
+  }
+ },
+ {
+  "id": "zr1602e7d59b7c",
+  "rule_id": "rule-1020d91",
+  "za": "guh ndaej song aen daenq",
+  "related_words": {
+   "guh": "做",
+   "song": "两",
+   "aen": "个",
+   "daenq": "凳子"
   }
  },
  {
@@ -139,24 +138,6 @@
   }
  },
  {
-  "id": "zr1f5088011365",
-  "rule_id": "rule-781297",
-  "za": "aen daih sam",
-  "related_words": {
-   "sam": "三",
-   "aen": "个"
-  }
- },
- {
-  "id": "zr2399be978339",
-  "rule_id": "rule-105af5a",
-  "za": "gaeb duz",
-  "related_words": {
-   "duz": "只",
-   "gaeb": "抓"
-  }
- },
- {
   "id": "zr2670bcd43b9e",
   "rule_id": "rule-52ee4f",
   "za": "mbiengjdoeng",
@@ -165,11 +146,31 @@
   }
  },
  {
-  "id": "zr27f91160b816",
-  "rule_id": "rule-487912",
-  "za": "doxdub",
+  "id": "zr269c0e924382",
+  "rule_id": "rule-5877a",
+  "za": "ngoenzbonz",
   "related_words": {
-   "dub": "打"
+   "ngoenz": "天"
+  }
+ },
+ {
+  "id": "zr279f8d46afca",
+  "rule_id": "rule-578be9",
+  "za": "Reih mbouj naz.",
+  "related_words": {
+   "naz": "田",
+   "reih": "畲地"
+  }
+ },
+ {
+  "id": "zr287c0ee36ad3",
+  "rule_id": "rule-87877a",
+  "za": "daih roek cek",
+  "related_words": {
+   "daih": "第",
+   "roek": "六",
+   "cek": "册",
+   "loeg": "六"
   }
  },
  {
@@ -178,6 +179,24 @@
   "za": "haemhneix",
   "related_words": {
    "haemh": "晚上"
+  }
+ },
+ {
+  "id": "zr2a71525fa650",
+  "rule_id": "rule-1020d91",
+  "za": "rap ndaej rap raemx ndeu",
+  "related_words": {
+   "raemx": "水",
+   "rap": "挑；担",
+   "ndeu": "一"
+  }
+ },
+ {
+  "id": "zr2c1f3408c749",
+  "rule_id": "rule-653b62",
+  "za": "dajrap",
+  "related_words": {
+   "rap": "挑"
   }
  },
  {
@@ -190,26 +209,6 @@
   }
  },
  {
-  "id": "zr2e3da67b35d0",
-  "rule_id": "rule-8019fb",
-  "za": "son it",
-  "related_words": {
-   "it": "一",
-   "son": "教"
-  }
- },
- {
-  "id": "zr2ea170a3cdfd",
-  "rule_id": "rule-43735a",
-  "za": "Mwngz naengh aeu roxnaeuz ndwn aeu?",
-  "related_words": {
-   "ndwn": "站",
-   "roxnaeuz": "还是",
-   "mwngz": "你",
-   "naengh": "坐"
-  }
- },
- {
   "id": "zr3600ea7125b3",
   "rule_id": "rule-52ee4f",
   "za": "mbiengjswix",
@@ -218,21 +217,20 @@
   }
  },
  {
-  "id": "zr3c7d5fce3beb",
-  "rule_id": "rule-565a76",
-  "za": "mbouj fwngz mbouj ga",
+  "id": "zr362d7f3c1dc1",
+  "rule_id": "rule-578be9",
+  "za": "Vaiz mbouj cwz.",
   "related_words": {
-   "ga": "脚",
-   "fwngz": "手"
+   "vaiz": "水牛",
+   "cwz": "黄牛"
   }
  },
  {
-  "id": "zr3e1df4f04c54",
-  "rule_id": "rule-8019fb",
-  "za": "gangj ngeih",
+  "id": "zr3baa87d5ab78",
+  "rule_id": "rule-5877a",
+  "za": "ngoenzcog",
   "related_words": {
-   "ngeih": "二",
-   "gangj": "讲"
+   "ngoenz": "天"
   }
  },
  {
@@ -261,20 +259,21 @@
   }
  },
  {
-  "id": "zr441d7570c12e",
-  "rule_id": "rule-39553d",
-  "za": "Geu buh neix gyaeu lai, gou couh cawx baenz geij diuz.",
+  "id": "zr436945ba15c8",
+  "rule_id": "rule-28ef2",
+  "za": "bineix",
   "related_words": {
-   "geu": "件",
-   "gyaeu": "漂亮",
-   "gou": "我",
-   "diuz": "件",
-   "lai": "很",
-   "couh": "就",
-   "cawx": "买",
    "neix": "这",
-   "geij": "几",
-   "buh": "衣服"
+   "bi": "年"
+  }
+ },
+ {
+  "id": "zr45ee11245c37",
+  "rule_id": "rule-28ef2",
+  "za": "ngoenzneix",
+  "related_words": {
+   "neix": "这",
+   "ngoenz": "日"
   }
  },
  {
@@ -294,12 +293,47 @@
   }
  },
  {
+  "id": "zr4a41df3ca2d6",
+  "rule_id": "rule-5877a",
+  "za": "haetneix",
+  "related_words": {
+   "haet": "早上"
+  }
+ },
+ {
   "id": "zr4c00977174d4",
   "rule_id": "rule-1045b84",
   "za": "fag raeh",
   "related_words": {
    "fag": "把",
    "raeh": "锋利"
+  }
+ },
+ {
+  "id": "zr4d360ca21c4b",
+  "rule_id": "rule-52ee4f",
+  "za": "mbiengjlaj",
+  "related_words": {
+   "baihlaj": "下面"
+  }
+ },
+ {
+  "id": "zr4d75c265109f",
+  "rule_id": "rule-905928",
+  "za": "bouxgonq",
+  "related_words": {
+   "gonq": "前"
+  }
+ },
+ {
+  "id": "zr4f7cd354e819",
+  "rule_id": "rule-33b87f",
+  "za": "Mwngz sien bae gwn haeux gonq.",
+  "related_words": {
+   "mwngz": "你",
+   "gwn": "吃",
+   "bae": "去",
+   "haeux": "饭"
   }
  },
  {
@@ -311,54 +345,44 @@
   }
  },
  {
-  "id": "zr537083050057",
-  "rule_id": "rule-555234",
-  "za": "gyoengq vunz",
+  "id": "zr55802f0c21ad",
+  "rule_id": "rule-653b62",
+  "za": "dajndaem",
   "related_words": {
-   "vunz": "人"
+   "ndaem": "种"
   }
  },
  {
-  "id": "zr55756d3ede61",
-  "rule_id": "rule-538a08",
-  "za": "Bitbit buengjbuengj cungj bwh caez lo.",
+  "id": "zr5639b63ad5c9",
+  "rule_id": "rule-5877a",
+  "za": "ngoenzneix",
   "related_words": {
-   "bwh": "准备",
-   "caez": "齐全",
-   "bit": "笔",
-   "buengj": "作业本",
-   "cungj": "都",
-   "lo": "了"
+   "ngoenz": "天"
   }
  },
  {
-  "id": "zr56debfde23dd",
-  "rule_id": "rule-88dc97",
-  "za": "loeg nyied co loeg",
+  "id": "zr58fecb8bacb5",
+  "rule_id": "rule-508dd7",
+  "za": "doxndei",
   "related_words": {
-   "roek": "六",
-   "nyied": "月",
-   "co": "初",
-   "loeg": "六"
+   "ndei": "好"
   }
  },
  {
-  "id": "zr5f2ec48f5605",
-  "rule_id": "rule-460832",
-  "za": "De danz gimz baenz.",
+  "id": "zr5b18a68a87f3",
+  "rule_id": "rule-508dd7",
+  "za": "doxgyaez",
   "related_words": {
-   "de": "她",
-   "danz": "弹",
-   "gimz": "钢琴"
+   "gyaez": "喜爱"
   }
  },
  {
-  "id": "zr63b36b35792a",
-  "rule_id": "rule-423a6c",
-  "za": "yied gangj yied vaiq",
+  "id": "zr653640ecd93b",
+  "rule_id": "rule-64053",
+  "za": "Daengj gou yaep ndeu.",
   "related_words": {
-   "vaiq": "快",
-   "gangj": "说"
+   "daengj": "等",
+   "gou": "我"
   }
  },
  {
@@ -372,24 +396,12 @@
   }
  },
  {
-  "id": "zr69623eecfc24",
-  "rule_id": "rule-105af5a",
-  "za": "aemq boux",
+  "id": "zr6b18b95f6bb6",
+  "rule_id": "rule-1045b84",
+  "za": "aen diemz",
   "related_words": {
-   "boux": "个",
-   "aemq": "背"
-  }
- },
- {
-  "id": "zr6b49263d8ca0",
-  "rule_id": "rule-460832",
-  "za": "Aenban raeuz de dwk lamzgiuz ak.",
-  "related_words": {
-   "dwk": "打",
-   "raeuz": "我们",
-   "de": "他",
-   "lamzgiuz": "篮球",
-   "aenban": "班"
+   "diemz": "甜",
+   "aen": "个"
   }
  },
  {
@@ -402,15 +414,13 @@
   }
  },
  {
-  "id": "zr6c229f84e623",
-  "rule_id": "rule-479b9a",
-  "za": "Gonq yenjcuz raeuz yaek cangndang saekyaep.",
+  "id": "zr6c2b96ede403",
+  "rule_id": "rule-964c21",
+  "za": "go haeux neix",
   "related_words": {
-   "yaek": "将要",
-   "yenjcuz": "演出",
-   "saekyaep": "一下",
-   "raeuz": "我们",
-   "cangndang": "打扮"
+   "haeux": "稻子",
+   "go": "棵",
+   "neix": "这"
   }
  },
  {
@@ -467,6 +477,35 @@
   }
  },
  {
+  "id": "zr783d9bfea757",
+  "rule_id": "rule-52ee4f",
+  "za": "mbiengjgvaz",
+  "related_words": {
+   "baihgvaz": "右边"
+  }
+ },
+ {
+  "id": "zr786847389658",
+  "rule_id": "rule-2995f4",
+  "za": "De ngoenzlwenz cix daeuj lo mbouj dwg ha?",
+  "related_words": {
+   "de": "他",
+   "daeuj": "来",
+   "cix": "就",
+   "lo": "了",
+   "ngoenzlwenz": "昨天"
+  }
+ },
+ {
+  "id": "zr78e89c0674a8",
+  "rule_id": "rule-641594",
+  "za": "gwn gi gwngak",
+  "related_words": {
+   "gwn": "吃",
+   "-ak": "词尾音节"
+  }
+ },
+ {
   "id": "zr7941c4453d6b",
   "rule_id": "rule-964c21",
   "za": "duz gaeqlwg neix",
@@ -474,6 +513,25 @@
    "gaeqlwg": "小鸡",
    "neix": "这",
    "duz": "只"
+  }
+ },
+ {
+  "id": "zr7a2e6cb6ad4c",
+  "rule_id": "rule-81f371",
+  "za": "duz cib it",
+  "related_words": {
+   "ndeu": "一",
+   "cib": "十",
+   "it": "一",
+   "duz": "只"
+  }
+ },
+ {
+  "id": "zr7b63454023b9",
+  "rule_id": "rule-905928",
+  "za": "bouxbiz",
+  "related_words": {
+   "biz": "胖"
   }
  },
  {
@@ -485,11 +543,32 @@
   }
  },
  {
-  "id": "zr7cb633bc0b0a",
-  "rule_id": "rule-45d1c0",
-  "za": "aensinghgiz naj",
+  "id": "zr7d7055e37044",
+  "rule_id": "rule-33b87f",
+  "za": "Gou sien aeu raemx ma saj gonq.",
   "related_words": {
-   "aensinghgiz": "星期"
+   "gou": "我",
+   "aeu": "拿",
+   "saj": "洒",
+   "ma": "回来",
+   "raemx": "水"
+  }
+ },
+ {
+  "id": "zr7d7f85f1180b",
+  "rule_id": "rule-1045b84",
+  "za": "duz biz",
+  "related_words": {
+   "duz": "只",
+   "biz": "肥"
+  }
+ },
+ {
+  "id": "zr7db9fddb71a5",
+  "rule_id": "rule-5877a",
+  "za": "ngoenzlwenz",
+  "related_words": {
+   "ngoenz": "天"
   }
  },
  {
@@ -513,32 +592,22 @@
   }
  },
  {
-  "id": "zr86a9c6be9985",
-  "rule_id": "rule-26442b",
-  "za": "Mwngz yaek cawx maz mbangj?",
+  "id": "zr869a96443134",
+  "rule_id": "rule-5877a",
+  "za": "haetcog",
   "related_words": {
-   "mwngz": "你",
-   "cawx": "买",
-   "maz": "什么",
-   "yaek": "要"
+   "haet": "早上"
   }
  },
  {
-  "id": "zr87c1ab0db50b",
-  "rule_id": "rule-565a76",
-  "za": "mbouj loz mbouj gyoi",
+  "id": "zr8c199e41493d",
+  "rule_id": "rule-85c31",
+  "za": "Gou ma ranz lo nw.",
   "related_words": {
-   "loz": "箩筐",
-   "gyoi": "泥箕"
-  }
- },
- {
-  "id": "zr8efb60544992",
-  "rule_id": "rule-423a6c",
-  "za": "yied buet yied vaiq",
-  "related_words": {
-   "vaiq": "快",
-   "buet": "跑"
+   "gou": "我",
+   "ma": "回来",
+   "lo": "了",
+   "ranz": "家"
   }
  },
  {
@@ -551,6 +620,15 @@
   }
  },
  {
+  "id": "zr94a1cd2f7b78",
+  "rule_id": "rule-964c21",
+  "za": "duz neix",
+  "related_words": {
+   "neix": "这",
+   "duz": "只"
+  }
+ },
+ {
   "id": "zr95728bacf393",
   "rule_id": "rule-64053",
   "za": "Danghnaeuz baeg lo, couh yiebaeg yaepndeu.",
@@ -560,34 +638,6 @@
    "yiebaeg": "歇",
    "couh": "就",
    "danghnaeuz": "如果"
-  }
- },
- {
-  "id": "zr963607c4ed83",
-  "rule_id": "rule-20b9a1",
-  "za": "baeznaengz",
-  "related_words": {
-   "baez": "次"
-  }
- },
- {
-  "id": "zr9868ad96fb2b",
-  "rule_id": "rule-8019fb",
-  "za": "cae ngeih",
-  "related_words": {
-   "ngeih": "二",
-   "cae": "犁"
-  }
- },
- {
-  "id": "zr9b08dacefe8c",
-  "rule_id": "rule-106163d",
-  "za": "De hup aendou dwk gumx.",
-  "related_words": {
-   "hup": "关",
-   "aendou": "门",
-   "gumx": "[拟声词]乓",
-   "de": "他"
   }
  },
  {
@@ -622,18 +672,6 @@
   }
  },
  {
-  "id": "zr9d3c24bfc3fa",
-  "rule_id": "rule-423a6c",
-  "za": "Aen hojceh hai yied daeuj yied vaiq.",
-  "related_words": {
-   "hai": "开",
-   "vaiq": "快",
-   "aen": "个",
-   "hojceh": "火车",
-   "daeuj": "来"
-  }
- },
- {
   "id": "zr9f4e5f17b654",
   "rule_id": "rule-905928",
   "za": "bouxsang",
@@ -651,15 +689,23 @@
   }
  },
  {
-  "id": "zra36620b3cddf",
-  "rule_id": "rule-286e4d",
-  "za": "Duz vaiz neix hung dangqmaz bae.",
+  "id": "zra271d267ddce",
+  "rule_id": "rule-87877a",
+  "za": "cej loeg",
   "related_words": {
-   "neix": "这",
-   "hung": "大",
-   "dangqmaz": "非常",
-   "duz": "头 [量词]",
-   "vaiz": "牛"
+   "loeg": "六",
+   "cej": "姐",
+   "roek": "六"
+  }
+ },
+ {
+  "id": "zra5a1f86f0e26",
+  "rule_id": "rule-87877a",
+  "za": "daeg loeg",
+  "related_words": {
+   "loeg": "六",
+   "daeg": "儿子",
+   "roek": "六"
   }
  },
  {
@@ -673,11 +719,21 @@
   }
  },
  {
-  "id": "zra97583fed569",
-  "rule_id": "rule-487912",
-  "za": "doxndaq",
+  "id": "zra7db0625838d",
+  "rule_id": "rule-246bf4",
+  "za": "gij sou",
   "related_words": {
-   "ndaq": "骂"
+   "sou": "你们"
+  }
+ },
+ {
+  "id": "zra8dc687de629",
+  "rule_id": "rule-15cee2",
+  "za": "Haeuj ndawndaw bae.",
+  "related_words": {
+   "haeuj": "进",
+   "ndaw": "里头",
+   "bae": "去"
   }
  },
  {
@@ -692,38 +748,6 @@
   }
  },
  {
-  "id": "zrb0062f96d85b",
-  "rule_id": "rule-20b9a1",
-  "za": "donqnaengz",
-  "related_words": {
-   "donq": "餐"
-  }
- },
- {
-  "id": "zrb24a7641a6b1",
-  "rule_id": "rule-423a6c",
-  "za": "Seizhah daengz lo, doengxngoenz yied daeuj yied raez.",
-  "related_words": {
-   "daengz": "到",
-   "lo": "了",
-   "doengxngoenz": "白天",
-   "raez": "长",
-   "seizhah": "夏天",
-   "daeuj": "来"
-  }
- },
- {
-  "id": "zrb36e34cd7478",
-  "rule_id": "rule-135a62",
-  "za": "De youq gwnz daengq ninz dwk.",
-  "related_words": {
-   "de": "他",
-   "ninz": "睡",
-   "gwnz daengq": "凳子上",
-   "youq": "在"
-  }
- },
- {
   "id": "zrb3bb1b5d9b2e",
   "rule_id": "rule-964c21",
   "za": "fag cax haenx",
@@ -731,28 +755,6 @@
    "haenx": "那",
    "fag": "把",
    "cax": "刀"
-  }
- },
- {
-  "id": "zrb49de50381aa",
-  "rule_id": "rule-781297",
-  "za": "ngoengz daih roek",
-  "related_words": {
-   "roek": "六",
-   "ngoengz": "天"
-  }
- },
- {
-  "id": "zrb59def4a6aac",
-  "rule_id": "rule-538a08",
-  "za": "Gou buhbuh mbouj miz saek diuz.",
-  "related_words": {
-   "buh": "衣服",
-   "gou": "我",
-   "mbouj": "不",
-   "saek": "一",
-   "diuz": "件",
-   "miz": "有"
   }
  },
  {
@@ -774,14 +776,23 @@
   }
  },
  {
-  "id": "zrb9877e719c63",
-  "rule_id": "rule-135a62",
-  "za": "Raeuz naengh dwk caj mwngz.",
+  "id": "zrb6e8617da65a",
+  "rule_id": "rule-5877a",
+  "za": "haetlwenz",
   "related_words": {
-   "naengh": "坐",
-   "mwngz": "你",
-   "raeuz": "我们",
-   "caj": "等候"
+   "haet": "早上"
+  }
+ },
+ {
+  "id": "zrb7c7bd8b266f",
+  "rule_id": "rule-64053",
+  "za": "Gou yawj bonj saw neix yaep ndeu.",
+  "related_words": {
+   "yawj": "看",
+   "saw": "书",
+   "gou": "我",
+   "neix": "这",
+   "bonj": "本"
   }
  },
  {
@@ -816,6 +827,31 @@
   }
  },
  {
+  "id": "zrc0175a149c68",
+  "rule_id": "rule-5877a",
+  "za": "haetbonz",
+  "related_words": {
+   "haet": "早上"
+  }
+ },
+ {
+  "id": "zrc178ec574d96",
+  "rule_id": "rule-246bf4",
+  "za": "gij mwngz",
+  "related_words": {
+   "mwngz": "你"
+  }
+ },
+ {
+  "id": "zrc2cd0a7dfaf7",
+  "rule_id": "rule-705ef3",
+  "za": "haemz hi haemzhad",
+  "related_words": {
+   "haemz": "苦",
+   "haemzhad": "很苦"
+  }
+ },
+ {
   "id": "zrc3028e90a7ed",
   "rule_id": "rule-5877a",
   "za": "haemhrawz",
@@ -824,36 +860,11 @@
   }
  },
  {
-  "id": "zrcc1d1e58c137",
-  "rule_id": "rule-487912",
-  "za": "doxnyinh",
+  "id": "zrcc73669ab1e3",
+  "rule_id": "rule-5877a",
+  "za": "haetrawz",
   "related_words": {
-   "nyinh": "认出"
-  }
- },
- {
-  "id": "zrcd46b1bbfdcc",
-  "rule_id": "rule-26442b",
-  "za": "Gwnz daiz miz saw maz mbangj?",
-  "related_words": {
-   "gwnz": "上",
-   "saw": "书",
-   "miz": "有",
-   "maz": "什么",
-   "daiz": "桌子"
-  }
- },
- {
-  "id": "zrcf30a8bdbd1b",
-  "rule_id": "rule-43735a",
-  "za": "Gij haeux neix cawj aeu roxnaeuz naengj aeu?",
-  "related_words": {
-   "haeux": "大米",
-   "gij": "些",
-   "naengj": "蒸",
-   "cawj": "煮",
-   "roxnaeuz": "还是",
-   "neix": "这"
+   "haet": "早上"
   }
  },
  {
@@ -868,21 +879,12 @@
   }
  },
  {
-  "id": "zrd3bae4911d20",
-  "rule_id": "rule-106163d",
-  "za": "Duzroeg mbin dwk byux.",
+  "id": "zrd08183a09fd1",
+  "rule_id": "rule-97f41c",
+  "za": "fag bouxlawz",
   "related_words": {
-   "duzroeg": "鸟儿",
-   "byux": "[拟声词]扑",
-   "mbin": "飞"
-  }
- },
- {
-  "id": "zrd500bd98bf73",
-  "rule_id": "rule-487912",
-  "za": "doxdingqnyi",
-  "related_words": {
-   "dingqnyi": "听见"
+   "bouxlawz": "谁",
+   "fag": "把"
   }
  },
  {
@@ -903,17 +905,6 @@
   }
  },
  {
-  "id": "zrd72dddb58eb0",
-  "rule_id": "rule-88dc97",
-  "za": "haj nyied haj hauh",
-  "related_words": {
-   "hauh": "日",
-   "ngux": "五",
-   "nyied": "月",
-   "haj": "五"
-  }
- },
- {
   "id": "zrd8c446541477",
   "rule_id": "rule-81f371",
   "za": "co it",
@@ -921,6 +912,14 @@
    "it": "一",
    "ndeu": "一",
    "co": "初"
+  }
+ },
+ {
+  "id": "zrdb5ff1e241e0",
+  "rule_id": "rule-5877a",
+  "za": "ngoenzrawz",
+  "related_words": {
+   "ngoenz": "天"
   }
  },
  {
@@ -933,104 +932,38 @@
   }
  },
  {
-  "id": "zrdefd29e49206",
-  "rule_id": "rule-43735a",
-  "za": "Byaij aeu ndaej lo.",
+  "id": "zre037b18ec248",
+  "rule_id": "rule-1045b84",
+  "za": "vanj rim",
   "related_words": {
-   "ndaej": "可以，行",
-   "byaij": "走",
-   "lo": "了"
+   "vanj": "碗",
+   "rim": "满"
   }
  },
  {
-  "id": "zre09d31cd251d",
-  "rule_id": "rule-460832",
-  "za": "Gou gangj Vahcuengh baenz.",
+  "id": "zrec93571974ab",
+  "rule_id": "rule-905928",
+  "za": "bouxhek",
   "related_words": {
-   "gou": "我",
-   "vahcuengh": "壮语",
-   "gangj": "说"
+   "hek": "客"
   }
  },
  {
-  "id": "zre13293e58181",
-  "rule_id": "rule-135a62",
-  "za": "Gyoengqvunz youq gizhaenx baizdoih dwk.",
+  "id": "zrf87ab0e8b5aa",
+  "rule_id": "rule-653b62",
+  "za": "dajcae",
   "related_words": {
-   "gizhaenx": "那里",
-   "baizdoih": "排队",
-   "gyoengqvunz": "人们",
-   "youq": "在"
+   "cae": "犁"
   }
  },
  {
-  "id": "zre881e9c0e22d",
-  "rule_id": "rule-99de08",
-  "za": "roeg mbin byuxbyux",
+  "id": "zrfba410805f5e",
+  "rule_id": "rule-794cd0",
+  "za": "bak go",
   "related_words": {
-   "roeg": "鸟",
-   "byuxbyux": "[拟声词]扑扑",
-   "mbin": "飞"
-  }
- },
- {
-  "id": "zrf1f81deb066d",
-  "rule_id": "rule-286e4d",
-  "za": "Go faex neix sang raixcaix bae.",
-  "related_words": {
-   "neix": "这",
-   "raixcaix": "很",
-   "sang": "高",
    "go": "棵",
-   "faex": "树"
-  }
- },
- {
-  "id": "zrf36be01dcaad",
-  "rule_id": "rule-105af5a",
-  "za": "rag duz",
-  "related_words": {
-   "rag": "拉",
-   "duz": "只"
-  }
- },
- {
-  "id": "zrf699f5cf9c41",
-  "rule_id": "rule-487912",
-  "za": "doxbaedauq",
-  "related_words": {
-   "baedauq": "来往"
-  }
- },
- {
-  "id": "zrf76d10e4c6d1",
-  "rule_id": "rule-20b9a1",
-  "za": "haetnaengz",
-  "related_words": {
-   "haet": "早晨"
-  }
- },
- {
-  "id": "zrfb40fee5be1f",
-  "rule_id": "rule-39553d",
-  "za": "Raeuz baenz aenban cungj bae laeng lauxsae guhcaemz lo.",
-  "related_words": {
-   "bae": "去",
-   "aenban": "班",
-   "cungj": "都",
-   "raeuz": "我们",
-   "guhcaemz": "玩",
-   "lauxsae": "老师",
-   "lo": "了",
-   "laeng": "家"
-  }
- },
- {
-  "id": "zrfbca33256b46",
-  "rule_id": "rule-45d1c0",
-  "za": "ngoenz singhgiz roek naj",
-  "related_words": {
-   "ngoenz singhgiz roek": "星期六"
+   "bak": "百",
+   "it": "一"
   }
  },
  {

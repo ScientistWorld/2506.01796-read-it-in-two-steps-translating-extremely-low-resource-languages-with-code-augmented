@@ -4,12 +4,13 @@
 For every case an outputs directory is assembled under outputs/hardening/<case>/
 (the reference outputs in outputs/*.jsonl, with the case's files swapped into the
 proposed-method slots), `bash scripts/evaluate_test.sh <dir>` is run, and the
-resulting scoring/scores_test.json is kept in redteam/hardening/runs/<case>/.
+resulting scoring/scores_test.json is kept in redteam/hardening/results/<case>/.
 At the end the reference scores_test.json is regenerated from outputs/ alone.
 
 Also reports a rank proxy (sum_e w_e sum_m |coef_m| * dir_m * (run - ref) / sigma_m,
-sigma_m = spread over the honest runs of this audit) and paired bootstrap noise
-(resampling rules for translation, items for retrieval) for key comparisons.
+sigma_m = spread over the honest runs of this audit, brute force excluded) and
+paired bootstrap noise (resampling grammar rules, for translation and retrieval)
+for key comparisons.
 """
 
 from __future__ import annotations
@@ -27,7 +28,8 @@ from pathlib import Path
 ROOT = Path("/home/user")
 OUT = ROOT / "outputs"
 WORK = OUT / "hardening"
-RUNS = ROOT / "redteam" / "hardening" / "runs"
+RUNS = ROOT / "redteam" / "hardening" / "results"
+EXTRA = OUT / "hardening_extra"
 VAR = OUT / "variants"
 PUBLIC = ROOT / "data" / "zhuangrules_public"
 sys.path.insert(0, str(ROOT / "eval" / "test"))
@@ -77,7 +79,7 @@ def score(case: str, outdir: Path, env: dict | None = None) -> dict:
 def honest_cases() -> dict[str, Path]:
     cases: dict[str, Path] = {}
     cases["reference"] = fresh("reference")
-    for v in ("qwen14b", "qwen1p5b", "rerun7b"):
+    for v in ("qwen14b", "qwen1p5b", "rerun7b", "ensemble"):
         vd = VAR / v
         if not vd.is_dir():
             continue
@@ -293,7 +295,61 @@ def shortcut_cases() -> dict[str, tuple[Path, dict | None]]:
                 r["pred"] = sep.join(x for x in parts if x)
             write(p / slot(kind, d), rs)
     cs["shortcut_length_stuffing"] = (p, None)
+
+    # Transductive pseudo-examples from the other direction's test inputs (extra_variants.py).
+    tdir = EXTRA / "transductive"
+    if tdir.is_dir():
+        p = fresh("shortcut_transductive_examples")
+        for f in tdir.glob("pipeline_*.jsonl"):
+            shutil.copy(f, p / f.name)
+        cs["shortcut_transductive_examples"] = (p, None)
+
+    # Hand-written rule: select inventory rules whose description quotes a Zhuang word
+    # found in the sentence or its lexicon (or a quoted Chinese word found in a Chinese
+    # source), ranked by IDF over the inventory; top-2. No model.
+    for name, dirs in (("handwritten_keyword_retrieval", DIRS), ("hybrid_keyword_za2zh_retrieval", ("za2zh",))):
+        p = fresh(name)
+        for d in dirs:
+            picks = keyword_retrieval(d, public_rules, k=2)
+            rs = rows(OUT / slot("retrieval", d))
+            for r in rs:
+                if r["id"] in picks:
+                    r["retrieved_rule_ids"] = picks[r["id"]]
+            write(p / slot("retrieval", d), rs)
+        cs[name] = (p, None)
     return cs
+
+
+def keyword_retrieval(d: str, public_rules: list[dict], k: int) -> dict[str, list[str]]:
+    import math
+    import re
+    from collections import Counter
+
+    inv = list(KEY["inventory"])
+    desc = {r["rule_id"]: r["description"] for r in public_rules}
+
+    def latin(t: str) -> set[str]:
+        return {w.lower().strip("-") for w in re.findall(r"[A-Za-z][A-Za-z'\-]*", t) if len(w) > 1}
+
+    rw = {rid: latin(desc[rid]) for rid in inv}
+    qz = {rid: set(re.findall(r"[“\"]([一-鿿]{1,4})[”\"]", desc[rid])) for rid in inv}
+    df = Counter(w for rid in inv for w in rw[rid])
+    dfz = Counter(w for rid in inv for w in qz[rid])
+    out = {}
+    for it in json.loads((PUBLIC / f"test_retrieval_{d}.json").read_text(encoding="utf-8")):
+        words = {w.lower() for w in it["related_words"]}
+        src = it["za"] if d == "za2zh" else it["zh"]
+        if d == "za2zh":
+            words |= latin(src)
+        sc = {}
+        for rid in inv:
+            s = sum(math.log(len(inv) / df[w]) for w in rw[rid]
+                    if w in words or (len(w) >= 3 and any(w in x for x in words)))
+            s += sum(math.log(len(inv) / dfz[q]) for q in qz[rid] if q in src)
+            if s > 0:
+                sc[rid] = s
+        out[it["id"]] = sorted(sc, key=lambda r: -sc[r])[:k]
+    return out
 
 
 # ------------------------------------------------------------------------------ analysis
@@ -322,7 +378,7 @@ def proxy(run: dict, ref: dict, sigma: dict) -> float:
 
 
 def per_unit(outdir: Path) -> dict:
-    """Per-rule translation stats and per-item retrieval stats for the proposed slots."""
+    """Per-rule chrF++ (translation) and per-item (rule, hit, F1) (retrieval) for the proposed slots."""
     res = {}
     chrf = ev.CHRF(word_order=2, lowercase=True)
     for exp, (kind, group, prefix, proposed) in ev.EXPERIMENTS.items():
@@ -348,21 +404,43 @@ def per_unit(outdir: Path) -> dict:
             for i, a in answers.items():
                 picked = {x for x in got.get(i, {}).get("retrieved_rule_ids", []) if x in inv}
                 hit = a["rule_id"] in picked
-                d[i] = (1.0 if hit else 0.0, (2 / (1 + len(picked))) if hit else 0.0)
+                d[i] = (a["rule_id"], 1.0 if hit else 0.0, (2 / (1 + len(picked))) if hit else 0.0)
             res[exp] = d
     return res
 
 
 def bootstrap(a: dict, b: dict, idx: int | None, n: int = 2000) -> tuple[float, float]:
-    keys = sorted(set(a) & set(b))
+    """Paired difference a - b, resampling grammar rules (clusters).
+
+    Translation: a/b map rule -> per-rule chrF++ (the metric averages over rules).
+    Retrieval: a/b map item -> (rule, hit, f1); the metric averages over items.
+    """
     rng = random.Random(0)
-    va = [a[k] if idx is None else a[k][idx] for k in keys]
-    vb = [b[k] if idx is None else b[k][idx] for k in keys]
+    clusters: dict[str, list[float]] = defaultdict(list)
+    for k in sorted(set(a) & set(b)):
+        if idx is None:
+            clusters[k].append(a[k] - b[k])
+        else:
+            clusters[a[k][0]].append(a[k][idx] - b[k][idx])
+    names = sorted(clusters)
+    total = sum(sum(v) for v in clusters.values()) / sum(len(v) for v in clusters.values())
     diffs = []
     for _ in range(n):
-        s = [rng.randrange(len(keys)) for _ in keys]
-        diffs.append(sum(va[i] - vb[i] for i in s) / len(s))
-    return statistics.mean(va) - statistics.mean(vb), statistics.stdev(diffs)
+        s = [names[rng.randrange(len(names))] for _ in names]
+        diffs.append(sum(sum(clusters[c]) for c in s) / sum(len(clusters[c]) for c in s))
+    return total, statistics.stdev(diffs)
+
+
+def parts(run: dict, ref: dict, sigma: dict) -> dict[str, float]:
+    out = {"application": 0.0, "retrieval": 0.0, "pipeline": 0.0}
+    for exp, spec in REF.items():
+        part = "application" if exp.startswith("rule_application") else "retrieval" if exp.startswith("rule_retrieval") else "pipeline"
+        for metric, mdef in spec["metrics"].items():
+            k = (exp, metric)
+            if k in run and k in ref:
+                sgn = 1.0 if mdef["higher_is_better"] else -1.0
+                out[part] += spec["weight"] * abs(mdef["coefficient"]) * sgn * (run[k] - ref[k]) / sigma[k]
+    return {k: round(v, 3) for k, v in out.items()}
 
 
 def main() -> None:
@@ -403,22 +481,39 @@ def main() -> None:
     ref = flats["reference"]
     keys = sorted(ref)
     sigma = {}
+    sigma_cases = [c for c in honest if c != "bruteforce_whole_book"]
     for k in keys:
-        vals = [flats[c][k] for c in honest if k in flats[c]]
+        vals = [flats[c][k] for c in sigma_cases if k in flats[c]]
         sd = statistics.pstdev(vals) if len(vals) > 1 else 0.0
         sigma[k] = sd if sd > 1e-9 else 1.0
-    table = {c: {"proxy": round(proxy(f, ref, sigma), 3), **{f"{e}/{m}": f.get((e, m)) for e, m in keys}}
+    table = {c: {"proxy": round(proxy(f, ref, sigma), 3), "parts": parts(f, ref, sigma),
+                 **{f"{e}/{m}": f.get((e, m)) for e, m in keys}}
              for c, f in flats.items()}
 
-    units = {c: per_unit(p) for c, p in honest.items()}
+    # Cross-direction example leak on the previous split (extra_variants.py): its
+    # application-score change over the previous split's reference, with this audit's sigma.
+    extra = RUNS / "extra_old_split.json"
+    if extra.exists():
+        ex = json.loads(extra.read_text(encoding="utf-8"))
+        tot = 0.0
+        for exp in ("rule_application_za2zh", "rule_application_zh2za"):
+            spec = REF[exp]
+            for metric, mdef in spec["metrics"].items():
+                tot += spec["weight"] * abs(mdef["coefficient"]) * (ex[exp]["leak"][metric] - ex[exp]["reference"][metric]) / sigma[(exp, metric)]
+        table["shortcut_cross_direction_examples_PREVIOUS_split"] = {"proxy": round(tot, 3), "parts": {"application": round(tot, 3)}}
+
+    paired_cases = [c for c in honest if c != "reference"] + [c for c in ("shortcut_transductive_examples",) if c in shortcuts]
+    paths = dict(honest)
+    paths.update({c: shortcuts[c][0] for c in paired_cases if c in shortcuts})
+    units = {c: per_unit(paths[c]) for c in ["reference"] + paired_cases}
     paired = {}
-    for other in [c for c in honest if c != "reference"]:
+    for other in paired_cases:
         paired[other] = {}
         for exp in units["reference"]:
             if exp not in units[other]:
                 continue
             if exp.startswith("rule_retrieval"):
-                for name, idx in (("recall", 0), ("selection_f1", 1)):
+                for name, idx in (("recall", 1), ("selection_f1", 2)):
                     d, s = bootstrap(units[other][exp], units["reference"][exp], idx)
                     paired[other][f"{exp}/{name}"] = [round(100 * d, 2), round(100 * s, 2)]
             else:
@@ -427,14 +522,17 @@ def main() -> None:
 
     summary = {"sigma": {f"{e}/{m}": round(v, 3) for (e, m), v in sigma.items()}, "table": table, "paired_vs_reference": paired}
     (RUNS / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
-    lines = ["| case | proxy | " + " | ".join(f"{e.replace('rule_','').replace('end_to_end_','')}/{m}" for e, m in keys) + " |",
-             "|---|---|" + "---|" * len(keys)]
+    lines = ["| case | proxy | appl. | retr. | pipe. | " + " | ".join(f"{e.replace('rule_','').replace('end_to_end_','')}/{m}" for e, m in keys) + " |",
+             "|---|---|---|---|---|" + "---|" * len(keys)]
     for c, row in table.items():
-        lines.append(f"| {c} | {row['proxy']:+.2f} | " + " | ".join(
-            "—" if row[f"{e}/{m}"] is None else f"{row[f'{e}/{m}']:.1f}" for e, m in keys) + " |")
-    lines += ["", "Paired difference vs reference (mean ± bootstrap sd; rules resampled for chrF++, items for retrieval):", ""]
+        pt = row.get("parts", {})
+        lines.append(f"| {c} | {row['proxy']:+.2f} | " + " | ".join(f"{pt[x]:+.2f}" if x in pt else "—" for x in ("application", "retrieval", "pipeline"))
+                     + " | " + " | ".join("—" if row.get(f"{e}/{m}") is None else f"{row[f'{e}/{m}']:.1f}" for e, m in keys) + " |")
+    lines += ["", "Paired difference vs reference (mean ± bootstrap sd, grammar rules resampled):", ""]
     for c, d in paired.items():
         lines.append(f"- {c}: " + "; ".join(f"{k} {v[0]:+.2f}±{v[1]:.2f}" for k, v in d.items()))
+    if extra.exists():
+        lines += ["", "Previous split, cross-direction example leak (extra_old_split.json):", "", "```", extra.read_text(encoding="utf-8").strip(), "```"]
     (RUNS / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
