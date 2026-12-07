@@ -345,6 +345,7 @@ def main() -> None:
     a.data_dir = Path(a.data_dir)
     a.splits = a.splits.split(",")
     out_dir = Path(a.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     gen = Generator(a.model_path, a.batch_size)
     for spec in a.task:
