@@ -1,0 +1,3593 @@
+[
+ {
+  "rule_id": "rule-04128",
+  "split": "train",
+  "description": "在壮语中，单词“dwg”是系动词。在表示肯定判断的简单句中，“dwg”一般省略。然而，在表示否定时，“dwg”不可省略，且否定词“mbouj”需置于系动词“dwg”之前。",
+  "keywords": [
+   "系动词",
+   "否定词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "delete",
+   "reorder",
+   "rule",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 30
+  },
+  "examples": [
+   {
+    "id": "zr037666cb8392",
+    "za": "Neix bwnhanh.",
+    "zh": "这是汗毛。",
+    "related_words": {
+     "bwnhanh": "汗毛",
+     "neix": "这"
+    }
+   },
+   {
+    "id": "zr08980a6f05a3",
+    "za": "De mbouj dwg daxboh gou.",
+    "zh": "他不是我的父亲。",
+    "related_words": {
+     "gou": "我",
+     "daxboh": "父亲",
+     "de": "他"
+    }
+   },
+   {
+    "id": "zr6dc7d4840d37",
+    "za": "Gou mbouj dwg Vangz Gangh.",
+    "zh": "我不是王刚。",
+    "related_words": {
+     "Vangz Gangh": "王刚",
+     "gou": "我"
+    }
+   },
+   {
+    "id": "zr862365149890",
+    "za": "Neix bwn'gyaeu.",
+    "zh": "这是头发。",
+    "related_words": {
+     "bwn'gyaeu": "头发",
+     "neix": "这"
+    }
+   },
+   {
+    "id": "zr92fb6704a504",
+    "za": "Daxmeh gou vunz laj mbanj.",
+    "zh": "我妈是乡下人。",
+    "related_words": {
+     "laj mbanj": "乡下",
+     "vunz": "人",
+     "daxmeh": "妈",
+     "gou": "我"
+    }
+   },
+   {
+    "id": "zrb33445d0e340",
+    "za": "De lwg gou.",
+    "zh": "他是我的孩子。",
+    "related_words": {
+     "de": "他",
+     "lwg": "孩子",
+     "gou": "我，我的"
+    }
+   },
+   {
+    "id": "zrc63b7f902d03",
+    "za": "De vunz Huznamz.",
+    "zh": "他是湖南人。",
+    "related_words": {
+     "vunz": "人",
+     "de": "他",
+     "Huznamz": "湖南"
+    }
+   },
+   {
+    "id": "zrd9445fbdce56",
+    "za": "De daxboh gou.",
+    "zh": "他是我的父亲。",
+    "related_words": {
+     "daxboh": "父亲",
+     "de": "他",
+     "gou": "我"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-11794",
+  "split": "test",
+  "description": "壮语中指代人的名词或代词在表示复数时，需通过在单数词前添加集体量词“gyoengq”（群）以构成对应的复数形式。",
+  "keywords": [
+   "名词",
+   "代词",
+   "单数",
+   "复数",
+   "集体量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 42
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-28ef2",
+  "split": "test",
+  "description": "壮文中存在复合词，例如“名词＋指示代词”组成的词，此类复合词之间不能加空格，需要连写。",
+  "keywords": [
+   "名词",
+   "指示代词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 43
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-3f6fd",
+  "split": "test",
+  "description": "壮语的单音节量词能够重叠，额外表示“每一”的含义。",
+  "keywords": [
+   "单音节量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 56
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-4c5a3",
+  "split": "test",
+  "description": "在壮语中，当需要强调数量为“一”时，使用单词“ndeu”，并且要将“ndeu”置于“量词＋名词”结构之后。",
+  "keywords": [
+   "量词",
+   "名词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add",
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 69
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-5877a",
+  "split": "test",
+  "description": "壮语时间名词的表达具有一定规律性，通过加入特定后缀可以表示特定某天的时间。后缀 -bonz、-lwenz、-neix、-cog、-rawz 分别表示“前天”、“昨天”、“今天”、“明天”和“后天”的时间。",
+  "keywords": [
+   "时间名词",
+   "后缀"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "select",
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 69
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-64053",
+  "split": "test",
+  "description": "“yaep ndeu” 意为“一会儿，一下”，在口语中使用频率较高，用来表示时间的短暂性，需要放在句尾。",
+  "keywords": [
+   "时间"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add",
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 81
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-7f633",
+  "split": "train",
+  "description": "当表示领属关系时，壮语量词应该直接放在人称代词之前，且应该省略判断词 “dwg”（“是”）。",
+  "keywords": [
+   "量词",
+   "人称代词",
+   "领属关系"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "delete",
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 81
+  },
+  "examples": [
+   {
+    "id": "zr676a960e50c1",
+    "za": "Gonjbit haenx gonj de.",
+    "zh": "那支笔是他的。",
+    "related_words": {
+     "de": "他",
+     "haenx": "那",
+     "gonj": "支",
+     "gonjbit": "支笔"
+    }
+   },
+   {
+    "id": "zra43460d71040",
+    "za": "Aen neix aen gou.",
+    "zh": "这个是我的。",
+    "related_words": {
+     "aen": "个",
+     "gou": "我",
+     "neix": "这"
+    }
+   },
+   {
+    "id": "zrde1205154d0d",
+    "za": "Bonj saw gwnz daiz bonj gou.",
+    "zh": "桌子上的书是我的。",
+    "related_words": {
+     "gwnz": "上",
+     "daiz": "桌子",
+     "saw": "书",
+     "bonj": "本",
+     "gou": "我"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-85c31",
+  "split": "train",
+  "description": "“nw”用在叙述句末尾，起到强调自己所说内容的作用，用以征求对方的允许或提醒对方注意，类似于汉语中的“……啊”。",
+  "keywords": [
+   "叙述句"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 81
+  },
+  "examples": [
+   {
+    "id": "zr172aaaa94f29",
+    "za": "Hawj de naengh gonq nw.",
+    "zh": "先让他坐下啊。",
+    "related_words": {
+     "de": "他",
+     "gonq": "先",
+     "hawj": "让",
+     "naengh": "坐"
+    }
+   },
+   {
+    "id": "zr1cd04e3c33e1",
+    "za": "Gou laeng de ciq bonjsaw ndeu nw.",
+    "zh": "我向他借了本书啊。",
+    "related_words": {
+     "ndeu": "一",
+     "de": "他",
+     "ciq": "借",
+     "gou": "我",
+     "laeng": "向",
+     "bonjsaw": "本书"
+    }
+   },
+   {
+    "id": "zr8c199e41493d",
+    "za": "Gou ma ranz lo nw.",
+    "zh": "我回家了啊。",
+    "related_words": {
+     "gou": "我",
+     "ma": "回来",
+     "lo": "了",
+     "ranz": "家"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-93d37",
+  "split": "train",
+  "description": "壮语中的单音节动词通常可以通过重叠来表示动作的“短暂性”——即“一下”。此外，当表示“尝试性”时，还需在重叠形式后加上“yawj”（看）。",
+  "keywords": [
+   "单音节动词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 94
+  },
+  "examples": [
+   {
+    "id": "zr2974d4b38947",
+    "za": "cimzcimz yawj",
+    "zh": "试着尝尝看",
+    "related_words": {
+     "cimz": "尝"
+    }
+   },
+   {
+    "id": "zr2d28dca78479",
+    "za": "byaijbyaij",
+    "zh": "走一下（散步）",
+    "related_words": {
+     "byaij": "走"
+    }
+   },
+   {
+    "id": "zr639da47ba5bd",
+    "za": "hemqhemq yawj",
+    "zh": "试喊一下",
+    "related_words": {
+     "hemq": "喊"
+    }
+   },
+   {
+    "id": "zr758189ccca08",
+    "za": "doegdoeg yawj",
+    "zh": "试读一下",
+    "related_words": {
+     "doeg": "读"
+    }
+   },
+   {
+    "id": "zr7cec7217cb18",
+    "za": "sijsij yawj",
+    "zh": "试写一下",
+    "related_words": {
+     "sij": "写"
+    }
+   },
+   {
+    "id": "zrbb86ace94e35",
+    "za": "gangjgangj",
+    "zh": "说一下",
+    "related_words": {
+     "gangj": "说"
+    }
+   },
+   {
+    "id": "zrc0417d7e3f1e",
+    "za": "daenjdaenj",
+    "zh": "穿一下",
+    "related_words": {
+     "daenj": "穿"
+    }
+   },
+   {
+    "id": "zrc12d403b585f",
+    "za": "swiqswiq",
+    "zh": "洗一下",
+    "related_words": {
+     "swiq": "洗"
+    }
+   },
+   {
+    "id": "zrc9508d9d269f",
+    "za": "boihboih yawj",
+    "zh": "试背一下",
+    "related_words": {
+     "boih": "背"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-109b97",
+  "split": "test",
+  "description": "当名词的数量为“一”时，壮语中的量词可以单独作为主语或宾语使用，且不需要与表示“一”的数词 it 或 ndeu 搭配。联系上下文，两个量词之间的动词可以省略。",
+  "keywords": [
+   "量词",
+   "主语",
+   "宾语",
+   "数词"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "delete"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 95
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-11ffc2",
+  "split": "test",
+  "description": "壮语形容词本身可以重叠形成一个新词（即“AA式重叠”），且在其后加上另一个词“bae”以表示语义的加重，进一步增强形容效果。",
+  "keywords": [
+   "形容词",
+   "重叠",
+   "AA式"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 108
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-12aa44",
+  "split": "test",
+  "description": "壮语形容词通过在词尾添加叠音音节（即重复形容词的最后一个音节）形成 ABB 式结构，以表示程度的加深。",
+  "keywords": [
+   "形容词",
+   "叠音音节",
+   "ABB式"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "add",
+   "break"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 109
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-135a62",
+  "split": "test",
+  "description": "壮语词汇“dwk”作为方式助词，相当于“着”，表示动作在进行或状态在持续。“dwk”之前的词或短语往往是动词性的。",
+  "keywords": [
+   "动词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 132
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-148271",
+  "split": "train",
+  "description": "对于两个意义相对的方位词，可以在他们之间加上mbouj（“不”），表示事物所在位置不便于用具体的方位词来确定。",
+  "keywords": [
+   "方位词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add",
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 49
+  },
+  "examples": [
+   {
+    "id": "zr2b465bc445bb",
+    "za": "swix mbouj gvaz",
+    "zh": "不左不右的",
+    "related_words": {
+     "swix": "左",
+     "gvaz": "右"
+    }
+   },
+   {
+    "id": "zr758de7b4ea65",
+    "za": "gwnz mbouj laj",
+    "zh": "不上不下的",
+    "related_words": {
+     "gwnz": "上",
+     "laj": "下"
+    }
+   },
+   {
+    "id": "zrc3e82729b13d",
+    "za": "gyang mbouj henz",
+    "zh": "既非中心也非旁边",
+    "related_words": {
+     "gyang": "中心",
+     "henz": "旁边"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-15cee2",
+  "split": "train",
+  "description": "壮语的单纯方位词有AA式的重叠形式，表示动作发展的最高程度。",
+  "keywords": [
+   "单纯方位词",
+   "AA式"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 49
+  },
+  "examples": [
+   {
+    "id": "zr9c6a36573b82",
+    "za": "Hwnj gwnzgwnz bae.",
+    "zh": "到最高一层去。",
+    "related_words": {
+     "gwnz": "上",
+     "bae": "去",
+     "hwnj": "上"
+    }
+   },
+   {
+    "id": "zra8dc687de629",
+    "za": "Haeuj ndawndaw bae.",
+    "zh": "进最里头去。",
+    "related_words": {
+     "haeuj": "进",
+     "ndaw": "里头",
+     "bae": "去"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-1643c6",
+  "split": "test",
+  "description": "壮语的单纯方位词有AABB式的重叠形式，表示遍及各处的含义。",
+  "keywords": [
+   "单纯方位词",
+   "AABB式"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 49
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-171d1a",
+  "split": "test",
+  "description": "在壮语中，baih是表示方位的前缀，可以跟一些名词组合，表示方位。",
+  "keywords": [
+   "前缀"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 49
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-182c91",
+  "split": "train",
+  "description": "gag“自己”是壮语中的反身代词。一般与人称代词同时使用，位于人称代词之后。其格式一般是：“人称代词＋反身代词＋动词短语”。",
+  "keywords": [
+   "反身代词",
+   "人称代词",
+   "动词短语"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 63
+  },
+  "examples": [
+   {
+    "id": "zr175ae62c424f",
+    "za": "Raeuz gag bae gwn haeux.",
+    "zh": "我们自己去吃饭。",
+    "related_words": {
+     "bae": "去",
+     "raeuz": "我们",
+     "gwn": "吃",
+     "haeux": "饭"
+    }
+   },
+   {
+    "id": "zr99f5b40b533e",
+    "za": "Sou gag bae yawj ba!",
+    "zh": "你们自己去看吧！",
+    "related_words": {
+     "sou": "你们",
+     "yawj": "看",
+     "bae": "去",
+     "ba": "吧"
+    }
+   },
+   {
+    "id": "zrc0c5574e7d9c",
+    "za": "Gou gag bae gwn haeux.",
+    "zh": "我自己去吃饭。",
+    "related_words": {
+     "bae": "去",
+     "gwn": "吃",
+     "haeux": "饭",
+     "gou": "我"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-19c213",
+  "split": "test",
+  "description": "gonq“先，前”是个副词，表示对动作行为先后的选择。从语法结构上讲，gonq都必须远离主要动词，放到句子末尾。",
+  "keywords": [
+   "副词",
+   "动词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 88
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-20b9a1",
+  "split": "train",
+  "description": "naengz本身无实际意义，但附加在一些时间名词或动量词之后，便含有“每”“全部”“往常”的意思。",
+  "keywords": [
+   "时间名词",
+   "动量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 88
+  },
+  "examples": [
+   {
+    "id": "zr0fbabd1cc0d5",
+    "za": "ngoenznaengz",
+    "zh": "每天",
+    "related_words": {
+     "ngoenz": "天"
+    }
+   },
+   {
+    "id": "zr963607c4ed83",
+    "za": "baeznaengz",
+    "zh": "每次",
+    "related_words": {
+     "baez": "次"
+    }
+   },
+   {
+    "id": "zrb0062f96d85b",
+    "za": "donqnaengz",
+    "zh": "每餐",
+    "related_words": {
+     "donq": "餐"
+    }
+   },
+   {
+    "id": "zrb91eac221215",
+    "za": "haemhnaengz",
+    "zh": "每晚",
+    "related_words": {
+     "haemh": "夜晚"
+    }
+   },
+   {
+    "id": "zrbe13f271a16e",
+    "za": "binaengz",
+    "zh": "每年",
+    "related_words": {
+     "bi": "年"
+    }
+   },
+   {
+    "id": "zrcc5c800b4742",
+    "za": "ndwennaengz",
+    "zh": "每月",
+    "related_words": {
+     "ndwen": "月"
+    }
+   },
+   {
+    "id": "zrf76d10e4c6d1",
+    "za": "haetnaengz",
+    "zh": "每早",
+    "related_words": {
+     "haet": "早晨"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-219b0d",
+  "split": "test",
+  "description": "ndaek常常被放在相关量词前面，对所描述的对象表达夸张、赞美、惊讶等褒义的语气。",
+  "keywords": [
+   "量词"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 88
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-22cd19",
+  "split": "test",
+  "description": "gij放在名词、指示代词之前，是一个不定量词，相当于“一些，一部分”的意思，表示对一类事物的多数集合体的概括",
+  "keywords": [
+   "名词",
+   "指示代词",
+   "不定量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 89
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-23c7ea",
+  "split": "test",
+  "description": "gij放在动词前，起到将该动词名物化的作用，即动词被弱化成为泛化名词，可以充当主语和宾语成分，相当千汉语的“的”字结构。",
+  "keywords": [
+   "动词",
+   "名物化",
+   "泛化名词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 89
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-246bf4",
+  "split": "test",
+  "description": "gij放在人称代词前，表示领属关系。",
+  "keywords": [
+   "人称代词",
+   "领属关系"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 89
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-25b460",
+  "split": "train",
+  "description": "“…… mbouj caengz?”是疑问语气词，表示“……了吗”“……了没有？”，是对某个预定的或估计要发生的事情，目前是否已经发生的提问。",
+  "keywords": [
+   "疑问语气词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 100
+  },
+  "examples": [
+   {
+    "id": "zr0472379292ec",
+    "za": "Daengz seizgan ninz mbouj caengz?",
+    "zh": "到睡觉时间了吗？",
+    "related_words": {
+     "seizgan": "时间",
+     "ninz": "睡觉",
+     "daengz": "到"
+    }
+   },
+   {
+    "id": "zr78a728885a54",
+    "za": "Mwngz rox de daeuj mbouj caengz?",
+    "zh": "你知道他来了吗？",
+    "related_words": {
+     "daeuj": "来",
+     "de": "他",
+     "mwngz": "你",
+     "rox": "知道"
+    }
+   },
+   {
+    "id": "zr8680b29e581f",
+    "za": "Sou bae gwn haeux mbouj caengz?",
+    "zh": "你们去吃饭了吗？",
+    "related_words": {
+     "gwn": "吃",
+     "bae": "去",
+     "haeux": "饭",
+     "sou": "你们"
+    }
+   },
+   {
+    "id": "zr933f2807e3cc",
+    "za": "Mwngz yawj bauqceij mbouj caengz?",
+    "zh": "你看报纸了吗？",
+    "related_words": {
+     "bauqceij": "报纸",
+     "yawj": "看",
+     "mwngz": "你"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-26442b",
+  "split": "test",
+  "description": "mbangj的意思是“些，部分”。在疑问句里，mbangj的意义比较模糊，常放在句子未端，主要是表达一种委婉语气。",
+  "keywords": [
+   "疑问句"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 100
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-270da5",
+  "split": "train",
+  "description": "dox本身没有什么实际意义，与一些时间名词结合，表示某一个特定的时段。",
+  "keywords": [
+   "时间名词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 100
+  },
+  "examples": [
+   {
+    "id": "zr5082a37b3379",
+    "za": "doxhaet",
+    "zh": "上午",
+    "related_words": {
+     "haet": "早晨"
+    }
+   },
+   {
+    "id": "zr849811e6c3cc",
+    "za": "doxhwnz",
+    "zh": "深夜",
+    "related_words": {
+     "hwnz": "夜"
+    }
+   },
+   {
+    "id": "zr94bef8ad84bf",
+    "za": "doxhaemh",
+    "zh": "晚上",
+    "related_words": {
+     "haemh": "晚"
+    }
+   },
+   {
+    "id": "zra13e7bcdf547",
+    "za": "doxngoenz",
+    "zh": "白天",
+    "related_words": {
+     "ngoenz": "日，昼"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-286e4d",
+  "split": "test",
+  "description": "bae 的本义是动词“去”，bae可以用于句末，作为一个语法化了语气词，是对所要陈述事项的形容性的进一步强调。",
+  "keywords": [
+   "语气词",
+   "形容性"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 100
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-2995f4",
+  "split": "test",
+  "description": "“……mbouj dwg ha?”的意思是“……不是吗？”。反问疑问句的语气词要用ha。",
+  "keywords": [
+   "反问疑问句"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 101
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-30bb10",
+  "split": "test",
+  "description": "“…… bae …… ma”表示某一动作行为的反复性，在词序上跟汉语的＂……来……去“正好相反。",
+  "keywords": [],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 114
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-31cd57",
+  "split": "test",
+  "description": "“baez …… couh ……”表示“一……就……”。",
+  "keywords": [],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 115
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-32b471",
+  "split": "test",
+  "description": "购物询价或类似情况时，壮语量词可以单独放在句末，相当于“每”“一”。",
+  "keywords": [
+   "量词"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 125
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-33b87f",
+  "split": "test",
+  "description": "壮语中表达“先做某事”用“…… gonq”，壮语中也有汉语借词sien“先”，可以两者结合表达一个共同的意思。",
+  "keywords": [],
+  "difficulty": "medium",
+  "operations": [
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 125
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-3411dc",
+  "split": "test",
+  "description": "dwk是结构助词，补语标记词，相当于汉语的“得”，后边跟着一个补语。",
+  "keywords": [
+   "结构助词",
+   "补语"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 125
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-3525b8",
+  "split": "train",
+  "description": "壮语中不少量词等后能接着一个数量词组，形成“量＋数＋最”的紧密结构，表示该量词所代表的人或事物中，每个人或每件事物所具有或所需要的另一个数量。意义上与汉语“每＋量或数量＋数量”相当。当其中的“数”为“一”时，那么这个“一”可以省掉。",
+  "keywords": [
+   "量词",
+   "数量词"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "reorder",
+   "rule",
+   "delete"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 126
+  },
+  "examples": [
+   {
+    "id": "zr1a766609f40d",
+    "za": "Boux gwn vanj.",
+    "zh": "一人吃一碗。",
+    "related_words": {
+     "vanj": "碗",
+     "gwn": "吃",
+     "boux": "个(人)"
+    }
+   },
+   {
+    "id": "zr1baa844719a8",
+    "za": "boux song aen",
+    "zh": "每人两个",
+    "related_words": {
+     "aen": "个",
+     "boux": "人",
+     "song": "两"
+    }
+   },
+   {
+    "id": "zr2eb1c08a066e",
+    "za": "boux diuz",
+    "zh": "每人一条",
+    "related_words": {
+     "diuz": "条",
+     "boux": "人"
+    }
+   },
+   {
+    "id": "zr467c833a785b",
+    "za": "baez duz",
+    "zh": "一次一只",
+    "related_words": {
+     "baez": "次",
+     "duz": "只"
+    }
+   },
+   {
+    "id": "zr60d8e3826c23",
+    "za": "baez doengj",
+    "zh": "一次一桶",
+    "related_words": {
+     "baez": "次",
+     "doengj": "桶"
+    }
+   },
+   {
+    "id": "zr77f5e83912c5",
+    "za": "gaen haj maenz",
+    "zh": "每斤五元。",
+    "related_words": {
+     "gaen": "斤",
+     "haj": "五",
+     "maenz": "元"
+    }
+   },
+   {
+    "id": "zr7c1aeff84f56",
+    "za": "gonj haj gak",
+    "zh": "每支五角",
+    "related_words": {
+     "haj": "五",
+     "gonj": "支",
+     "gak": "角"
+    }
+   },
+   {
+    "id": "zr8552bb06d04e",
+    "za": "boux duz",
+    "zh": "每人一只",
+    "related_words": {
+     "duz": "只",
+     "boux": "人"
+    }
+   },
+   {
+    "id": "zr982743f1ee1e",
+    "za": "boux fag",
+    "zh": "一人一把",
+    "related_words": {
+     "fag": "把",
+     "boux": "人"
+    }
+   },
+   {
+    "id": "zr9f10b3a5ed8d",
+    "za": "Yaek hawj boux geij aen?",
+    "zh": "要每人给几个？",
+    "related_words": {
+     "hawj": "给",
+     "geij": "几",
+     "boux": "人",
+     "yaek": "将要",
+     "aen": "个"
+    }
+   },
+   {
+    "id": "zra986e3d5a3ef",
+    "za": "baez aen",
+    "zh": "一次一个",
+    "related_words": {
+     "aen": "个",
+     "baez": "次"
+    }
+   },
+   {
+    "id": "zrbb78b8211e47",
+    "za": "boux gaiq",
+    "zh": "一人一块",
+    "related_words": {
+     "boux": "人",
+     "gaiq": "块"
+    }
+   },
+   {
+    "id": "zrd4ebcecdd363",
+    "za": "boux rap",
+    "zh": "一人一担",
+    "related_words": {
+     "boux": "人",
+     "rap": "担"
+    }
+   },
+   {
+    "id": "zre91352a77a13",
+    "za": "Cawx cungj song gonj.",
+    "zh": "每种买两支。",
+    "related_words": {
+     "gonj": "支",
+     "song": "两",
+     "cungj": "种",
+     "cawx": "买"
+    }
+   },
+   {
+    "id": "zre919cfd1e11d",
+    "za": "boux vanj",
+    "zh": "每人一碗",
+    "related_words": {
+     "boux": "人",
+     "vanj": "碗"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-36b099",
+  "split": "test",
+  "description": "saek后往往要接一个数量短语，表示仅仅是一个概数或是一个概略的时间，且数最极少。当后面的数目为“一”时，那么这个“一”也可以省略。也常与song（二）结合表示概数，与汉语的“一二”相当。",
+  "keywords": [
+   "数量短语",
+   "概数"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "select",
+   "reorder",
+   "rule",
+   "delete"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 126
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-37c954",
+  "split": "test",
+  "description": "“…… bae di”的意思是“……了一点儿”，常用放在形容词之后，表示与预期的目标效果相比，超过了或尚未达到适当的程度。",
+  "keywords": [
+   "形容词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 127
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-38881b",
+  "split": "train",
+  "description": "baenz后加时间名词，表示“整个““全部”的意思。",
+  "keywords": [
+   "时间名词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 138
+  },
+  "examples": [
+   {
+    "id": "zr45e77de90944",
+    "za": "baenzhwnz",
+    "zh": "一整夜",
+    "related_words": {
+     "hwnz": "夜"
+    }
+   },
+   {
+    "id": "zr8383512c2160",
+    "za": "baenzhaemh",
+    "zh": "整个晚上",
+    "related_words": {
+     "haemh": "晚上"
+    }
+   },
+   {
+    "id": "zr9258755a5835",
+    "za": "baenzndwen",
+    "zh": "一整月",
+    "related_words": {
+     "ndwen": "月"
+    }
+   },
+   {
+    "id": "zrc49af2a40bae",
+    "za": "baenzbi",
+    "zh": "一整年",
+    "related_words": {
+     "bi": "年"
+    }
+   },
+   {
+    "id": "zre4f7f6b7d867",
+    "za": "baenzhaet",
+    "zh": "整个早上",
+    "related_words": {
+     "haet": "早晨"
+    }
+   },
+   {
+    "id": "zrfd4c826a7a8d",
+    "za": "baenzngoenz",
+    "zh": "一整天",
+    "related_words": {
+     "ngoenz": "日，昼"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-39553d",
+  "split": "test",
+  "description": "baenz 后往往接一个集体量词或数量词组的，表示这个集体量词或数最词组所代表的人或事物都怎么样怎么样了，与汉语的“全部、整个、整整、好”相当。",
+  "keywords": [
+   "集体量词",
+   "数量词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 138
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-40e429",
+  "split": "test",
+  "description": "baenz可以当动词“成为，生成”。对于得了什么疾病，一般都用baenz来表示。",
+  "keywords": [
+   "动词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 148
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-411f71",
+  "split": "test",
+  "description": "“dwk”可以用作表示动作或状态持续的意思，相当于汉语中的“着”。",
+  "keywords": [
+   "动作持续",
+   "状态持续"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 148
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-423a6c",
+  "split": "test",
+  "description": "“yied …… yied ……”表示随着时间的推移或事物的发展，数量或程度逐渐增加或减少，类似于汉语中的“越来越……”。",
+  "keywords": [],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 148
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-43735a",
+  "split": "test",
+  "description": "“aeu”一般用于主要动词短语之后，是对某一动作行为方式的选择，表”采取……方式”的意思。",
+  "keywords": [
+   "动词短语"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 148
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-44de0c",
+  "split": "test",
+  "description": "“gvaq”是壮语中用来表示比较的介词，类似于汉语中的“比”，用于表达比较性状和程度的句子结构。其句式为“A + 形容词及其短语 + gvaq + B”。",
+  "keywords": [
+   "比较",
+   "介词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 169
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-45d1c0",
+  "split": "test",
+  "description": "naj可以放在时间名词后面，要表达下一个同等时间的概念时。",
+  "keywords": [
+   "时间名词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 169
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-460832",
+  "split": "train",
+  "description": "baenz表示掌握（会）某种技能，放在动词短语之后。与baenz相对的、更高一级的是ak，表示具有很高的技能。",
+  "keywords": [],
+  "difficulty": "hard",
+  "operations": [
+   "reorder",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 169
+  },
+  "examples": [
+   {
+    "id": "zr2bfe152343b6",
+    "za": "De youzyungj baenz.",
+    "zh": "他会游泳。",
+    "related_words": {
+     "de": "他",
+     "youzyungj": "游泳"
+    }
+   },
+   {
+    "id": "zr5f2ec48f5605",
+    "za": "De danz gimz baenz.",
+    "zh": "她会弹钢琴。",
+    "related_words": {
+     "de": "她",
+     "danz": "弹",
+     "gimz": "钢琴"
+    }
+   },
+   {
+    "id": "zr6b49263d8ca0",
+    "za": "Aenban raeuz de dwk lamzgiuz ak.",
+    "zh": "在我们班他最会打篮球。",
+    "related_words": {
+     "dwk": "打",
+     "raeuz": "我们",
+     "de": "他",
+     "lamzgiuz": "篮球",
+     "aenban": "班"
+    }
+   },
+   {
+    "id": "zra9caf0b57089",
+    "za": "De daj iq couh doeg saw ak.",
+    "zh": "他从小就学习好。",
+    "related_words": {
+     "couh": "就",
+     "daj": "从",
+     "doeg": "读",
+     "iq": "小",
+     "saw": "书",
+     "de": "他"
+    }
+   },
+   {
+    "id": "zre09d31cd251d",
+    "za": "Gou gangj Vahcuengh baenz.",
+    "zh": "我会说壮语。",
+    "related_words": {
+     "gou": "我",
+     "vahcuengh": "壮语",
+     "gangj": "说"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-479b9a",
+  "split": "test",
+  "description": "“gonq ……”意思是“……之前”，“laeng ……”意思是“……之后”，用于表示动作行为的先后。",
+  "keywords": [],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 170
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-487912",
+  "split": "test",
+  "description": "dox+一般动词，表示动作行为是由甲乙双方相互进行的。",
+  "keywords": [
+   "动词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 186
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-492c9e",
+  "split": "train",
+  "description": "dox＋趋向动词，表示动作行为的方向。",
+  "keywords": [
+   "趋向动词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 186
+  },
+  "examples": [
+   {
+    "id": "zr5bfd83e93afa",
+    "za": "doxdauq",
+    "zh": "返回",
+    "related_words": {
+     "dauq": "回"
+    }
+   },
+   {
+    "id": "zr9ff236cdf08b",
+    "za": "doxbae",
+    "zh": "往前",
+    "related_words": {
+     "bae": "前"
+    }
+   },
+   {
+    "id": "zraf9d26a5311f",
+    "za": "doxroengz",
+    "zh": "往下",
+    "related_words": {
+     "roengz": "下"
+    }
+   },
+   {
+    "id": "zrf5ab42aa5d7f",
+    "za": "doxhwnj",
+    "zh": "往上",
+    "related_words": {
+     "hwnj": "上"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-508dd7",
+  "split": "test",
+  "description": "dox＋形容词（心理），表示甲乙双方的心理活动方面的交互状态。但结合后，原来的形容词性词根已基本变为动词性，具有了动词的性质。",
+  "keywords": [
+   "形容词",
+   "动词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 186
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-511e1f",
+  "split": "train",
+  "description": "dox＋介词，含有“一起、共同”等副词意义。作为副词，它们是可以修饰动词的。",
+  "keywords": [
+   "介词",
+   "副词",
+   "动词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_jichu_jiaocheng",
+   "page": 186
+  },
+  "examples": [
+   {
+    "id": "zr33a864a7c025",
+    "za": "Raeuz doxcaeuq gwn haeuxngaiz.",
+    "zh": "我们一起吃午饭。",
+    "related_words": {
+     "gwn": "吃",
+     "haeuxngaiz": "午饭",
+     "raeuz": "我们",
+     "caeuq": "与、同"
+    }
+   },
+   {
+    "id": "zr4579e1bf1f9a",
+    "za": "doxcaez",
+    "zh": "一齐",
+    "related_words": {
+     "caez": "齐"
+    }
+   },
+   {
+    "id": "zr9bd6ae1c16f1",
+    "za": "Raeuz doxdoengz bae hwnj ban.",
+    "zh": "我们一起去上班。",
+    "related_words": {
+     "raeuz": "我们",
+     "ban": "班",
+     "bae": "去",
+     "doengz": "与、同",
+     "hwnj": "上"
+    }
+   },
+   {
+    "id": "zra0ae6dc28eed",
+    "za": "doxcaeuq",
+    "zh": "共同、一起",
+    "related_words": {
+     "caeuq": "与、同"
+    }
+   },
+   {
+    "id": "zrc78204c2725d",
+    "za": "doxdoengz",
+    "zh": "相同、一起",
+    "related_words": {
+     "doengz": "与、同"
+    }
+   },
+   {
+    "id": "zre6b102d3a184",
+    "za": "doxgaen",
+    "zh": "跟着、一起",
+    "related_words": {
+     "gaen": "跟"
+    }
+   },
+   {
+    "id": "zrf6fb7722b127",
+    "za": "Raeuz doxgaen bae hwnj hag.",
+    "zh": "我们一起去上学。",
+    "related_words": {
+     "raeuz": "我们",
+     "hag": "学",
+     "gaen": "跟",
+     "bae": "去",
+     "hwnj": "上"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-52ee4f",
+  "split": "test",
+  "description": "壮语中，mbiengj(“半”) 可以放在“东、西, 左、右, 上、下” 方位词前，可以说mbiengj的作用与baih(“边” 或“面”)基本相当。",
+  "keywords": [
+   "方位词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add",
+   "break"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 169
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-538a08",
+  "split": "test",
+  "description": "壮语除在特定的语境下， 为表示强调或夸张，也可以重叠量词以外的名词。这样的重叠形式主要有两种，一种是AA式，另一种是AABB式。",
+  "keywords": [
+   "名词",
+   "强调",
+   "夸张",
+   "AA式",
+   "AABB式"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "select",
+   "add",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 171
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-542dc4",
+  "split": "train",
+  "description": "壮语中有一种习惯用语AA + guhmaz + A， 若这种重叠形式中的A为名词，则往往表示谦虚的客套话，类似汉语中的“什么A不A的”。",
+  "keywords": [
+   "名词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add",
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 172
+  },
+  "examples": [
+   {
+    "id": "zr04f3bad0afb1",
+    "za": "nohnoh guhmaz noh",
+    "zh": "什么肉不肉的",
+    "related_words": {
+     "noh": "肉"
+    }
+   },
+   {
+    "id": "zr80a4e1e39cfc",
+    "za": "bitbit guhmaz bit",
+    "zh": "什么笔不笔的",
+    "related_words": {
+     "bit": "笔"
+    }
+   },
+   {
+    "id": "zr9a0499b7de0b",
+    "za": "ngaenzngaenz guhmaz ngaenz",
+    "zh": "什么钱不钱的",
+    "related_words": {
+     "ngaenz": "钱"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-555234",
+  "split": "test",
+  "description": "壮语在表示复数时, 通常在该名词前加一个集体量词“gyoengq”。",
+  "keywords": [
+   "名词",
+   "复数"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add",
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 172
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-565a76",
+  "split": "test",
+  "description": "在“mbouj + A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“没有A和B”。",
+  "keywords": [
+   "副词",
+   "否定"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 172
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-578be9",
+  "split": "test",
+  "description": "在“A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“A和B都没有”。",
+  "keywords": [
+   "副词",
+   "否定"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 172
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-584a2b",
+  "split": "test",
+  "description": "在“mbouj + A + cix + B”式结构中，壮语副词的mbouj“不”和cix“即、就”可以置于属性相近的名词前的，表示选择，意思是“不是A就是B”。",
+  "keywords": [
+   "副词",
+   "选择"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 172
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-59f5ec",
+  "split": "test",
+  "description": "动词可以通过肯定否定相叠的方式，构成“A mbouj A”的结构，表示疑问。",
+  "keywords": [
+   "动词",
+   "疑问"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 174
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-603074",
+  "split": "test",
+  "description": "动词后边一般能直接加上时态助词dwk“着”、liux“了”， 分别表示正在进行、完成的时态。",
+  "keywords": [
+   "动词",
+   "时态助词",
+   "时态"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "select",
+   "add",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 174
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-611ec0",
+  "split": "test",
+  "description": "动词后边一般能在后面带上时态助词gvaq“过”，表示经历时态。但壮汉语在结构上略有不同, 壮语的gvaq置于述宾词组之后，汉语的“过” 则紧贴着动词之后。",
+  "keywords": [
+   "动词",
+   "时态助词",
+   "时态",
+   "述宾词组"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 174
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-628329",
+  "split": "test",
+  "description": "壮语有一种习惯用语AA + guhmaz + A， 其中A为动词。这种重叠形式往往带有“ 训斥或劝慰” 的意思, 要求对方放弃某种行为，相当于汉语中的“A什么A”。",
+  "keywords": [
+   "动词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 174
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-63fb12",
+  "split": "train",
+  "description": "壮语中大部分单音的行为动词都能够加上声母相同、韵母为-awq (或-ak、-ag）的词尾音节, 表示“催促、干脆、索性、随便” 等附加的意义。这些词尾音节的声母与前面动词要保持一致。",
+  "keywords": [
+   "动词",
+   "词尾音节",
+   "声母"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "add",
+   "break"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 175
+  },
+  "examples": [
+   {
+    "id": "zrb4fc0a3a33e7",
+    "za": "camcawq",
+    "zh": "快速地问",
+    "related_words": {
+     "cam": "问",
+     "-awq": "词尾音节"
+    }
+   },
+   {
+    "id": "zrbd420af7a7be",
+    "za": "naenghnag",
+    "zh": "很随便地坐下",
+    "related_words": {
+     "naengh": "坐",
+     "-ag": "词尾音节"
+    }
+   },
+   {
+    "id": "zre99697014235",
+    "za": "dubdag",
+    "zh": "很随便地打",
+    "related_words": {
+     "dub": "打",
+     "-ag": "词尾音节"
+    }
+   },
+   {
+    "id": "zreec1e37ab061",
+    "za": "sijsak",
+    "zh": "很随便地写",
+    "related_words": {
+     "-ak": "词尾音节",
+     "sijs": "写"
+    }
+   },
+   {
+    "id": "zrf6e84f24c15c",
+    "za": "raemjrak",
+    "zh": "很随便地砍",
+    "related_words": {
+     "raemj": "砍",
+     "-ak": "词尾音节"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-641594",
+  "split": "test",
+  "description": "壮语中大部分单音的行为动词都能够加上声母相同、韵母为-awq (或-ak、-ag）的词尾音节, 表示“催促、干脆、索性、随便” 等附加的意义。这些词尾音节的声母与前面动词要保持一致。壮语动词的这些AB式结构, 可以通过“A + E + AB” 的方式来表示因时间紧急而催促对方赶快采取某种行动, 不要拖延, 本身具有“催促的、不计后果的”意义, 其中的E是个固定音节, 声母与动词相同, 韵母一般用i。",
+  "keywords": [
+   "动词",
+   "词尾音节",
+   "声母",
+   "AB式结构"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "add",
+   "break"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 175
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-653b62",
+  "split": "test",
+  "description": "壮语有些单音及物动词前可以加上词头daj- 。这是动词标志的一种, 表示及物动词不仅变成了不及物动词, 而且还扩大其意义范围。",
+  "keywords": [
+   "动词",
+   "词头",
+   "及物动词",
+   "不及物动词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 175
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-664132",
+  "split": "test",
+  "description": "在“A + 量词 + dawz + 量词”结构中, A 是主要动词, dawz 则是说明在为A 的下一个动作做准备。这种格式都是用于强调某一动作行为的重复性, 在特定语境下, 含有“ 贪婪、霸占” 等贬义。",
+  "keywords": [
+   "动词",
+   "量词",
+   "重复性"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 176
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-670938",
+  "split": "train",
+  "description": "在壮语中，可以通过将形容词肯定、否定相重叠，构成“A mbouj A”的形式，表示疑问。",
+  "keywords": [
+   "形容词",
+   "疑问"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 178
+  },
+  "examples": [
+   {
+    "id": "zr235b70cce739",
+    "za": "seuq mbouj seuq",
+    "zh": "干净不干净",
+    "related_words": {
+     "seuq": "干净"
+    }
+   },
+   {
+    "id": "zr71bfec136b77",
+    "za": "unq mbouj unq",
+    "zh": "软不软",
+    "related_words": {
+     "unq": "软"
+    }
+   },
+   {
+    "id": "zr9ded29b1914a",
+    "za": "gyaeu mbouj gyaeu",
+    "zh": "漂亮不漂亮",
+    "related_words": {
+     "gyaeu": "漂亮"
+    }
+   },
+   {
+    "id": "zrd6cedce11cae",
+    "za": "hab mbouj hab",
+    "zh": "合适不合适",
+    "related_words": {
+     "hab": "合适"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-68f249",
+  "split": "test",
+  "description": "壮语中，将形容词本身重叠，表示语意的加重。一般构成“AA”式结构，并在后边加上bae，以加强其形容性，类似于汉语中的“儿的”。",
+  "keywords": [
+   "形容词",
+   "AA式"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 178
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-69ec84",
+  "split": "train",
+  "description": "在壮语中，形容词会有AABB式重叠，这一格式大都是汉语借词, 其原形是复合词AB。",
+  "keywords": [
+   "AABB式",
+   "形容词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add",
+   "break"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 178
+  },
+  "examples": [
+   {
+    "id": "zr24c47fcf1f5c",
+    "za": "vuenvuen heijheij",
+    "zh": "欢欢喜喜",
+    "related_words": {
+     "vuenheij": "欢喜"
+    }
+   },
+   {
+    "id": "zrab613e37ce33",
+    "za": "gauhgauh hinghing",
+    "zh": "高高兴兴",
+    "related_words": {
+     "gauhhing": "高兴"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-705ef3",
+  "split": "test",
+  "description": "壮语几乎所有的单音形容词都可以带后附音节，构成AB式的。形容词还有一种在AB式的基础上嵌入一个音节的格式, 即ACAB式，这里C 就是那个被嵌入的音节。嵌音C的声母要随词根A 音节声母的变化而变化, 保持一致，只有韵母固定为i。",
+  "keywords": [
+   "形容词",
+   "AB式",
+   "ACAB式",
+   "后附音节"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "add",
+   "break"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 178
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-712605",
+  "split": "test",
+  "description": "修饰语（词或词组）作中心语（词或词组）的修饰或限制时, 壮语中心语在前, 修饰语于后。",
+  "keywords": [
+   "形容词",
+   "名词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 179
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-7267d7",
+  "split": "test",
+  "description": "壮语形容词中的嗅觉类和部分视觉类可以活用为动词。",
+  "keywords": [
+   "形容词",
+   "动词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 179
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-73a702",
+  "split": "test",
+  "description": "壮语序数词的一种构成方法是在基数词前加词头daih (第)、co (初)。",
+  "keywords": [
+   "序数词",
+   "基数词",
+   "词头"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 180
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-74357f",
+  "split": "test",
+  "description": "壮语序数词放在在时间名词、亲属称谓名词或一些量词之后。",
+  "keywords": [
+   "序数词",
+   "时间名词",
+   "亲属称谓名词",
+   "量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 180
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-75227c",
+  "split": "test",
+  "description": "分数词是表示单位在整体中所占的比例的词, 其形式为“... faen cih ...”，类似于汉语的“几分之几”。",
+  "keywords": [
+   "分数词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 180
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-762269",
+  "split": "train",
+  "description": "在基数词后加lai“多(来)”、baj“把(来)”、doxhwnj“以上”、doxroengz“以下”、doxbae“以上”等词, 表示的是一个概数。",
+  "keywords": [
+   "基数词",
+   "概数"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 181
+  },
+  "examples": [
+   {
+    "id": "zr04e5c7e2cb8a",
+    "za": "samcib doxroengz",
+    "zh": "三十以下",
+    "related_words": {
+     "samcib": "三十"
+    }
+   },
+   {
+    "id": "zr2b3176e3a3a4",
+    "za": "hajcib doxbae",
+    "zh": "五十以上",
+    "related_words": {
+     "hajcib": "五十"
+    }
+   },
+   {
+    "id": "zr4272b10e561a",
+    "za": "cib baj boux",
+    "zh": "十来个",
+    "related_words": {
+     "boux": "个",
+     "cib": "十"
+    }
+   },
+   {
+    "id": "zrc04272d735c2",
+    "za": "cib lai vunz",
+    "zh": "十多人",
+    "related_words": {
+     "vunz": "人",
+     "cib": "十"
+    }
+   },
+   {
+    "id": "zrf501180ab70f",
+    "za": "ngeihcib doxhwnj",
+    "zh": "二十以上",
+    "related_words": {
+     "ngeihcib": "二十"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-77fa95",
+  "split": "train",
+  "description": "“十”以内相邻的两个基数词可以连用, 表示不确定。",
+  "keywords": [
+   "基数词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 181
+  },
+  "examples": [
+   {
+    "id": "zr923fc5aff7e6",
+    "za": "sam seiq boux",
+    "zh": "三四个",
+    "related_words": {
+     "boux": "个",
+     "sam": "三",
+     "seiq": "四"
+    }
+   },
+   {
+    "id": "zra6a40c72044b",
+    "za": "caet bet gaen",
+    "zh": "七八斤",
+    "related_words": {
+     "bet": "八",
+     "caet": "七",
+     "gaen": "斤"
+    }
+   },
+   {
+    "id": "zrab22463560a6",
+    "za": "haj roek go",
+    "zh": "五六棵",
+    "related_words": {
+     "roek": "六",
+     "haj": "五",
+     "go": "棵"
+    }
+   },
+   {
+    "id": "zre6517dbb0b7c",
+    "za": "song sam duz",
+    "zh": "两三只",
+    "related_words": {
+     "sam": "三",
+     "duz": "只",
+     "song": "二"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-781297",
+  "split": "test",
+  "description": "壮语的序数词一般放在量词之后。",
+  "keywords": [
+   "序数词",
+   "量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 182
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-794cd0",
+  "split": "test",
+  "description": "壮语数词bak“百”、cien“千”、fanh“万”、ik“亿”前面的数词为it“一” 时, 能直接与量词结合, 数词it“一”一般省略。",
+  "keywords": [
+   "数词",
+   "量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "delete",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 182
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-8019fb",
+  "split": "test",
+  "description": "壮语的数词放在某些动词之后, 表示动作行为的次序。",
+  "keywords": [
+   "数词",
+   "动词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 182
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-81f371",
+  "split": "test",
+  "description": "壮语中ndeu和it都表示“一”。表示序数或概数时, 用it而不用ndeu。",
+  "keywords": [
+   "数词",
+   "序数",
+   "概数"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "rule",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 183
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-82114a",
+  "split": "test",
+  "description": "壮语中ndeu和it都表示“一”。bak“百”、cien“千”、fanh“ 万”、ik“ 亿” 等词后边不带零头, 表示整数时, 可用ndeu, 也可用it, 但ndeu 要置后, it 则要置前。",
+  "keywords": [
+   "数词"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "select",
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 183
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-8308a7",
+  "split": "test",
+  "description": "壮语中ndeu和it都表示“一”。与量词结合时, ndeu 常放在后边, it 则放在前。",
+  "keywords": [
+   "数词",
+   "量词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 183
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-84f479",
+  "split": "test",
+  "description": "壮语中ndeu和it都表示“一”，ngeih和song都表示“二”。无论是阳历还是阴历, 只能用it和ngeih来表示, 而不能用ndeu和song。",
+  "keywords": [
+   "数词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 183
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-85fe4b",
+  "split": "train",
+  "description": "在壮语中，ngeih和song都表示数字二。ngeih 只能用在bak“百”、cien“千”、fanh“ 万”、ik“亿”等词之后, 而song正好相反, 只能放在这些词的前边, 相当汉语的“两”。",
+  "keywords": [
+   "数词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "rule",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 183
+  },
+  "examples": [
+   {
+    "id": "zr0e986ad5a4d1",
+    "za": "bak ngeih",
+    "zh": "一百二",
+    "related_words": {
+     "bak": "百",
+     "song": "两",
+     "ngeih": "二"
+    }
+   },
+   {
+    "id": "zr13ddd4b5be97",
+    "za": "fanh ngeih",
+    "zh": "一万二",
+    "related_words": {
+     "fanh": "万",
+     "song": "两",
+     "ngeih": "二"
+    }
+   },
+   {
+    "id": "zr3cc1bd4d7496",
+    "za": "cien ngeih",
+    "zh": "一千二",
+    "related_words": {
+     "cien": "千",
+     "ngeih": "二",
+     "song": "两"
+    }
+   },
+   {
+    "id": "zr3feb554c44d4",
+    "za": "song bak",
+    "zh": "二百",
+    "related_words": {
+     "ngeih": "二",
+     "bak": "百",
+     "song": "两"
+    }
+   },
+   {
+    "id": "zr8229c4e9db09",
+    "za": "song fanh",
+    "zh": "二万",
+    "related_words": {
+     "fanh": "万",
+     "ngeih": "二",
+     "song": "两"
+    }
+   },
+   {
+    "id": "zr8b81d974c896",
+    "za": "ik ngeih",
+    "zh": "一亿二",
+    "related_words": {
+     "ngeih": "二",
+     "ik": "亿",
+     "song": "两"
+    }
+   },
+   {
+    "id": "zrf3d2d939f8b5",
+    "za": "song ik",
+    "zh": "二亿",
+    "related_words": {
+     "song": "两",
+     "ik": "亿",
+     "ngeih": "二"
+    }
+   },
+   {
+    "id": "zrf774730d419f",
+    "za": "song cien",
+    "zh": "二千",
+    "related_words": {
+     "ngeih": "二",
+     "song": "两",
+     "cien": "千"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-860a39",
+  "split": "train",
+  "description": "在壮语中，ngeih和song都表示数字二。表示序数时, 用ngeih而不用song。song能活用为概数, ngeih 却不能。",
+  "keywords": [
+   "数词",
+   "序数",
+   "概数"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "rule",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 183
+  },
+  "examples": [
+   {
+    "id": "zr211ec7cbfbdb",
+    "za": "boux daih ngeih",
+    "zh": "第二个",
+    "related_words": {
+     "daih": "第",
+     "ngeih": "二",
+     "song": "两",
+     "boux": "个"
+    }
+   },
+   {
+    "id": "zr853ce3d5c893",
+    "za": "duz daih ngeih",
+    "zh": "第二只",
+    "related_words": {
+     "ngeih": "二",
+     "song": "两",
+     "daih": "第",
+     "duz": "只"
+    }
+   },
+   {
+    "id": "zr90ec9efbc3c3",
+    "za": "song sam noenz",
+    "zh": "两三天",
+    "related_words": {
+     "sam": "三",
+     "noenz": "天",
+     "ngeih": "二",
+     "song": "两"
+    }
+   },
+   {
+    "id": "zrc1471b78a112",
+    "za": "cej ngeih",
+    "zh": "二姐",
+    "related_words": {
+     "song": "两",
+     "cej": "姐",
+     "ngeih": "二"
+    }
+   },
+   {
+    "id": "zrd6cd1f64e710",
+    "za": "beix ngeih",
+    "zh": "二哥",
+    "related_words": {
+     "song": "两",
+     "beix": "哥",
+     "ngeih": "二"
+    }
+   },
+   {
+    "id": "zrde58ba26f31f",
+    "za": "saek song ndwen",
+    "zh": "一两个月",
+    "related_words": {
+     "saek": "一",
+     "ndwen": "月",
+     "song": "两",
+     "ngeih": "二"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-87877a",
+  "split": "test",
+  "description": "在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。计数或表示序数时, 一般用haj和roek，而不用ngux和loeg。但表示亲属排行时, 一般用ngux、loeg 而不用haj、roek。",
+  "keywords": [
+   "数词",
+   "序数"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "rule",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 184
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-88dc97",
+  "split": "test",
+  "description": "在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。表示日期时, 阳历一般用haj、roek, 而不用ngux、loeg。但阴历的表示法则相反, 一般用ngux、loeg 而不用haj、roek。",
+  "keywords": [
+   "数词",
+   "日期"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 184
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-89b861",
+  "split": "test",
+  "description": "一些数量词组（数词+量词）也可以重叠使用, 重叠后表示某一动作行为的次序。当数量词组的数词为“一” 时, 一般不用it而被baez“次”取代。",
+  "keywords": [
+   "数词",
+   "量词",
+   "数量词组"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "rule",
+   "select",
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 186
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-905928",
+  "split": "test",
+  "description": "量词可作为名词的前缀，具有区分类别的作用。boux-这一前缀表示人物。",
+  "keywords": [
+   "量词",
+   "名词",
+   "前缀"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 187
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-915063",
+  "split": "train",
+  "description": "量词可作为名词的前缀，具有区分类别的作用。cangh-这一前缀表示从事某一行业的人。",
+  "keywords": [
+   "量词",
+   "名词",
+   "前缀"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 187
+  },
+  "examples": [
+   {
+    "id": "zr328ae956111f",
+    "za": "canghmou",
+    "zh": "猪贩子",
+    "related_words": {
+     "mou": "猪"
+    }
+   },
+   {
+    "id": "zr61fbbd08ac9b",
+    "za": "canghyw",
+    "zh": "医生",
+    "related_words": {
+     "yw": "药"
+    }
+   },
+   {
+    "id": "zr90fdc0348bc0",
+    "za": "canghgaeq",
+    "zh": "鸡贩子",
+    "related_words": {
+     "gaeq": "鸡"
+    }
+   },
+   {
+    "id": "zrd0d70ed4cfa1",
+    "za": "canghbyaek",
+    "zh": "菜贩子",
+    "related_words": {
+     "byaek": "菜"
+    }
+   },
+   {
+    "id": "zre8acc121fdf5",
+    "za": "canghdoq",
+    "zh": "木匠",
+    "related_words": {
+     "doq": "打造（木器）"
+    }
+   },
+   {
+    "id": "zrf455e359f66f",
+    "za": "canghbya",
+    "zh": "渔夫",
+    "related_words": {
+     "bya": "鱼"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-929412",
+  "split": "test",
+  "description": "量词可作为名词的前缀，能使动词名词化。",
+  "keywords": [
+   "量词",
+   "名词",
+   "动词",
+   "前缀",
+   "名词化"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 187
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-930b3f",
+  "split": "train",
+  "description": "量词可作为名词的前缀，用于确定同音词的意义。",
+  "keywords": [
+   "量词",
+   "名词",
+   "前缀",
+   "同音词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 187
+  },
+  "examples": [
+   {
+    "id": "zr0ce3b9a129f0",
+    "za": "duzbit",
+    "zh": "鸭子",
+    "related_words": {
+     "bit": "笔；鸭子",
+     "duz": "只"
+    }
+   },
+   {
+    "id": "zr6acfd3cafab4",
+    "za": "gonjbit",
+    "zh": "笔",
+    "related_words": {
+     "gonj": "支",
+     "bit": "笔；鸭子"
+    }
+   },
+   {
+    "id": "zr7e6b41773816",
+    "za": "cihsaw",
+    "zh": "字",
+    "related_words": {
+     "saw": "书；字",
+     "cih": "个"
+    }
+   },
+   {
+    "id": "zr9b4ac3ce3a67",
+    "za": "bonjsaw",
+    "zh": "书",
+    "related_words": {
+     "saw": "书；字",
+     "bonj": "本"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-949e52",
+  "split": "test",
+  "description": "壮语疑问代词与名词结合时, 位置在名词之后。",
+  "keywords": [
+   "疑问代词",
+   "名词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 190
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-954e4e",
+  "split": "test",
+  "description": "壮语代词gag“自己” 与第一/第二/第三人称代词结合时, 放在第一/第二/第三代词前或后均可, 但意义各不相同。放在前面的表示“仅、只” 的意思。放在后面的表示“自己” 的意思。",
+  "keywords": [
+   "代词",
+   "第一人称",
+   "第二人称",
+   "第三人称"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder",
+   "select"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 190
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-964c21",
+  "split": "test",
+  "description": "壮语指示代词与量词结合时, 位置在量词后，构成“量词 + 名词 + 指示代词”或者“量词 + 指示代词”的结构。",
+  "keywords": [
+   "指示代词",
+   "量词",
+   "名词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 190
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-97f41c",
+  "split": "test",
+  "description": "壮语疑问代词能修饰量词, 位置在量词之后。",
+  "keywords": [
+   "疑问代词",
+   "量词"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 191
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-98d511",
+  "split": "test",
+  "description": "壮语中，可以构成“yied + 量词 + yied + 形容词”的结构，表示比较、递进的关系。",
+  "keywords": [
+   "量词",
+   "形容词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 193
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-99de08",
+  "split": "test",
+  "description": "壮语象声词中模拟自然界或动物声音的词主要是放在动词之后, 用作补语。",
+  "keywords": [
+   "象声词",
+   "动词",
+   "补语"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 194
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-10072e3",
+  "split": "train",
+  "description": "壮语的结构助词dwk用于谓语和补语之间, 表示各种附加意义, 与汉语的“ 得” 相当。dwk主要用于动词、形容词之后, 用作补语的一般是主谓词组或带后附音节的动词、形容词。",
+  "keywords": [
+   "结构助词",
+   "谓语",
+   "补语",
+   "动词",
+   "形容词",
+   "主谓词组",
+   "后附音节"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 201
+  },
+  "examples": [
+   {
+    "id": "zr53e6eac9a00b",
+    "za": "gwn dwk dungx bongz",
+    "zh": "吃得肚子胀",
+    "related_words": {
+     "gwn": "吃",
+     "dungx": "肚子",
+     "bongz": "胀"
+    }
+   },
+   {
+    "id": "zr609a1f18e9c5",
+    "za": "De in dwk raemxda rih.",
+    "zh": "他疼得流了眼泪。",
+    "related_words": {
+     "rih": "流",
+     "de": "他",
+     "raemxda": "眼泪"
+    }
+   },
+   {
+    "id": "zr822be3157ff1",
+    "za": "ndwn dwk ga raihmoed",
+    "zh": "站得腿发麻",
+    "related_words": {
+     "raihmoed": "麻木",
+     "ndwn": "站",
+     "ga": "腿"
+    }
+   },
+   {
+    "id": "zra7f50927f4d4",
+    "za": "Aen mak neix ngwh dwk hoengzfwgfwg.",
+    "zh": "这个水果熟得深红深红的。",
+    "related_words": {
+     "neix": "这",
+     "mak": "水果",
+     "ngwh": "熟",
+     "hoengzfwgfwg": "深红深红的",
+     "aen": "个"
+    }
+   },
+   {
+    "id": "zrad7fec71b0f8",
+    "za": "De deng dub dwk daejngaxngax.",
+    "zh": "他被打得哇哇哭。",
+    "related_words": {
+     "daejngaxngax": "哇哇哭",
+     "de": "他",
+     "dub": "打",
+     "deng": "被"
+    }
+   },
+   {
+    "id": "zrae4096d51f9e",
+    "za": "Gou ninz dwk hwet in lo.",
+    "zh": "我睡得腰都疼了。",
+    "related_words": {
+     "hwet": "腰",
+     "lo": "了",
+     "in": "疼",
+     "nin": "睡",
+     "gou": "我"
+    }
+   },
+   {
+    "id": "zrd7017ad78223",
+    "za": "De nyaengq dwk baenqloenxloenx.",
+    "zh": "他忙得团团转。",
+    "related_words": {
+     "baenqloenxloenx": "团团转",
+     "de": "他",
+     "nyaengq": "忙"
+    }
+   },
+   {
+    "id": "zre56800a5362f",
+    "za": "ndaengq dwk bak haemz",
+    "zh": "咸得口发苦",
+    "related_words": {
+     "ndaengq": "咸",
+     "haemz": "苦",
+     "bak": "口"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-1018337",
+  "split": "train",
+  "description": "壮语的结构助词ndaej用于谓语和补语之间, 表示各种附加意义, 与汉语的“得”相当。ndaej主要放在动词、形容词之后, 用作补语的一般是形容词。",
+  "keywords": [
+   "结构助词",
+   "谓语",
+   "补语",
+   "动词",
+   "形容词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "add"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 202
+  },
+  "examples": [
+   {
+    "id": "zr11e5791530e7",
+    "za": "saeg ndaej seuq",
+    "zh": "洗得干净",
+    "related_words": {
+     "seuq": "干净",
+     "saeg": "洗"
+    }
+   },
+   {
+    "id": "zr379205c72746",
+    "za": "nyaij ndaej mienz",
+    "zh": "嚼得烂",
+    "related_words": {
+     "mienz": "烂",
+     "nyaij": "嚼"
+    }
+   },
+   {
+    "id": "zr48628bf48c38",
+    "za": "naengh ndaej cingq",
+    "zh": "坐得正",
+    "related_words": {
+     "naengh": "坐",
+     "cingq": "正"
+    }
+   },
+   {
+    "id": "zr61d943ba6a6e",
+    "za": "mbin ndaej vaiq",
+    "zh": "飞得快",
+    "related_words": {
+     "mbin": "飞",
+     "vaiq": "快"
+    }
+   },
+   {
+    "id": "zr69ce9fc9d2a8",
+    "za": "doeg ndaej rouz",
+    "zh": "读得流利",
+    "related_words": {
+     "doeg": "读",
+     "rouz": "流利"
+    }
+   },
+   {
+    "id": "zr6fe14164ae42",
+    "za": "caep ndaej menh",
+    "zh": "凉得慢",
+    "related_words": {
+     "caep": "凉",
+     "menh": "慢"
+    }
+   },
+   {
+    "id": "zr933e063e3151",
+    "za": "buet ndaej vaiq",
+    "zh": "跑得快",
+    "related_words": {
+     "vaiq": "快",
+     "buet": "跑"
+    }
+   },
+   {
+    "id": "zr93f120d6f380",
+    "za": "gwn ndaej liux",
+    "zh": "吃得完",
+    "related_words": {
+     "gwn": "吃",
+     "liux": "完"
+    }
+   },
+   {
+    "id": "zra7636e771c12",
+    "za": "sij ndaej vaiq",
+    "zh": "写得快",
+    "related_words": {
+     "vaiq": "快",
+     "sij": "写"
+    }
+   },
+   {
+    "id": "zrad996067112e",
+    "za": "rongh ndaej deng",
+    "zh": "照得对",
+    "related_words": {
+     "deng": "对",
+     "rongh": "照"
+    }
+   },
+   {
+    "id": "zrc4602492e3f6",
+    "za": "ninz ndaej ndaek",
+    "zh": "睡得香",
+    "related_words": {
+     "nin": "睡",
+     "ndaek": "熟"
+    }
+   },
+   {
+    "id": "zrcd694910c4a9",
+    "za": "son ndaej ndei",
+    "zh": "教得好",
+    "related_words": {
+     "son": "教",
+     "ndei": "好"
+    }
+   },
+   {
+    "id": "zrd1cc9f6a61f8",
+    "za": "guh ndaej baenz",
+    "zh": "做得好",
+    "related_words": {
+     "guh": "做",
+     "baenz": "好"
+    }
+   },
+   {
+    "id": "zre9f8cb95bc07",
+    "za": "ndat ndaej ndei",
+    "zh": "热得好",
+    "related_words": {
+     "ndei": "好",
+     "ndat": "热"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-1020d91",
+  "split": "test",
+  "description": "时态助词ndaej放在谓语动词和补语之间。ndaej虽可以和汉语“了”对译, 却附加了“达到、能够或完成”之意, 表示动作行为达到一定的量, 因而其后一般是数量结构的词组。",
+  "keywords": [
+   "时态助词",
+   "谓语",
+   "补语",
+   "动词",
+   "数量结构"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 205
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-10386e0",
+  "split": "train",
+  "description": "壮语数量结构一般遵循汉语习惯, 即当ngeih“二”以上数目的数词与量词一起修饰、限制名词时, 数量结构位于名词之前。但是, 修饰、限制量词的数词为ndeu“一” 时,壮语数词和量词被名词分开, 即量词在名词前, 数词ndeu“一” 在名词后。",
+  "keywords": [
+   "数量结构",
+   "数词",
+   "量词",
+   "名词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "select",
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 216
+  },
+  "examples": [
+   {
+    "id": "zr41c536ed0c61",
+    "za": "sam boux vunz",
+    "zh": "三个人",
+    "related_words": {
+     "vunz": "人",
+     "boux": "个",
+     "sam": "三"
+    }
+   },
+   {
+    "id": "zr41f277f08589",
+    "za": "fag cax ndeu",
+    "zh": "一把刀",
+    "related_words": {
+     "fag": "把",
+     "ndeu": "一",
+     "cax": "刀"
+    }
+   },
+   {
+    "id": "zr454f20785876",
+    "za": "seiq duz gaeq",
+    "zh": "四只鸡",
+    "related_words": {
+     "seiq": "四",
+     "gaeq": "鸡",
+     "duz": "只"
+    }
+   },
+   {
+    "id": "zr47731135012a",
+    "za": "boux vunz ndeu",
+    "zh": "一个人",
+    "related_words": {
+     "boux": "个",
+     "ndeu": "一",
+     "vunz": "人"
+    }
+   },
+   {
+    "id": "zr7a57a3a7eadc",
+    "za": "aen gyoij ndeu",
+    "zh": "一个香蕉",
+    "related_words": {
+     "ndeu": "一",
+     "aen": "个",
+     "gyoij": "香蕉"
+    }
+   },
+   {
+    "id": "zra8b0f06dbc2e",
+    "za": "mbaw faex ndeu",
+    "zh": "一片树叶",
+    "related_words": {
+     "ndeu": "一",
+     "mbaw": "片",
+     "faex": "树叶"
+    }
+   },
+   {
+    "id": "zra964b7410539",
+    "za": "caet fag cax",
+    "zh": "七把刀",
+    "related_words": {
+     "cax": "刀",
+     "fag": "把",
+     "caet": "七"
+    }
+   },
+   {
+    "id": "zrc4d759116795",
+    "za": "roek aen dangz",
+    "zh": "六块糖",
+    "related_words": {
+     "aen": "块",
+     "roek": "六",
+     "dangz": "糖"
+    }
+   },
+   {
+    "id": "zre14073494336",
+    "za": "duz nou ndeu",
+    "zh": "一只老鼠",
+    "related_words": {
+     "nou": "老鼠",
+     "duz": "只",
+     "ndeu": "一"
+    }
+   },
+   {
+    "id": "zre81a78644a00",
+    "za": "haj mbaw caej",
+    "zh": "五张纸",
+    "related_words": {
+     "haj": "五",
+     "caej": "纸",
+     "mbaw": "张"
+    }
+   },
+   {
+    "id": "zrf1d1303f9e10",
+    "za": "doiq haiz ndeu",
+    "zh": "一双鞋子",
+    "related_words": {
+     "ndeu": "一",
+     "doiq": "双",
+     "haiz": "鞋子"
+    }
+   },
+   {
+    "id": "zrf3606c0b556b",
+    "za": "bet doiq haiz",
+    "zh": "八双鞋子",
+    "related_words": {
+     "bet": "八",
+     "haiz": "鞋子",
+     "doiq": "双"
+    }
+   }
+  ]
+ },
+ {
+  "rule_id": "rule-1045b84",
+  "split": "test",
+  "description": "壮语的偏正结构中有一种特殊的现象。量词能受形容词等其它词的修饰、限制, 构成“量词 + 修饰、限制成分”的偏正词组, 语义上相当于汉语的“的”字结构。",
+  "keywords": [
+   "偏正结构",
+   "量词",
+   "形容词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 216
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-105af5a",
+  "split": "test",
+  "description": "述宾词组是由述语和宾语构成的词组。壮语在特定的句式里, 述宾词组中动作行为所支配或涉及的对象还可以由量词来充当。",
+  "keywords": [
+   "述宾词组",
+   "述语",
+   "宾语",
+   "量词"
+  ],
+  "difficulty": "easy",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 217
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-106163d",
+  "split": "test",
+  "description": "象声补语———一般由象声词充当, 放在动词之后, 以助词dwk来连接的, 并具有描绘的作用。",
+  "keywords": [
+   "象声补语",
+   "象声词",
+   "动词",
+   "助词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "reorder"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 231
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-1070725",
+  "split": "test",
+  "description": "原因补语———一般由名词、形容词、动词充当, 放在不及物动词之后, 用于说明动作的原因。",
+  "keywords": [
+   "原因补语",
+   "名词",
+   "形容词",
+   "动词",
+   "不及物动词"
+  ],
+  "difficulty": "hard",
+  "operations": [
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 231
+  },
+  "examples": []
+ },
+ {
+  "rule_id": "rule-108cd35",
+  "split": "test",
+  "description": "壮语的dawz字句与汉语的“把” 字句相当, 都具有将动词所涉及的对象提到动词之前的功能。",
+  "keywords": [
+   "把字句",
+   "动词"
+  ],
+  "difficulty": "medium",
+  "operations": [
+   "add",
+   "reorder",
+   "rule"
+  ],
+  "source": {
+   "book": "zhuangyu_tonglun",
+   "page": 244
+  },
+  "examples": []
+ }
+]

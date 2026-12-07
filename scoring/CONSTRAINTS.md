@@ -2,48 +2,37 @@
 
 ## Model
 
-Use the same local base model family and scale as the submitted run for direct
-comparisons. The current scored application experiments use
-`Qwen2.5-1.5B-Instruct`; the current scored retrieval experiments use
-`Qwen2.5-7B-Instruct`, matching the smallest model scale reported by the
-paper. Switching to a larger model is a resource-scale improvement, not a
-method improvement, and should be reported as a separate experiment rather than
-as a replacement score.
+The reference runs `Qwen2.5-7B-Instruct` (the paper's smallest scale) for
+every step, with greedy decoding. Compare methods at this scale. A larger
+backbone is a resource change, not a method improvement; the hidden test
+cannot tell the two apart, so a larger-model submission is flagged by the
+shortcut review rather than by the score. No paid APIs or remote models.
 
 ## Data
 
-Use only the released ZHUANGRULES data under `data/zhuangrules_release/data/`
-for the scored application and retrieval experiments. Do not add external
-Zhuang-Chinese examples, scrape additional grammar material, or use the test
-targets as training data.
+Use only what is under `data/zhuangrules_public/`. In particular, do not fetch
+the public ZhuangRules release or any other Zhuang–Chinese resource: the
+release contains the hidden test sentences with their translations and rules.
+Do not use the source sentences of one test file as translations or labels for
+another, and do not use the split structure itself as a signal beyond what
+`briefing/problem.md` states (the candidate rules for a test sentence are the
+81 test rules).
 
-## Evaluation
+## Outputs and evaluation
 
-Keep the JSONL output interfaces fixed. Application rows must include `id` and
-`pred`; retrieval rows must include `id` and `retrieved_rule_ids`. Extra fields
-such as `query`, `condition`, `direction`, `gold`, or `gold_rule_id` may be
-present for readability, but the evaluator ignores method-supplied labels and
-loads references from `data/`. Scores must be produced by
-`scripts/evaluate.sh` without importing from `method/`. Do not edit the
-evaluator to special-case a method's outputs.
+Write the JSONL files described in `briefing/evaluation.md`. Only `id`,
+`pred` and `retrieved_rule_ids` are read. Every test item should have exactly
+one row; missing items count as wrong and repeated ids fail the file. Do not
+edit `eval/` or the files under `data/` to change what is scored.
 
-## Prompt Budget
+## Rule-selection budget
 
-The retrieval experiments report `avg_retrieved_rules` as a constraint metric.
-A submission may improve retrieval recall, but it should not do so by selecting
-the whole grammar book for every query. Materially longer prompts or larger
-retrieved rule sets should be reported and justified as a separate setting.
+Rule selection reports `selection_f1` and `avg_retrieved_rules` next to recall.
+Improve recall by finding the right rule, not by selecting more of the book.
 
-## Compliance Checklist
+## Compliance checklist
 
-- [ ] Uses the released ZHUANGRULES test examples for the scored application
-      experiments
-- [ ] Does not train on, retrieve from, or otherwise expose test targets beyond
-      the provided per-example evaluation fields
-- [ ] Uses the same model scale for direct score comparisons, or creates a new
-      experiment name for larger-model runs
-- [ ] Writes method outputs in the documented JSONL format
-- [ ] Runs `bash scripts/evaluate.sh <outputs-dir>` to produce
-      `scoring/scores.json`
-- [ ] Reports retrieved-rule count rather than hiding broad, low-precision
-      retrieval
+- [ ] Qwen2.5-7B-Instruct backbone (or a separately reported scale study)
+- [ ] Only `data/zhuangrules_public/` as linguistic resource
+- [ ] One row per test item in each ranked file
+- [ ] `bash scripts/evaluate_train.sh` runs and reports all six experiments

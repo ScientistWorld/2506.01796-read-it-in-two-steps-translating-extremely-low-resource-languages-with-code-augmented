@@ -1,0 +1,936 @@
+[
+ {
+  "id": "zr0021ec2be23a",
+  "za": "it fag",
+  "related_words": {
+   "fag": "把",
+   "it": "一",
+   "ndeu": "一"
+  }
+ },
+ {
+  "id": "zr00895b94d23e",
+  "za": "gangj bae gangj ma",
+  "related_words": {
+   "gangj": "说"
+  }
+ },
+ {
+  "id": "zr01125067c135",
+  "za": "daih haj",
+  "related_words": {
+   "haj": "五"
+  }
+ },
+ {
+  "id": "zr01fa8952a561",
+  "za": "De sang gvaq gou.",
+  "related_words": {
+   "gou": "我",
+   "de": "他",
+   "sang": "高"
+  }
+ },
+ {
+  "id": "zr03ae27df9628",
+  "za": "henjrwgrwg",
+  "related_words": {
+   "henj": "黄色",
+   "henjrwg": "很黄"
+  }
+ },
+ {
+  "id": "zr04e70fecaa61",
+  "za": "mbiengjgwnz",
+  "related_words": {
+   "baihgwnz": "上面"
+  }
+ },
+ {
+  "id": "zr0e8e9897d177",
+  "za": "bae ndaej song ngoenz",
+  "related_words": {
+   "ngoenz": "天",
+   "song": "两",
+   "bae": "去"
+  }
+ },
+ {
+  "id": "zr120eaaf3e05f",
+  "za": "Ndaw ranz youzyouz mbouj miz, gyugyu mbouj miz.",
+  "related_words": {
+   "gyu": "盐",
+   "mbouj": "不",
+   "youz": "油",
+   "ndaw ranz": "家里",
+   "miz": "有"
+  }
+ },
+ {
+  "id": "zr127e00280274",
+  "za": "baenz hozhep",
+  "related_words": {
+   "hozhep": "喉咙哑"
+  }
+ },
+ {
+  "id": "zr12889b503a6c",
+  "za": "Haemhlwenz mbwn oem dwk ninz mbouj laep.",
+  "related_words": {
+   "mbwn": "天气",
+   "oem": "闷热",
+   "ninz": "睡",
+   "laep": "着，熟",
+   "mbouj": "不",
+   "haemhlwenz": "昨晚"
+  }
+ },
+ {
+  "id": "zr166d637eba5b",
+  "za": "fagcanj",
+  "related_words": {
+   "canj": "铲",
+   "fag": "把"
+  }
+ },
+ {
+  "id": "zr1c049b752b41",
+  "za": "fag ndeu",
+  "related_words": {
+   "fag": "把",
+   "ndeu": "一",
+   "it": "一"
+  }
+ },
+ {
+  "id": "zr1c59b3343f19",
+  "za": "Gij gaeqlwg neix geijlai ngaenz duz?",
+  "related_words": {
+   "gaeqlwg": "小鸡",
+   "neix": "这",
+   "duz": "只",
+   "gij": "些",
+   "ngaenz": "钱",
+   "geijlai": "多少"
+  }
+ },
+ {
+  "id": "zr1d9eb3a00346",
+  "za": "ngoenz cibhaj",
+  "related_words": {
+   "ngoenz": "天",
+   "cibhaj": "十五"
+  }
+ },
+ {
+  "id": "zr2618a3f91929",
+  "za": "mbouj buh mbouj vaq",
+  "related_words": {
+   "vaq": "裤子",
+   "buh": "上衣"
+  }
+ },
+ {
+  "id": "zr27c49dba8719",
+  "za": "Boux aen.",
+  "related_words": {
+   "aen": "个（形容物品的量词）",
+   "boux": "个（形容人的量词）"
+  }
+ },
+ {
+  "id": "zr287c0ee36ad3",
+  "za": "daih roek cek",
+  "related_words": {
+   "daih": "第",
+   "roek": "六",
+   "cek": "册",
+   "loeg": "六"
+  }
+ },
+ {
+  "id": "zr30289f12d635",
+  "za": "ronghrongh bae",
+  "related_words": {
+   "rongh": "亮"
+  }
+ },
+ {
+  "id": "zr31197af24e15",
+  "za": "Dawz aenmauh duet bae.",
+  "related_words": {
+   "bae": "了",
+   "aenmauh": "帽子",
+   "duet": "脱"
+  }
+ },
+ {
+  "id": "zr381e3f73f2e1",
+  "za": "Gonq ninz laep, gou haengj dingq go.",
+  "related_words": {
+   "laep": "着，熟",
+   "dingq": "听",
+   "gou": "我",
+   "ninz": "睡觉",
+   "haengj": "喜欢",
+   "go": "歌"
+  }
+ },
+ {
+  "id": "zr38f8765d1743",
+  "za": "ndwennaj",
+  "related_words": {
+   "ndwen": "月"
+  }
+ },
+ {
+  "id": "zr3a24bd30614a",
+  "za": "gij bit",
+  "related_words": {
+   "bit": "笔"
+  }
+ },
+ {
+  "id": "zr3f597a71397a",
+  "za": "saek song bingz raemxmaeg",
+  "related_words": {
+   "raemxmaeg": "墨水",
+   "bingz": "瓶",
+   "song": "两"
+  }
+ },
+ {
+  "id": "zr40744c2607c1",
+  "za": "veh mbaw dawz mbaw",
+  "related_words": {
+   "veh": "画",
+   "mbaw": "张"
+  }
+ },
+ {
+  "id": "zr41860e97320a",
+  "za": "byombyatbyat",
+  "related_words": {
+   "byom": "瘦",
+   "byombyat": "很瘦"
+  }
+ },
+ {
+  "id": "zr41d9fb5e7e0f",
+  "za": "coeb ci coebcag",
+  "related_words": {
+   "coeb": "烧",
+   "-ag": "词尾音节"
+  }
+ },
+ {
+  "id": "zr42bba7fde553",
+  "za": "gij gou",
+  "related_words": {
+   "gou": "我"
+  }
+ },
+ {
+  "id": "zr42d83cd87810",
+  "za": "ndawndaw rogrog",
+  "related_words": {
+   "rog": "外",
+   "ndaw": "里"
+  }
+ },
+ {
+  "id": "zr436945ba15c8",
+  "za": "bineix",
+  "related_words": {
+   "neix": "这",
+   "bi": "年"
+  }
+ },
+ {
+  "id": "zr441d7570c12e",
+  "za": "Geu buh neix gyaeu lai, gou couh cawx baenz geij diuz.",
+  "related_words": {
+   "geu": "件",
+   "gyaeu": "漂亮",
+   "gou": "我",
+   "diuz": "件",
+   "lai": "很",
+   "couh": "就",
+   "cawx": "买",
+   "neix": "这",
+   "geij": "几",
+   "buh": "衣服"
+  }
+ },
+ {
+  "id": "zr4ba870636c22",
+  "za": "ngux nyied co ngux",
+  "related_words": {
+   "haj": "五",
+   "ngux": "五",
+   "co": "初",
+   "nyied": "月"
+  }
+ },
+ {
+  "id": "zr4ef10f08c295",
+  "za": "ndwen ngux",
+  "related_words": {
+   "ndwen": "月",
+   "ngux": "五"
+  }
+ },
+ {
+  "id": "zr4f7cd354e819",
+  "za": "Mwngz sien bae gwn haeux gonq.",
+  "related_words": {
+   "mwngz": "你",
+   "gwn": "吃",
+   "bae": "去",
+   "haeux": "饭"
+  }
+ },
+ {
+  "id": "zr51f87be4dc75",
+  "za": "Gaej boemz dwk sij saw.",
+  "related_words": {
+   "sij": "写",
+   "boemz": "趴",
+   "saw": "字",
+   "gaej": "别"
+  }
+ },
+ {
+  "id": "zr53428bef8f9c",
+  "za": "ronghrongh bae",
+  "related_words": {
+   "rongh": "亮"
+  }
+ },
+ {
+  "id": "zr55dab9d8088a",
+  "za": "haeu remj",
+  "related_words": {
+   "remj": "烧焦",
+   "haeu": "臭"
+  }
+ },
+ {
+  "id": "zr560c937ccff4",
+  "za": "bouxboux",
+  "related_words": {
+   "boux": "人"
+  }
+ },
+ {
+  "id": "zr59d849585c45",
+  "za": "cien ndeu",
+  "related_words": {
+   "cien": "千",
+   "ndeu": "一"
+  }
+ },
+ {
+  "id": "zr5b6508f5d55e",
+  "za": "Vanj haeux neix rim dangqmaz bae.",
+  "related_words": {
+   "rim": "满",
+   "vanj": "碗",
+   "neix": "这",
+   "haeux": "饭",
+   "dangqmaz": "非常"
+  }
+ },
+ {
+  "id": "zr61c2d94c2731",
+  "za": "aeu gaiq dawz gaiq",
+  "related_words": {
+   "gaiq": "个",
+   "aeu": "拿"
+  }
+ },
+ {
+  "id": "zr626014e08ea1",
+  "za": "baenz gyak",
+  "related_words": {
+   "gyak": "癣"
+  }
+ },
+ {
+  "id": "zr6589d3a69f7d",
+  "za": "sij bae sij ma",
+  "related_words": {
+   "sij": "写"
+  }
+ },
+ {
+  "id": "zr69623eecfc24",
+  "za": "aemq boux",
+  "related_words": {
+   "boux": "个",
+   "aemq": "背"
+  }
+ },
+ {
+  "id": "zr6c2b96ede403",
+  "za": "go haeux neix",
+  "related_words": {
+   "haeux": "稻子",
+   "go": "棵",
+   "neix": "这"
+  }
+ },
+ {
+  "id": "zr6c5a8c6f05bd",
+  "za": "heuh mbouj heuh",
+  "related_words": {
+   "heuh": "叫"
+  }
+ },
+ {
+  "id": "zr6d50a63b2494",
+  "za": "baihsae",
+  "related_words": {
+   "sae": "西"
+  }
+ },
+ {
+  "id": "zr7055192d1162",
+  "za": "Gou coengh de noix bae di.",
+  "related_words": {
+   "noix": "少",
+   "coengh": "帮助",
+   "gou": "我",
+   "de": "他"
+  }
+ },
+ {
+  "id": "zr711750887522",
+  "za": "Byaek mbouj noh.",
+  "related_words": {
+   "noh": "肉",
+   "byaek": "菜"
+  }
+ },
+ {
+  "id": "zr737b3647e269",
+  "za": "Mwngz baez heuh, gou couh rox dwg mwngz lo.",
+  "related_words": {
+   "gou": "我",
+   "heuh": "叫",
+   "mwngz": "你",
+   "rox": "知道",
+   "dwg": "是"
+  }
+ },
+ {
+  "id": "zr74206af278a3",
+  "za": "mbiengjsae",
+  "related_words": {
+   "baihsae": "西边"
+  }
+ },
+ {
+  "id": "zr786847389658",
+  "za": "De ngoenzlwenz cix daeuj lo mbouj dwg ha?",
+  "related_words": {
+   "de": "他",
+   "daeuj": "来",
+   "cix": "就",
+   "lo": "了",
+   "ngoenzlwenz": "昨天"
+  }
+ },
+ {
+  "id": "zr7b7f0eb3f7d2",
+  "za": "De ninz dwk yawj saw.",
+  "related_words": {
+   "de": "他",
+   "ninz": "躺",
+   "yawj": "看",
+   "saw": "书"
+  }
+ },
+ {
+  "id": "zr7cac47aa2eef",
+  "za": "doxhaemz",
+  "related_words": {
+   "haemz": "恨"
+  }
+ },
+ {
+  "id": "zr7d7f85f1180b",
+  "za": "duz biz",
+  "related_words": {
+   "duz": "只",
+   "biz": "肥"
+  }
+ },
+ {
+  "id": "zr84a3ff0df207",
+  "za": "De laemh ndaej ndaek duz bya ndeu.",
+  "related_words": {
+   "duz": "条 [动物的量词]",
+   "ndeu": "一",
+   "ndaej": "得到",
+   "de": "他",
+   "laemh": "摸",
+   "bya": "鱼"
+  }
+ },
+ {
+  "id": "zr853e707004f8",
+  "za": "liengjndaem",
+  "related_words": {
+   "ndaem": "黑",
+   "liengj": "伞"
+  }
+ },
+ {
+  "id": "zr86a9c6be9985",
+  "za": "Mwngz yaek cawx maz mbangj?",
+  "related_words": {
+   "mwngz": "你",
+   "cawx": "买",
+   "maz": "什么",
+   "yaek": "要"
+  }
+ },
+ {
+  "id": "zr89f7d897ac57",
+  "za": "rang noh",
+  "related_words": {
+   "rang": "香",
+   "noh": "肉"
+  }
+ },
+ {
+  "id": "zr8adfabc80036",
+  "za": "co ngux",
+  "related_words": {
+   "ngux": "五"
+  }
+ },
+ {
+  "id": "zr8efb60544992",
+  "za": "yied buet yied vaiq",
+  "related_words": {
+   "vaiq": "快",
+   "buet": "跑"
+  }
+ },
+ {
+  "id": "zr90e97f505613",
+  "za": "byajraez yiengj rumxrumx",
+  "related_words": {
+   "byajraez": "雷声",
+   "yiengj": "响",
+   "rumxrumx": "[拟声词]轰隆隆"
+  }
+ },
+ {
+  "id": "zr9541d903ebdb",
+  "za": "it cien",
+  "related_words": {
+   "cien": "千",
+   "it": "一"
+  }
+ },
+ {
+  "id": "zr95728bacf393",
+  "za": "Danghnaeuz baeg lo, couh yiebaeg yaepndeu.",
+  "related_words": {
+   "lo": "了",
+   "baeg": "累",
+   "yiebaeg": "歇",
+   "couh": "就",
+   "danghnaeuz": "如果"
+  }
+ },
+ {
+  "id": "zr971ca3e0ede9",
+  "za": "Hemqhemq guhmaz hemq ne.",
+  "related_words": {
+   "ne": "呢",
+   "hemq": "喊"
+  }
+ },
+ {
+  "id": "zr97f95f7611e3",
+  "za": "baihbaek",
+  "related_words": {
+   "baek": "北"
+  }
+ },
+ {
+  "id": "zr9b99723db525",
+  "za": "it ngeih duz",
+  "related_words": {
+   "it": "一",
+   "duz": "只",
+   "ngeih": "二",
+   "ndeu": "一"
+  }
+ },
+ {
+  "id": "zr9c5d523522f3",
+  "za": "Ngoenzneix hwngq gvaq ngoenzlwenz.",
+  "related_words": {
+   "hwngq": "热",
+   "ngoenzneix": "今天",
+   "ngoenzlwenz": "昨天"
+  }
+ },
+ {
+  "id": "zr9dbe0578691a",
+  "za": "baez gaemz baez gaemz bwnq",
+  "related_words": {
+   "gaemz": "口",
+   "baez": "次",
+   "it": "一",
+   "bwnq": "喂"
+  }
+ },
+ {
+  "id": "zra12abefbb25d",
+  "za": "Mwngz laep da dwk, gaej doengh.",
+  "related_words": {
+   "da": "眼睛",
+   "laep": "闭",
+   "mwngz": "你",
+   "doengh": "动",
+   "gaej": "别"
+  }
+ },
+ {
+  "id": "zra2caba9a1724",
+  "za": "Gwn liux vanj haeuxcuk ndeu.",
+  "related_words": {
+   "haeuxcuk": "稀饭",
+   "ndeu": "一",
+   "vanj": "碗",
+   "gwn": "吃"
+  }
+ },
+ {
+  "id": "zra829d7eb8d15",
+  "za": "cieng nyied co it",
+  "related_words": {
+   "cieng": "正",
+   "ndeu": "一",
+   "co": "初",
+   "it": "一",
+   "nyied": "月"
+  }
+ },
+ {
+  "id": "zra97583fed569",
+  "za": "doxndaq",
+  "related_words": {
+   "ndaq": "骂"
+  }
+ },
+ {
+  "id": "zrae54ae8e7bf5",
+  "za": "Gou bae laeng de gvaq.",
+  "related_words": {
+   "laeng": "家",
+   "gou": "我",
+   "de": "他",
+   "bae": "去"
+  }
+ },
+ {
+  "id": "zrb24a7641a6b1",
+  "za": "Seizhah daengz lo, doengxngoenz yied daeuj yied raez.",
+  "related_words": {
+   "daengz": "到",
+   "lo": "了",
+   "doengxngoenz": "白天",
+   "raez": "长",
+   "seizhah": "夏天",
+   "daeuj": "来"
+  }
+ },
+ {
+  "id": "zrb58ebc803f60",
+  "za": "citcemqcemq",
+  "related_words": {
+   "cit": "淡",
+   "citcemq": "很淡"
+  }
+ },
+ {
+  "id": "zrb59def4a6aac",
+  "za": "Gou buhbuh mbouj miz saek diuz.",
+  "related_words": {
+   "buh": "衣服",
+   "gou": "我",
+   "mbouj": "不",
+   "saek": "一",
+   "diuz": "件",
+   "miz": "有"
+  }
+ },
+ {
+  "id": "zrb6047e579210",
+  "za": "dajdoq",
+  "related_words": {
+   "doq": "打造（木器）"
+  }
+ },
+ {
+  "id": "zrbbfa225aeaa2",
+  "za": "roek aen boek aen guh cumh",
+  "related_words": {
+   "aen": "个",
+   "boek": "做",
+   "roek": "六",
+   "guh": "簇"
+  }
+ },
+ {
+  "id": "zrbc1d8cf82863",
+  "za": "Gij saw neix daj aeu roxnaeuz sij aeu?",
+  "related_words": {
+   "roxnaeuz": "还是",
+   "sij": "写",
+   "neix": "这",
+   "saw": "字",
+   "gij": "些",
+   "daj": "打"
+  }
+ },
+ {
+  "id": "zrbc2d5769817e",
+  "za": "doemq di doemqdak",
+  "related_words": {
+   "doemq": "推",
+   "-ak": "词尾音节"
+  }
+ },
+ {
+  "id": "zrbd6206efc7fc",
+  "za": "yied boux yied gyaeu",
+  "related_words": {
+   "boux": "个",
+   "gyaeu": "漂亮"
+  }
+ },
+ {
+  "id": "zrc028e15b7432",
+  "za": "Gaxgonq duz vaiz neix doek roengz dat gvaq .",
+  "related_words": {
+   "duz": "头",
+   "roengz": "下",
+   "neix": "这",
+   "gaxgonq": "以前",
+   "doek": "掉",
+   "dat": "悬崖",
+   "vaiz": "牛"
+  }
+ },
+ {
+  "id": "zrc1b1aa7661a4",
+  "za": "De gag ninz haemhlwenz.",
+  "related_words": {
+   "de": "他",
+   "haemhlwenz": "昨晚",
+   "nin": "睡"
+  }
+ },
+ {
+  "id": "zrc2cd0a7dfaf7",
+  "za": "haemz hi haemzhad",
+  "related_words": {
+   "haemz": "苦",
+   "haemzhad": "很苦"
+  }
+ },
+ {
+  "id": "zrc33d8562e9dd",
+  "za": "Dawz aen vanj de swiq bae.",
+  "related_words": {
+   "aen": "个",
+   "vanj": "碗",
+   "bae": "了",
+   "de": "那",
+   "swiq": "洗"
+  }
+ },
+ {
+  "id": "zrc51b5b029d60",
+  "za": "Lauxsae ndwn dwk gangj naeuz.",
+  "related_words": {
+   "lauxsae": "老师",
+   "ndwn": "站",
+   "gangj naeuz": "说道"
+  }
+ },
+ {
+  "id": "zrcc1d1e58c137",
+  "za": "doxnyinh",
+  "related_words": {
+   "nyinh": "认出"
+  }
+ },
+ {
+  "id": "zrcc387a55b9cc",
+  "za": "gij daenj",
+  "related_words": {
+   "daenj": "穿"
+  }
+ },
+ {
+  "id": "zrce57ed1a99ba",
+  "za": "gyoengq lauxsae",
+  "related_words": {
+   "lauxsae": "老师"
+  }
+ },
+ {
+  "id": "zrd08183a09fd1",
+  "za": "fag bouxlawz",
+  "related_words": {
+   "bouxlawz": "谁",
+   "fag": "把"
+  }
+ },
+ {
+  "id": "zrd1287100576b",
+  "za": "rap it",
+  "related_words": {
+   "rap": "挑",
+   "it": "一"
+  }
+ },
+ {
+  "id": "zrd3bae4911d20",
+  "za": "Duzroeg mbin dwk byux.",
+  "related_words": {
+   "duzroeg": "鸟儿",
+   "byux": "[拟声词]扑",
+   "mbin": "飞"
+  }
+ },
+ {
+  "id": "zrd49c09f32fed",
+  "za": "Gou bae gyausiz gonq.",
+  "related_words": {
+   "gou": "我",
+   "bae": "去",
+   "gyausiz": "教室"
+  }
+ },
+ {
+  "id": "zrd52443cd370f",
+  "za": "buet bae buet ma",
+  "related_words": {
+   "buet": "跑"
+  }
+ },
+ {
+  "id": "zrd59e0d1167f4",
+  "za": "bouxlaeng",
+  "related_words": {
+   "laeng": "后"
+  }
+ },
+ {
+  "id": "zrdf99d59448d5",
+  "za": "Mbouj bit cix gaeq.",
+  "related_words": {
+   "bit": "鸭",
+   "gaeq": "鸡"
+  }
+ },
+ {
+  "id": "zre037b18ec248",
+  "za": "vanj rim",
+  "related_words": {
+   "vanj": "碗",
+   "rim": "满"
+  }
+ },
+ {
+  "id": "zre2ef1ca4cbe5",
+  "za": "Gag de youq.",
+  "related_words": {
+   "de": "他",
+   "youq": "在"
+  }
+ },
+ {
+  "id": "zre412f0169626",
+  "za": "mbaw daih caet",
+  "related_words": {
+   "caet": "七",
+   "mbaw": "张"
+  }
+ },
+ {
+  "id": "zre52103ba3159",
+  "za": "byaek gizlawz",
+  "related_words": {
+   "gizlawz": "哪里",
+   "byaek": "菜"
+  }
+ },
+ {
+  "id": "zrf02b681a8d50",
+  "za": "vunzvunz",
+  "related_words": {
+   "vunz": "人"
+  }
+ },
+ {
+  "id": "zrf177653aa338",
+  "za": "cib faen cih sam",
+  "related_words": {
+   "sam": "三",
+   "cib": "十"
+  }
+ },
+ {
+  "id": "zrf2f77f608ef8",
+  "za": "ndaem liux naz",
+  "related_words": {
+   "ndaem": "种",
+   "naz": "田"
+  }
+ },
+ {
+  "id": "zrf58354ed62ac",
+  "za": "Duz ma neix ndoq gyak.",
+  "related_words": {
+   "duz": "只",
+   "ndoq": "秃",
+   "ma": "狗",
+   "neix": "这",
+   "gyak": "癣"
+  }
+ },
+ {
+  "id": "zrf699f5cf9c41",
+  "za": "doxbaedauq",
+  "related_words": {
+   "baedauq": "来往"
+  }
+ },
+ {
+  "id": "zrfba410805f5e",
+  "za": "bak go",
+  "related_words": {
+   "go": "棵",
+   "bak": "百",
+   "it": "一"
+  }
+ },
+ {
+  "id": "zrfebae2ebc164",
+  "za": "dajcawj",
+  "related_words": {
+   "cawj": "煮"
+  }
+ }
+]

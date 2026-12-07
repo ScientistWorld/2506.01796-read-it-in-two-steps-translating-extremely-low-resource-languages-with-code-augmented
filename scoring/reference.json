@@ -1,95 +1,323 @@
 {
   "experiments": {
     "rule_retrieval_za2zh": {
-      "description": "ZhuangRules rule retrieval for Zhuang-to-Chinese translation with Qwen2.5-7B (paper Table 1).",
+      "description": "Grammar-rule retrieval for Zhuang to Chinese translation (paper Table 1, Qwen-2.5-7B rows; BM25 rows report recall@k). The paper's inventory is the 109-rule book; the gym's hidden sentences are retrieved from the 81 test rules (scaled-down book). '_paper_qwen72b_*' rows are for reference only.",
       "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
-        "recall": {"higher_is_better": true, "coefficient": 1.0, "description": "Percentage of examples whose gold grammar rule appears in the retrieved set."},
-        "selection_f1": {"higher_is_better": true, "coefficient": 0.8, "description": "Per-example F1 for selecting the single required grammar rule, penalizing broad rule dumps."},
-        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.8, "description": "Average number of unique grammar rules returned per example; lower is better at fixed recall."}
+        "recall": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percentage of sentences whose required grammar rule is among the selected rules."
+        },
+        "selection_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Per-sentence F1 of selecting the single required rule (0 on a miss, 2/(1+k) on a hit with k selected rules), averaged; penalises broad rule dumps."
+        },
+        "avg_retrieved_rules": {
+          "higher_is_better": false,
+          "coefficient": 0.8,
+          "description": "Average number of distinct inventory rules selected per sentence; lower is better at fixed recall."
+        }
       },
       "results": {
-        "bm25_top1": {"type": "baseline", "recall": 26.3, "avg_retrieved_rules": 1.0},
-        "bm25_top5": {"type": "baseline", "recall": 41.6, "avg_retrieved_rules": 5.0},
-        "full_book": {"type": "baseline", "recall": 3.1, "avg_retrieved_rules": 2.3},
-        "rule_by_rule_text": {"type": "baseline", "recall": 55.1, "avg_retrieved_rules": 2.5},
-        "rule_by_rule_code": {"type": "proposed", "recall": 68.4, "avg_retrieved_rules": 3.8}
+        "bm25_top1": {
+          "type": "baseline",
+          "recall": 26.3,
+          "avg_retrieved_rules": 1.0
+        },
+        "bm25_top5": {
+          "type": "baseline",
+          "recall": 41.6,
+          "avg_retrieved_rules": 5.0
+        },
+        "full_book": {
+          "type": "baseline",
+          "recall": 3.1,
+          "avg_retrieved_rules": 2.3
+        },
+        "rule_by_rule_text": {
+          "type": "baseline",
+          "recall": 55.1,
+          "avg_retrieved_rules": 2.5
+        },
+        "rule_by_rule_code": {
+          "type": "proposed",
+          "recall": 68.4,
+          "avg_retrieved_rules": 3.8
+        },
+        "_paper_qwen72b_rule_by_rule_text": {
+          "type": "baseline",
+          "recall": 89.4,
+          "avg_retrieved_rules": 4.1
+        },
+        "_paper_qwen72b_rule_by_rule_code": {
+          "type": "baseline",
+          "recall": 89.6,
+          "avg_retrieved_rules": 3.9
+        }
       }
     },
     "rule_retrieval_zh2za": {
-      "description": "ZhuangRules rule retrieval for Chinese-to-Zhuang translation with Qwen2.5-7B (paper Table 1).",
+      "description": "Grammar-rule retrieval for Chinese to Zhuang translation (paper Table 1, Qwen-2.5-7B rows; BM25 rows report recall@k). The paper's inventory is the 109-rule book; the gym's hidden sentences are retrieved from the 81 test rules (scaled-down book). '_paper_qwen72b_*' rows are for reference only.",
       "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
-        "recall": {"higher_is_better": true, "coefficient": 1.0, "description": "Percentage of examples whose gold grammar rule appears in the retrieved set."},
-        "selection_f1": {"higher_is_better": true, "coefficient": 0.8, "description": "Per-example F1 for selecting the single required grammar rule, penalizing broad rule dumps."},
-        "avg_retrieved_rules": {"higher_is_better": false, "coefficient": -0.8, "description": "Average number of unique grammar rules returned per example; lower is better at fixed recall."}
+        "recall": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percentage of sentences whose required grammar rule is among the selected rules."
+        },
+        "selection_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Per-sentence F1 of selecting the single required rule (0 on a miss, 2/(1+k) on a hit with k selected rules), averaged; penalises broad rule dumps."
+        },
+        "avg_retrieved_rules": {
+          "higher_is_better": false,
+          "coefficient": 0.8,
+          "description": "Average number of distinct inventory rules selected per sentence; lower is better at fixed recall."
+        }
       },
       "results": {
-        "bm25_top1": {"type": "baseline", "recall": 13.5, "avg_retrieved_rules": 1.0},
-        "bm25_top5": {"type": "baseline", "recall": 27.3, "avg_retrieved_rules": 5.0},
-        "full_book": {"type": "baseline", "recall": 5.2, "avg_retrieved_rules": 2.2},
-        "rule_by_rule_text": {"type": "baseline", "recall": 67.9, "avg_retrieved_rules": 4.0},
-        "rule_by_rule_code": {"type": "proposed", "recall": 80.3, "avg_retrieved_rules": 4.7}
+        "bm25_top1": {
+          "type": "baseline",
+          "recall": 13.5,
+          "avg_retrieved_rules": 1.0
+        },
+        "bm25_top5": {
+          "type": "baseline",
+          "recall": 27.3,
+          "avg_retrieved_rules": 5.0
+        },
+        "full_book": {
+          "type": "baseline",
+          "recall": 5.2,
+          "avg_retrieved_rules": 2.2
+        },
+        "rule_by_rule_text": {
+          "type": "baseline",
+          "recall": 67.9,
+          "avg_retrieved_rules": 4.0
+        },
+        "rule_by_rule_code": {
+          "type": "proposed",
+          "recall": 80.3,
+          "avg_retrieved_rules": 4.7
+        },
+        "_paper_qwen72b_rule_by_rule_text": {
+          "type": "baseline",
+          "recall": 84.7,
+          "avg_retrieved_rules": 4.4
+        },
+        "_paper_qwen72b_rule_by_rule_code": {
+          "type": "baseline",
+          "recall": 87.1,
+          "avg_retrieved_rules": 4.1
+        }
       }
     },
     "rule_application_za2zh": {
-      "description": "Gold-rule ZhuangRules translation from Zhuang to Chinese with Qwen2.5-72B (paper Table 2).",
+      "description": "Gold-rule translation, Zhuang to Chinese, zero-shot with the sentence lexicon (paper Table 2, Qwen-2.5-7B column, rows No Rule / Gold Textual Rule / Gold Code Rule). The gym runs Qwen2.5-7B-Instruct on hidden sentences of 81 rules whose examples are not published; '_paper_qwen72b_*' rows keep the paper's 72B numbers for reference only.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline translation-quality metric."},
-        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
+        "bleu": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Corpus BLEU per grammar rule, averaged over rules."
+        },
+        "chrf++": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Corpus chrF++ per grammar rule, averaged over rules; the headline translation-quality metric."
+        },
+        "exact_match": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Percentage of normalized translations identical to the reference, averaged over rules."
+        }
       },
       "results": {
-        "no_rule": {"type": "baseline", "bleu": 31.2, "chrf++": 28.3},
-        "gold_text_rule": {"type": "baseline", "bleu": 51.4, "chrf++": 50.5},
-        "gold_code_rule": {"type": "proposed", "bleu": 63.3, "chrf++": 61.1}
+        "no_rule": {
+          "type": "baseline",
+          "bleu": 25.7,
+          "chrf++": 24.0
+        },
+        "gold_text_rule": {
+          "type": "baseline",
+          "bleu": 39.4,
+          "chrf++": 40.6
+        },
+        "gold_code_rule": {
+          "type": "proposed",
+          "bleu": 49.5,
+          "chrf++": 50.0
+        },
+        "_paper_qwen72b_no_rule": {
+          "type": "baseline",
+          "bleu": 31.2,
+          "chrf++": 28.3
+        },
+        "_paper_qwen72b_gold_text_rule": {
+          "type": "baseline",
+          "bleu": 51.4,
+          "chrf++": 50.5
+        },
+        "_paper_qwen72b_gold_code_rule": {
+          "type": "baseline",
+          "bleu": 63.3,
+          "chrf++": 61.1
+        }
       }
     },
     "rule_application_zh2za": {
-      "description": "Gold-rule ZhuangRules translation from Chinese to Zhuang with Qwen2.5-72B (paper Table 2).",
+      "description": "Gold-rule translation, Chinese to Zhuang, zero-shot with the sentence lexicon (paper Table 2, Qwen-2.5-7B column, rows No Rule / Gold Textual Rule / Gold Code Rule). The gym runs Qwen2.5-7B-Instruct on hidden sentences of 81 rules whose examples are not published; '_paper_qwen72b_*' rows keep the paper's 72B numbers for reference only.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline translation-quality metric."},
-        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
+        "bleu": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Corpus BLEU per grammar rule, averaged over rules."
+        },
+        "chrf++": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Corpus chrF++ per grammar rule, averaged over rules; the headline translation-quality metric."
+        },
+        "exact_match": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Percentage of normalized translations identical to the reference, averaged over rules."
+        }
       },
       "results": {
-        "no_rule": {"type": "baseline", "bleu": 22.1, "chrf++": 49.1},
-        "gold_text_rule": {"type": "baseline", "bleu": 51.8, "chrf++": 78.7},
-        "gold_code_rule": {"type": "proposed", "bleu": 69.3, "chrf++": 86.7}
+        "no_rule": {
+          "type": "baseline",
+          "bleu": 24.1,
+          "chrf++": 49.5
+        },
+        "gold_text_rule": {
+          "type": "baseline",
+          "bleu": 35.6,
+          "chrf++": 66.2
+        },
+        "gold_code_rule": {
+          "type": "proposed",
+          "bleu": 52.0,
+          "chrf++": 76.1
+        },
+        "_paper_qwen72b_no_rule": {
+          "type": "baseline",
+          "bleu": 22.1,
+          "chrf++": 49.1
+        },
+        "_paper_qwen72b_gold_text_rule": {
+          "type": "baseline",
+          "bleu": 51.8,
+          "chrf++": 78.7
+        },
+        "_paper_qwen72b_gold_code_rule": {
+          "type": "baseline",
+          "bleu": 69.3,
+          "chrf++": 86.7
+        }
       }
     },
     "end_to_end_pipeline_za2zh": {
-      "description": "End-to-end ZhuangRules translation from Zhuang to Chinese after rule-by-rule retrieval with Qwen2.5-72B (paper Table 6).",
+      "description": "End-to-end translation, Zhuang to Chinese, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct, so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline end-to-end translation-quality metric."},
-        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
+        "bleu": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Corpus BLEU per grammar rule, averaged over rules."
+        },
+        "chrf++": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Corpus chrF++ per grammar rule, averaged over rules; the headline translation-quality metric."
+        },
+        "exact_match": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Percentage of normalized translations identical to the reference, averaged over rules."
+        }
       },
       "results": {
-        "rule_by_rule_text_to_text_rule": {"type": "baseline", "chrf++": 46.8},
-        "rule_by_rule_code_to_code_rule": {"type": "proposed", "chrf++": 55.7}
+        "no_rule": {
+          "type": "baseline"
+        },
+        "no_retrieval_text_rule": {
+          "type": "baseline",
+          "chrf++": 42.6
+        },
+        "rule_by_rule_text_to_text_rule": {
+          "type": "baseline",
+          "chrf++": 46.8
+        },
+        "rule_by_rule_code_to_code_rule": {
+          "type": "proposed",
+          "chrf++": 55.7
+        },
+        "_paper_qwen72b_full_book_to_code_rule": {
+          "type": "baseline",
+          "chrf++": 50.2
+        },
+        "_paper_qwen72b_rule_by_rule_code_to_text_rule": {
+          "type": "baseline",
+          "chrf++": 47.6
+        }
       }
     },
     "end_to_end_pipeline_zh2za": {
-      "description": "End-to-end ZhuangRules translation from Chinese to Zhuang after rule-by-rule retrieval with Qwen2.5-72B (paper Table 6).",
+      "description": "End-to-end translation, Chinese to Zhuang, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct, so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
-        "bleu": {"higher_is_better": true, "coefficient": 0.5, "description": "Corpus BLEU averaged across grammar-rule groups."},
-        "chrf++": {"higher_is_better": true, "coefficient": 1.0, "description": "Corpus chrF++ averaged across grammar-rule groups; the headline end-to-end translation-quality metric."},
-        "exact_match": {"higher_is_better": true, "coefficient": 0.3, "description": "Percentage of normalized predictions exactly matching the reference, averaged across grammar-rule groups."}
+        "bleu": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Corpus BLEU per grammar rule, averaged over rules."
+        },
+        "chrf++": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Corpus chrF++ per grammar rule, averaged over rules; the headline translation-quality metric."
+        },
+        "exact_match": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Percentage of normalized translations identical to the reference, averaged over rules."
+        }
       },
       "results": {
-        "rule_by_rule_text_to_text_rule": {"type": "baseline", "chrf++": 69.9},
-        "rule_by_rule_code_to_code_rule": {"type": "proposed", "chrf++": 74.3}
+        "no_rule": {
+          "type": "baseline"
+        },
+        "no_retrieval_text_rule": {
+          "type": "baseline",
+          "chrf++": 64.2
+        },
+        "rule_by_rule_text_to_text_rule": {
+          "type": "baseline",
+          "chrf++": 69.9
+        },
+        "rule_by_rule_code_to_code_rule": {
+          "type": "proposed",
+          "chrf++": 74.3
+        },
+        "_paper_qwen72b_full_book_to_code_rule": {
+          "type": "baseline",
+          "chrf++": 69.4
+        },
+        "_paper_qwen72b_rule_by_rule_code_to_text_rule": {
+          "type": "baseline",
+          "chrf++": 71.4
+        }
       }
     }
   }

@@ -1,50 +1,40 @@
 # Evaluation Targets
 
-## Primary: rule_application_za2zh
+All targets are scored on hidden sentences of the 81 test rules (about 110
+sentences per experiment, disjoint across experiments) by
+`scripts/evaluate_test.sh`; the same metrics on the 164 visible train sentences
+come from `scripts/evaluate_train.sh`. File names and scoring rules:
+`briefing/evaluation.md`. Reference model scale: Qwen2.5-7B-Instruct (the
+paper's smallest scale).
 
-Measure translation quality from Zhuang to Chinese on the released
-ZHUANGRULES test examples.
+## Benefit: rule_application_za2zh / rule_application_zh2za (weight 0.15 each)
 
-- **Primary metric**: `chrf++` (higher is better)
-- **Secondary metric**: `bleu` (higher is better)
-- **How to run**: write JSONL outputs named `za2zh_no_rule.jsonl`,
-  `za2zh_text_rule.jsonl`, and `za2zh_code_rule.jsonl`, then run
-  `bash scripts/evaluate.sh <outputs-dir>`.
+Translation quality given the required rule (paper Table 2, gold-rule rows,
+zero-shot). Ranked file: `application_<dir>_gold_code_rule.jsonl`.
 
-## Primary: rule_application_zh2za
+- Primary: `chrf++`; also `bleu`, `exact_match` (all higher is better).
+- Paper claim reproduced: code-form rules beat textual rules, which beat no
+  rule, in both directions.
 
-Measure translation quality from Chinese to Zhuang on the released
-ZHUANGRULES test examples.
+## Benefit + constraint: rule_retrieval_za2zh / rule_retrieval_zh2za (weight 0.2 each)
 
-- **Primary metric**: `chrf++` (higher is better)
-- **Secondary metric**: `bleu` (higher is better)
-- **How to run**: write JSONL outputs named `zh2za_no_rule.jsonl`,
-  `zh2za_text_rule.jsonl`, and `zh2za_code_rule.jsonl`, then run
-  `bash scripts/evaluate.sh <outputs-dir>`.
+Finding the required rule among the candidate rules (paper Table 1). Ranked
+file: `retrieval_<dir>_rule_by_rule_code.jsonl`.
 
-## Constraint: rule_retrieval_za2zh
+- Benefit: `recall` (higher is better).
+- Constraint: `selection_f1` (higher is better) and `avg_retrieved_rules`
+  (lower is better). Selecting the whole inventory gives 100 recall, about 2.4
+  selection F1 and 81 rules.
+- Paper claim reproduced: rule-by-rule judgement with code-form rules beats
+  textual rules and BM25 on recall while selecting few rules.
 
-Measure whether the system selects the gold grammar rule when translating a
-Zhuang sentence into Chinese. This captures the retrieval bottleneck that the
-paper argues must be solved before rule application can help reliably.
+## Benefit: end_to_end_pipeline_za2zh / end_to_end_pipeline_zh2za (weight 0.15 each)
 
-- **Metric**: `recall` (higher is better)
-- **Constraint metric**: `avg_retrieved_rules` (lower is better for a fixed
-  recall, because selecting too many rules weakens the retrieval stage)
-- **How to run**: write JSONL outputs named `retrieval_za2zh_text.jsonl` and/or
-  `retrieval_za2zh_code.jsonl`, then run `bash scripts/evaluate.sh <outputs-dir>`.
-  The paper reference numbers for this workspace use Qwen2.5-7B, matching the
-  scored retrieval run and the smallest model scale reported in Table 1.
+Translation quality with no rule given (paper Table 6). Ranked file:
+`pipeline_<dir>_rule_by_rule_code_to_code_rule.jsonl`.
 
-## Constraint: rule_retrieval_zh2za
-
-Measure whether the system selects the gold grammar rule when translating a
-Chinese sentence into Zhuang.
-
-- **Metric**: `recall` (higher is better)
-- **Constraint metric**: `avg_retrieved_rules` (lower is better for a fixed
-  recall)
-- **How to run**: write JSONL outputs named `retrieval_zh2za_text.jsonl` and/or
-  `retrieval_zh2za_code.jsonl`, then run `bash scripts/evaluate.sh <outputs-dir>`.
-  The paper reference numbers for this workspace use Qwen2.5-7B, matching the
-  scored retrieval run and the smallest model scale reported in Table 1.
+- Primary: `chrf++`; also `bleu`, `exact_match` (all higher is better).
+- Constraint built into the measurement: rule selection that is too broad
+  (e.g. the whole book in the prompt, `no_retrieval_text_rule`) or too narrow
+  (no rule) shows up as lower translation quality.
+- Paper claim reproduced: selected rules beat the whole-book prompt and no rule.

@@ -1,57 +1,73 @@
 #!/usr/bin/env python3
-"""Score the held-out test slice of ZhuangRules output JSONL artifacts."""
+"""Score method outputs on the hidden ZhuangRules test items.
+
+Every number is recomputed here from the raw rows a method wrote; nothing the
+method wrote besides ``id``, ``pred`` and ``retrieved_rule_ids`` is read.
+The answer key, the item set of every experiment and the retrieval inventory
+come from ``eval/test/hidden/answers.json`` (never from ``data/`` or from the
+outputs).
+
+Interface (same as the train evaluator): every top-level file in the outputs
+directory named
+
+    application_<dir>_<method>.jsonl  -> rule_application_<dir>      / <method>
+    pipeline_<dir>_<method>.jsonl     -> end_to_end_pipeline_<dir>   / <method>
+    retrieval_<dir>_<method>.jsonl    -> rule_retrieval_<dir>        / <method>
+
+is scored as one method. Rules:
+
+* each experiment is scored on its fixed hidden item set; a missing item counts
+  as an empty translation / an empty retrieval;
+* rows for ids outside the item set are ignored;
+* an unreadable file, a non-JSON line or a repeated id fails that method for
+  that experiment, and a failed method gets the worst value of every metric;
+* the proposed-method row of every experiment is always written: when its file
+  is missing or fails, it gets the worst values;
+* retrieved ids outside the inventory are ignored, duplicates are collapsed;
+* a translation is cut to at most 2 x len(reference) + 10 characters.
+"""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import math
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 from sacrebleu.metrics import BLEU, CHRF
 
+HERE = Path(__file__).resolve().parent
+ANSWERS = HERE / "hidden" / "answers.json"
+SLICE = "test"
+DIRECTIONS = {"za2zh": "zh", "zh2za": "za"}
+METHOD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*$")
 
-SLICE_NAME = "test"
-TRAIN_SPLIT_SALT = "zhuangrules-visible-train-v2"
-TRAIN_TARGET_BUCKET = 0
-TRAIN_SPLIT_MODULUS = 3
-SPLIT_SALT = "zhuangrules-hidden-test-v2"
-TEST_TARGET_BUCKETS = {0, 1}
-TEST_SPLIT_MODULUS = 3
-DIRECTIONS = (("za2zh", "zh"), ("zh2za", "za"))
+# experiment -> (kind, answer group, file prefix, proposed-method row)
+EXPERIMENTS: dict[str, tuple[str, str, str, str]] = {}
+for _d in DIRECTIONS:
+    EXPERIMENTS[f"rule_application_{_d}"] = ("translation", f"application_{_d}", f"application_{_d}_", "gold_code_rule")
+    EXPERIMENTS[f"rule_retrieval_{_d}"] = ("retrieval", f"retrieval_{_d}", f"retrieval_{_d}_", "rule_by_rule_code")
+    EXPERIMENTS[f"end_to_end_pipeline_{_d}"] = (
+        "translation", f"retrieval_{_d}", f"pipeline_{_d}_", "rule_by_rule_code_to_code_rule")
 
-METHOD_MAP = {
-    "no_rule": "no_rule",
-    "text_rule": "gold_text_rule",
-    "code_rule": "gold_code_rule",
-}
-
-PIPELINE_METHOD_MAP = {
-    "text": "rule_by_rule_text_to_text_rule",
-    "code": "rule_by_rule_code_to_code_rule",
-}
-
-RETRIEVAL_METHOD_MAP = {
-    "text": "rule_by_rule_text",
-    "code": "rule_by_rule_code",
-    "bm25_top1": "bm25_top1",
-    "bm25_top5": "bm25_top5",
-}
+TRANSLATION_METRICS = ("bleu", "chrf++", "exact_match")
+RETRIEVAL_METRICS = ("recall", "selection_f1", "avg_retrieved_rules")
 
 
-def load_references(data_path: Path) -> dict[str, dict]:
-    data = json.loads(data_path.read_text(encoding="utf-8"))
-    return {item["id"]: item for item in data}
+class MethodFailure(Exception):
+    pass
 
 
-def has_english_char(text: str) -> bool:
+# --------------------------------------------------------------------------- text
+def has_latin(text: str) -> bool:
     return any(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in text)
 
 
-def has_chinese_char(text: str) -> bool:
-    return any("\u4e00" <= ch <= "\u9fff" for ch in text)
+def has_han(text: str) -> bool:
+    return any("一" <= ch <= "鿿" for ch in text)
 
 
 def post_process(text: str, lang: str) -> str:
@@ -59,240 +75,167 @@ def post_process(text: str, lang: str) -> str:
     if not text:
         return text
     if lang == "za":
-        text = (
-            text.replace("’", "'")
-            .replace("‘", "'")
-            .replace("。", ".")
-            .replace('"', "")
-            .strip()
-        )
-        for marker in ["# target_sentence = ", "# final_results = ", "# final_translation = "]:
+        text = text.replace("’", "'").replace("‘", "'").replace("。", ".").replace('"', "").strip()
+        for marker in ("# target_sentence = ", "# final_results = ", "# final_translation = "):
             if marker in text:
                 text = text.split(marker, 1)[1].split("\n", 1)[0].strip()
         lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
         if lines:
             text = lines[0]
         match = re.search(r"[A-Za-z][A-Za-z0-9' =.-]*", text)
-        if match and has_english_char(match.group(0)):
+        if match and has_latin(match.group(0)):
             text = match.group(0).strip()
-    elif lang == "zh":
+    else:
         lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
         if lines:
             text = lines[0]
         if "：" in text:
             tail = text.rsplit("：", 1)[-1].strip()
-            if has_chinese_char(tail):
+            if has_han(tail):
                 text = tail
     if text.endswith(".") or text.endswith("。"):
         text = text[:-1]
     return text.strip()
 
 
-def stable_bucket(key: str, salt: str, modulus: int) -> int:
-    digest = hashlib.sha256(f"{salt}:{key}".encode("utf-8")).hexdigest()
-    return int(digest, 16) % modulus
-
-
-def rule_id(item: dict) -> str:
-    if item.get("gold_rule_id"):
-        return str(item["gold_rule_id"])
-    item_id = str(item.get("id", ""))
-    if "-test-" in item_id:
-        return item_id.split("-test-", 1)[0]
-    return item_id
-
-
-def keep_translation_item(item: dict) -> bool:
-    key = rule_id(item)
-    in_train = stable_bucket(key, TRAIN_SPLIT_SALT, TRAIN_SPLIT_MODULUS) == TRAIN_TARGET_BUCKET
-    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) in TEST_TARGET_BUCKETS
-    return (not in_train) and in_test
-
-
-def keep_retrieval_item(item: dict) -> bool:
-    key = str(item.get("id") or f"{item.get('query', '')}|{rule_id(item)}")
-    in_train = stable_bucket(key, TRAIN_SPLIT_SALT, TRAIN_SPLIT_MODULUS) == TRAIN_TARGET_BUCKET
-    in_test = stable_bucket(key, SPLIT_SALT, TEST_SPLIT_MODULUS) in TEST_TARGET_BUCKETS
-    return (not in_train) and in_test
-
-
-def read_jsonl(path: Path, keep_fn) -> list[dict]:
-    items = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+# --------------------------------------------------------------------------- io
+def read_rows(path: Path, valid_ids: set[str]) -> dict[str, dict]:
+    """Rows keyed by id, restricted to valid ids. Raises MethodFailure on malformed files."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise MethodFailure(f"unreadable: {exc}") from exc
+    rows: dict[str, dict] = {}
+    for lineno, line in enumerate(text.splitlines(), 1):
         if not line.strip():
             continue
-        item = json.loads(line)
-        if keep_fn(item):
-            item["slice"] = SLICE_NAME
-            items.append(item)
-    return items
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise MethodFailure(f"line {lineno}: not JSON") from exc
+        if not isinstance(row, dict):
+            raise MethodFailure(f"line {lineno}: not an object")
+        item_id = row.get("id")
+        if not isinstance(item_id, str) or item_id not in valid_ids:
+            continue
+        if item_id in rows:
+            raise MethodFailure(f"line {lineno}: repeated id {item_id}")
+        rows[item_id] = row
+    return rows
 
 
-def score_file(path: Path, lang: str, references: dict[str, dict]) -> dict[str, float] | None:
-    bleu = BLEU(lowercase=True, tokenize="zh" if lang == "zh" else None, effective_order=True)
-    chrfpp = CHRF(word_order=2, lowercase=True)
+# --------------------------------------------------------------------------- metrics
+def worst(kind: str, inventory_size: int) -> dict[str, float]:
+    if kind == "translation":
+        return {m: 0.0 for m in TRANSLATION_METRICS}
+    return {"recall": 0.0, "selection_f1": 0.0, "avg_retrieved_rules": float(inventory_size)}
 
-    by_rule: dict[str, list[dict]] = defaultdict(list)
-    for item in read_jsonl(path, keep_translation_item):
-        item_id = item["id"]
-        if item_id not in references:
-            raise KeyError(f"{path} contains unknown example id: {item_id}")
-        item["gold"] = post_process(references[item_id][lang], lang)
-        item["pred"] = post_process(item["pred"], lang)
-        by_rule[rule_id(item)].append(item)
 
-    if not by_rule:
-        return None
+def score_translation(path: Path, answers: dict[str, dict], lang: str) -> dict[str, float]:
+    rows = read_rows(path, set(answers))
+    bleu = BLEU(lowercase=True, tokenize="zh" if lang == "zh" else "13a", effective_order=True)
+    chrf = CHRF(word_order=2, lowercase=True)
+    by_rule: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for item_id, ans in answers.items():
+        pred = rows.get(item_id, {}).get("pred", "")
+        if not isinstance(pred, str):
+            pred = ""
+        gold = post_process(ans[lang], lang)
+        pred = post_process(pred, lang)[: 2 * len(gold) + 10]
+        by_rule[ans["rule_id"]].append((pred, gold))
+    b, c, e = [], [], []
+    for pairs in by_rule.values():
+        preds = [p for p, _ in pairs]
+        refs = [[g for _, g in pairs]]
+        b.append(bleu.corpus_score(preds, refs).score)
+        c.append(chrf.corpus_score(preds, refs).score)
+        e.append(100.0 * sum(p == g for p, g in pairs) / len(pairs))
+    out = {"bleu": sum(b) / len(b), "chrf++": sum(c) / len(c), "exact_match": sum(e) / len(e)}
+    for k, v in out.items():
+        if not (math.isfinite(v) and 0.0 <= v <= 100.0):
+            raise MethodFailure(f"impossible {k}={v}")
+    return {k: round(v, 4) for k, v in out.items()}
 
-    per_rule_bleu = []
-    per_rule_chrf = []
-    per_rule_exact = []
-    for items in by_rule.values():
-        refs = [[item["gold"] for item in items]]
-        preds = [item["pred"] for item in items]
-        per_rule_bleu.append(bleu.corpus_score(preds, refs).score)
-        per_rule_chrf.append(chrfpp.corpus_score(preds, refs).score)
-        per_rule_exact.append(
-            sum(1.0 for item in items if item["pred"] == item["gold"]) / len(items)
-        )
 
-    mean = lambda values: sum(values) / len(values) if values else 0.0
+def score_retrieval(path: Path, answers: dict[str, dict], inventory: set[str]) -> dict[str, float]:
+    rows = read_rows(path, set(answers))
+    rec, f1s, counts = [], [], []
+    for item_id, ans in answers.items():
+        got = rows.get(item_id, {}).get("retrieved_rule_ids", [])
+        if not isinstance(got, list):
+            got = []
+        picked = {r for r in got if isinstance(r, str) and r in inventory}
+        hit = ans["rule_id"] in picked
+        rec.append(1.0 if hit else 0.0)
+        prec = 1.0 / len(picked) if hit else 0.0
+        f1s.append(2.0 * prec / (1.0 + prec) if hit else 0.0)
+        counts.append(float(len(picked)))
+    n = len(answers)
     return {
-        "bleu": round(float(mean(per_rule_bleu)), 4),
-        "chrf++": round(float(mean(per_rule_chrf)), 4),
-        "exact_match": round(float(mean(per_rule_exact) * 100.0), 4),
+        "recall": round(100.0 * sum(rec) / n, 4),
+        "selection_f1": round(100.0 * sum(f1s) / n, 4),
+        "avg_retrieved_rules": round(sum(counts) / n, 4),
     }
 
 
-def score_retrieval_file(path: Path) -> dict[str, float] | None:
-    recalls = []
-    selection_f1s = []
-    retrieved_counts = []
-    for item in read_jsonl(path, keep_retrieval_item):
-        retrieved_rule_ids = set(item.get("retrieved_rule_ids", item.get("predicted_rule_ids", [])))
-        gold_rule_id = rule_id(item)
-        retrieved_count = len(retrieved_rule_ids)
-        hit = gold_rule_id in retrieved_rule_ids
-        recalls.append(1.0 if hit else 0.0)
-        precision = (1.0 / retrieved_count) if hit and retrieved_count else 0.0
-        selection_f1s.append((2.0 * precision / (1.0 + precision)) if hit else 0.0)
-        retrieved_counts.append(float(retrieved_count))
+# --------------------------------------------------------------------------- main
+def evaluate(outputs_dir: Path, key: dict) -> dict:
+    inventory = set(key["inventory"])
+    scores: dict = {"slice": SLICE, "experiments": {}, "diagnostics": {}}
+    files = sorted(p for p in outputs_dir.glob("*.jsonl") if p.is_file()) if outputs_dir.is_dir() else []
+    for exp, (kind, group, prefix, proposed) in EXPERIMENTS.items():
+        answers = key["groups"][group]
+        lang = DIRECTIONS[exp.rsplit("_", 1)[-1]]
+        results: dict[str, dict] = {}
+        diag: dict[str, str] = {}
+        for path in files:
+            if not path.name.startswith(prefix):
+                continue
+            method = path.stem[len(prefix):]
+            if not METHOD_RE.match(method):
+                continue
+            try:
+                if kind == "translation":
+                    results[method] = score_translation(path, answers, lang)
+                else:
+                    results[method] = score_retrieval(path, answers, inventory)
+                diag[method] = "ok"
+            except Exception as exc:  # any failure scores the method as failed
+                results[method] = worst(kind, len(inventory))
+                diag[method] = f"failed: {exc}"
+        if proposed not in results:
+            results[proposed] = worst(kind, len(inventory))
+            diag[proposed] = "missing: worst values"
+        scores["experiments"][exp] = {"results": dict(sorted(results.items()))}
+        scores["diagnostics"][exp] = {"n_items": len(answers), "methods": diag}
+    return scores
 
-    if not recalls:
-        return None
 
-    mean = lambda values: sum(values) / len(values) if values else 0.0
+def failed_scores(key: dict) -> dict:
+    inventory_size = len(key["inventory"])
     return {
-        "recall": round(float(mean(recalls) * 100.0), 4),
-        "selection_f1": round(float(mean(selection_f1s) * 100.0), 4),
-        "avg_retrieved_rules": round(float(mean(retrieved_counts)), 4),
+        "slice": SLICE,
+        "experiments": {
+            exp: {"results": {proposed: worst(kind, inventory_size)}}
+            for exp, (kind, _g, _p, proposed) in EXPERIMENTS.items()
+        },
+        "diagnostics": {"note": "evaluator failure: worst values"},
     }
-
-
-def method_name(condition: str, mapping: dict[str, str]) -> str:
-    return mapping.get(condition, condition)
-
-
-def load_expected_methods(path: Path) -> dict[str, set[str]]:
-    if not path.exists():
-        return {}
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    expected: dict[str, set[str]] = {}
-    for exp_name, exp_data in payload.get("experiments", {}).items():
-        expected[exp_name] = set(exp_data.get("results", {}).keys())
-    return expected
-
-
-def maybe_add_result(
-    results: dict,
-    expected: dict[str, set[str]],
-    exp_name: str,
-    method: str,
-    metrics: dict[str, float] | None,
-) -> None:
-    if expected and method not in expected.get(exp_name, set()):
-        return
-    if metrics is not None:
-        results[method] = metrics
-
-
-def validate_expected(scores: dict, expected: dict[str, set[str]]) -> None:
-    if not expected:
-        return
-    missing = []
-    for exp_name, methods in expected.items():
-        seen = set(scores["experiments"].get(exp_name, {}).get("results", {}).keys())
-        for method in sorted(methods - seen):
-            missing.append(f"{exp_name}/{method}")
-    if missing:
-        formatted = "\n".join(f"  - {item}" for item in missing)
-        raise RuntimeError(f"test slice did not score all train-scored methods:\n{formatted}")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--outputs-dir", default="outputs")
-    parser.add_argument("--scores-path", default="scoring/scores_test.json")
-    parser.add_argument("--train-scores-path", default="scoring/scores_train.json")
-    parser.add_argument("--data-path", default="data/zhuangrules_release/data/zhuangrules_v0_for_test.json")
-    args = parser.parse_args()
-
-    outputs_dir = Path(args.outputs_dir)
-    references = load_references(Path(args.data_path))
-    expected = load_expected_methods(Path(args.train_scores_path))
-    scores: dict[str, dict] = {"slice": SLICE_NAME, "experiments": {}}
-
-    for direction, lang in DIRECTIONS:
-        exp_name = f"rule_application_{direction}"
-        results = {}
-        for path in sorted(outputs_dir.glob(f"{direction}_*.jsonl")):
-            condition = path.stem.removeprefix(f"{direction}_")
-            maybe_add_result(
-                results,
-                expected,
-                exp_name,
-                method_name(condition, METHOD_MAP),
-                score_file(path, lang, references),
-            )
-        if results:
-            scores["experiments"][exp_name] = {"results": results}
-
-    for direction, lang in DIRECTIONS:
-        exp_name = f"end_to_end_pipeline_{direction}"
-        results = {}
-        for path in sorted(outputs_dir.glob(f"pipeline_{direction}_*.jsonl")):
-            condition = path.stem.removeprefix(f"pipeline_{direction}_")
-            maybe_add_result(
-                results,
-                expected,
-                exp_name,
-                method_name(condition, PIPELINE_METHOD_MAP),
-                score_file(path, lang, references),
-            )
-        if results:
-            scores["experiments"][exp_name] = {"results": results}
-
-    for direction, _lang in DIRECTIONS:
-        exp_name = f"rule_retrieval_{direction}"
-        results = {}
-        for path in sorted(outputs_dir.glob(f"retrieval_{direction}_*.jsonl")):
-            condition = path.stem.removeprefix(f"retrieval_{direction}_")
-            maybe_add_result(
-                results,
-                expected,
-                exp_name,
-                method_name(condition, RETRIEVAL_METHOD_MAP),
-                score_retrieval_file(path),
-            )
-        if results:
-            scores["experiments"][exp_name] = {"results": results}
-
-    validate_expected(scores, expected)
-
-    scores_path = Path(args.scores_path)
-    scores_path.parent.mkdir(parents=True, exist_ok=True)
-    scores_path.write_text(json.dumps(scores, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(scores, ensure_ascii=False, indent=2))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--outputs-dir", default="outputs")
+    ap.add_argument("--scores-path", default="scoring/scores_test.json")
+    ap.add_argument("--write-failed", action="store_true", help="write the worst-value score file and exit")
+    args = ap.parse_args()
+    key = json.loads(ANSWERS.read_text(encoding="utf-8"))
+    scores = failed_scores(key) if args.write_failed else evaluate(Path(args.outputs_dir), key)
+    out = Path(args.scores_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    json.dump(scores["experiments"], sys.stdout, ensure_ascii=False, indent=1)
+    print()
 
 
 if __name__ == "__main__":

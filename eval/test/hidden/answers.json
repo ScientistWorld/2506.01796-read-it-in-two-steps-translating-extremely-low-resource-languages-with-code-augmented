@@ -1,0 +1,2285 @@
+{
+ "inventory": [
+  "rule-1020d91",
+  "rule-1045b84",
+  "rule-105af5a",
+  "rule-106163d",
+  "rule-1070725",
+  "rule-108cd35",
+  "rule-109b97",
+  "rule-11794",
+  "rule-11ffc2",
+  "rule-12aa44",
+  "rule-135a62",
+  "rule-1643c6",
+  "rule-171d1a",
+  "rule-19c213",
+  "rule-219b0d",
+  "rule-22cd19",
+  "rule-23c7ea",
+  "rule-246bf4",
+  "rule-26442b",
+  "rule-286e4d",
+  "rule-28ef2",
+  "rule-2995f4",
+  "rule-30bb10",
+  "rule-31cd57",
+  "rule-32b471",
+  "rule-33b87f",
+  "rule-3411dc",
+  "rule-36b099",
+  "rule-37c954",
+  "rule-39553d",
+  "rule-3f6fd",
+  "rule-40e429",
+  "rule-411f71",
+  "rule-423a6c",
+  "rule-43735a",
+  "rule-44de0c",
+  "rule-45d1c0",
+  "rule-479b9a",
+  "rule-487912",
+  "rule-4c5a3",
+  "rule-508dd7",
+  "rule-52ee4f",
+  "rule-538a08",
+  "rule-555234",
+  "rule-565a76",
+  "rule-578be9",
+  "rule-584a2b",
+  "rule-5877a",
+  "rule-59f5ec",
+  "rule-603074",
+  "rule-611ec0",
+  "rule-628329",
+  "rule-64053",
+  "rule-641594",
+  "rule-653b62",
+  "rule-664132",
+  "rule-68f249",
+  "rule-705ef3",
+  "rule-712605",
+  "rule-7267d7",
+  "rule-73a702",
+  "rule-74357f",
+  "rule-75227c",
+  "rule-781297",
+  "rule-794cd0",
+  "rule-8019fb",
+  "rule-81f371",
+  "rule-82114a",
+  "rule-8308a7",
+  "rule-84f479",
+  "rule-87877a",
+  "rule-88dc97",
+  "rule-89b861",
+  "rule-905928",
+  "rule-929412",
+  "rule-949e52",
+  "rule-954e4e",
+  "rule-964c21",
+  "rule-97f41c",
+  "rule-98d511",
+  "rule-99de08"
+ ],
+ "groups": {
+  "application_za2zh": {
+   "zr00e524386f30": {
+    "rule_id": "rule-37c954",
+    "za": "Doiq haiz neix hung bae di.",
+    "zh": "这双鞋子大了一点儿。"
+   },
+   "zr02a7519b84e6": {
+    "rule_id": "rule-26442b",
+    "za": "Ndaw reih ndaem doenghgo maz mbangj?",
+    "zh": "地里种些什么作物？"
+   },
+   "zr0400e50ca1b6": {
+    "rule_id": "rule-8019fb",
+    "za": "ndai ngeih",
+    "zh": "耘第二遍"
+   },
+   "zr049a639c9dc7": {
+    "rule_id": "rule-82114a",
+    "za": "cib it",
+    "zh": "十一"
+   },
+   "zr08510415c9df": {
+    "rule_id": "rule-794cd0",
+    "za": "fanh aen",
+    "zh": "一万个"
+   },
+   "zr0cb886b2f103": {
+    "rule_id": "rule-705ef3",
+    "za": "laeg li laegluemz",
+    "zh": "深不见底的"
+   },
+   "zr0cd6a56af2fa": {
+    "rule_id": "rule-7267d7",
+    "za": "haeu sing",
+    "zh": "有腥味"
+   },
+   "zr0d125076401e": {
+    "rule_id": "rule-555234",
+    "za": "gyoengq lwgnyez",
+    "zh": "孩子们"
+   },
+   "zr12324ceec947": {
+    "rule_id": "rule-89b861",
+    "za": "sam daeh sam daeh cuengq loengx ndeu",
+    "zh": "每三袋放在一个箱子里"
+   },
+   "zr13259a312675": {
+    "rule_id": "rule-641594",
+    "za": "raemj ri raemjrak",
+    "zh": "快点砍掉吧"
+   },
+   "zr158b4f934791": {
+    "rule_id": "rule-68f249",
+    "za": "nitnit bae",
+    "zh": "冷冷儿的"
+   },
+   "zr171e008cd1b8": {
+    "rule_id": "rule-479b9a",
+    "za": "Laeng gwn haeuxcaeuz, raeuz haengj bae byaijbyaij.",
+    "zh": "晚饭之后，我们喜欢去散步。"
+   },
+   "zr18b30808931e": {
+    "rule_id": "rule-653b62",
+    "za": "dajgai",
+    "zh": "买卖"
+   },
+   "zr1b32b354f88f": {
+    "rule_id": "rule-99de08",
+    "za": "raemj faex ndogndog",
+    "zh": "“笃笃”地砍着树"
+   },
+   "zr1f5088011365": {
+    "rule_id": "rule-781297",
+    "za": "aen daih sam",
+    "zh": "第三个"
+   },
+   "zr206c8991f788": {
+    "rule_id": "rule-949e52",
+    "za": "ci maz",
+    "zh": "什么车"
+   },
+   "zr2399be978339": {
+    "rule_id": "rule-105af5a",
+    "za": "gaeb duz",
+    "zh": "抓一只"
+   },
+   "zr2670bcd43b9e": {
+    "rule_id": "rule-52ee4f",
+    "za": "mbiengjdoeng",
+    "zh": "东边"
+   },
+   "zr27f91160b816": {
+    "rule_id": "rule-487912",
+    "za": "doxdub",
+    "zh": "打架"
+   },
+   "zr2a3399085929": {
+    "rule_id": "rule-23c7ea",
+    "za": "gij cawx",
+    "zh": "买的东西"
+   },
+   "zr2a3d072a8b20": {
+    "rule_id": "rule-73a702",
+    "za": "co ngeih",
+    "zh": "初二"
+   },
+   "zr2a71525fa650": {
+    "rule_id": "rule-1020d91",
+    "za": "rap ndaej rap raemx ndeu",
+    "zh": "挑了一担水"
+   },
+   "zr2a846cdc5271": {
+    "rule_id": "rule-423a6c",
+    "za": "yied daeuj yied naek",
+    "zh": "越来越重"
+   },
+   "zr2f884d57d358": {
+    "rule_id": "rule-30bb10",
+    "za": "doeg bae doeg ma",
+    "zh": "读来读去"
+   },
+   "zr31988044b948": {
+    "rule_id": "rule-59f5ec",
+    "za": "cawx mbouj cawx",
+    "zh": "买不买"
+   },
+   "zr39a03bb3c912": {
+    "rule_id": "rule-108cd35",
+    "za": "Dawz aendou gven ndei.",
+    "zh": "把门关好。"
+   },
+   "zr3f5a69fb04be": {
+    "rule_id": "rule-664132",
+    "za": "gwn aen dawz aen",
+    "zh": "吃了一个又一个"
+   },
+   "zr3fe199ba9866": {
+    "rule_id": "rule-39553d",
+    "za": "De daeuj nguh baenz buenq diemjcung.",
+    "zh": "他来晚了整整半个小时。"
+   },
+   "zr411862db4c55": {
+    "rule_id": "rule-12aa44",
+    "za": "sangyoegyoeg",
+    "zh": "高高的"
+   },
+   "zr444ef28ffa9f": {
+    "rule_id": "rule-75227c",
+    "za": "caet faen cih seiq",
+    "zh": "七分之四"
+   },
+   "zr463f8ec91772": {
+    "rule_id": "rule-905928",
+    "za": "bouxbyom",
+    "zh": "瘦人"
+   },
+   "zr47d999bd7927": {
+    "rule_id": "rule-8308a7",
+    "za": "boux ndeu",
+    "zh": "一个"
+   },
+   "zr4a41df3ca2d6": {
+    "rule_id": "rule-5877a",
+    "za": "haetneix",
+    "zh": "今天早上"
+   },
+   "zr4fb8f3c05cc0": {
+    "rule_id": "rule-628329",
+    "za": "Buetbuet guhmaz buet ne.",
+    "zh": "跑什么跑呢。"
+   },
+   "zr51dd821c7624": {
+    "rule_id": "rule-171d1a",
+    "za": "baihlaj",
+    "zh": "下边"
+   },
+   "zr535d9e7d6b4a": {
+    "rule_id": "rule-64053",
+    "za": "naengh yaep ndeu",
+    "zh": "坐一会儿"
+   },
+   "zr55756d3ede61": {
+    "rule_id": "rule-538a08",
+    "za": "Bitbit buengjbuengj cungj bwh caez lo.",
+    "zh": "笔和作业本都准备好了"
+   },
+   "zr55ac6249baca": {
+    "rule_id": "rule-12aa44",
+    "za": "hoengzfwgfwg",
+    "zh": "深红深红的"
+   },
+   "zr58fecb8bacb5": {
+    "rule_id": "rule-508dd7",
+    "za": "doxndei",
+    "zh": "和好"
+   },
+   "zr59aedb9c76c5": {
+    "rule_id": "rule-3411dc",
+    "za": "Yawj dwk ngah bae.",
+    "zh": "看着都让人嘴馋了。"
+   },
+   "zr59fef43650e4": {
+    "rule_id": "rule-171d1a",
+    "za": "baihdoeng",
+    "zh": "东边"
+   },
+   "zr5a0d6f4a5659": {
+    "rule_id": "rule-286e4d",
+    "za": "Diuz gai neix raez raixcaix bae.",
+    "zh": "这条街道长长的。"
+   },
+   "zr5abfdd0e5824": {
+    "rule_id": "rule-73a702",
+    "za": "daih ngeih",
+    "zh": "第二"
+   },
+   "zr5edce0eac4eb": {
+    "rule_id": "rule-11794",
+    "za": "gyoengq lwgnyez",
+    "zh": "孩子们"
+   },
+   "zr5ee6eb644782": {
+    "rule_id": "rule-7267d7",
+    "za": "rang bya",
+    "zh": "有腥味"
+   },
+   "zr609d3c768e9f": {
+    "rule_id": "rule-36b099",
+    "za": "saek gaen",
+    "zh": "一斤左右"
+   },
+   "zr63c21f931acb": {
+    "rule_id": "rule-30bb10",
+    "za": "yawj bae yawj ma",
+    "zh": "看来看去"
+   },
+   "zr65daf2540a82": {
+    "rule_id": "rule-135a62",
+    "za": "Dahnuengx daej dwk lwnh gou nyi.",
+    "zh": "妹妹哭着讲给我听。"
+   },
+   "zr67b45f9be73b": {
+    "rule_id": "rule-36b099",
+    "za": "saek gonj",
+    "zh": "个把支笔"
+   },
+   "zr6c0e6b5b1327": {
+    "rule_id": "rule-8308a7",
+    "za": "it boux",
+    "zh": "一个"
+   },
+   "zr6c87d0791615": {
+    "rule_id": "rule-219b0d",
+    "za": "Ndaek duzngaeuz de raez raixcaix.",
+    "zh": "他的影子好长好长。"
+   },
+   "zr6d56be0ea626": {
+    "rule_id": "rule-82114a",
+    "za": "it bak",
+    "zh": "一百"
+   },
+   "zr6f66a6a29071": {
+    "rule_id": "rule-28ef2",
+    "za": "bihaenx",
+    "zh": "那年"
+   },
+   "zr723fa44af920": {
+    "rule_id": "rule-578be9",
+    "za": "Bit mbouj gaeq.",
+    "zh": "鸡鸭都没有。"
+   },
+   "zr7493078b2572": {
+    "rule_id": "rule-88dc97",
+    "za": "roek nyied roek hauh",
+    "zh": "(阳历)六月六日"
+   },
+   "zr771eefff5772": {
+    "rule_id": "rule-82114a",
+    "za": "bak ndeu",
+    "zh": "一百"
+   },
+   "zr7a716d5383f2": {
+    "rule_id": "rule-22cd19",
+    "za": "Gij doxgaiq cuengq youq gwnz daiz.",
+    "zh": "放在桌子上的东西。"
+   },
+   "zr7d6c38b0e743": {
+    "rule_id": "rule-565a76",
+    "za": "mbouj boh mbouj meh",
+    "zh": "没有父母"
+   },
+   "zr82e7ee88a04f": {
+    "rule_id": "rule-64053",
+    "za": "Mwngz deq gou yaep ndeu.",
+    "zh": "你等我一会儿。"
+   },
+   "zr8406fea17ec5": {
+    "rule_id": "rule-74357f",
+    "za": "ndwen caet",
+    "zh": "七月份"
+   },
+   "zr869a96443134": {
+    "rule_id": "rule-5877a",
+    "za": "haetcog",
+    "zh": "明天早上"
+   },
+   "zr8799074e6310": {
+    "rule_id": "rule-929412",
+    "za": "fagsiuq",
+    "zh": "凿子"
+   },
+   "zr8baf48f1ff5a": {
+    "rule_id": "rule-3f6fd",
+    "za": "duzduz",
+    "zh": "每只"
+   },
+   "zr90afccc50687": {
+    "rule_id": "rule-108cd35",
+    "za": "Dawz bonjsaw neix sik bae.",
+    "zh": "把这本书撕了。"
+   },
+   "zr92e168d8b366": {
+    "rule_id": "rule-423a6c",
+    "za": "Raeuz yied byaij yied dep laeng de lo.",
+    "zh": "我们越走就越靠近他家了。"
+   },
+   "zr934e5dde74b1": {
+    "rule_id": "rule-584a2b",
+    "za": "Mbouj gvih cix loengx.",
+    "zh": "不是柜子就是箱子。"
+   },
+   "zr94a1cd2f7b78": {
+    "rule_id": "rule-964c21",
+    "za": "duz neix",
+    "zh": "这只"
+   },
+   "zr94ce015dfec4": {
+    "rule_id": "rule-712605",
+    "za": "vunzhung",
+    "zh": "大人"
+   },
+   "zr95a2a11c81c3": {
+    "rule_id": "rule-603074",
+    "za": "Raeuz naengh dwk gangj goj.",
+    "zh": "我们坐着说故事。"
+   },
+   "zra1c85076faa8": {
+    "rule_id": "rule-73a702",
+    "za": "co it",
+    "zh": "初一"
+   },
+   "zra1e7f8327873": {
+    "rule_id": "rule-3f6fd",
+    "za": "mbanjmbanj",
+    "zh": "每村"
+   },
+   "zra271d267ddce": {
+    "rule_id": "rule-87877a",
+    "za": "cej loeg",
+    "zh": "六姐"
+   },
+   "zra2ba0eca82b7": {
+    "rule_id": "rule-31cd57",
+    "za": "Raeuz baez gangjvah, de couh hawj raeuz ndwn hwnj daeuj.",
+    "zh": "我们一说话，他就让我们站起来。"
+   },
+   "zra5a1f86f0e26": {
+    "rule_id": "rule-87877a",
+    "za": "daeg loeg",
+    "zh": "六儿子"
+   },
+   "zra7db0625838d": {
+    "rule_id": "rule-246bf4",
+    "za": "gij sou",
+    "zh": "你们的东西"
+   },
+   "zrac66787a3ec0": {
+    "rule_id": "rule-40e429",
+    "za": "baenz gyaeujdot",
+    "zh": "头疼"
+   },
+   "zraef808321a10": {
+    "rule_id": "rule-44de0c",
+    "za": "Siujcangh boq dig ak gvaq gou.",
+    "zh": "小张吹笛子比我吹得更好。"
+   },
+   "zrb34771275389": {
+    "rule_id": "rule-4c5a3",
+    "za": "Raeuz haetneix miz dangz go ndeu.",
+    "zh": "我们今早有一堂课。"
+   },
+   "zrb47aa0826fd3": {
+    "rule_id": "rule-479b9a",
+    "za": "Laeng roengz dangz, raeuz yaek bae dwk lamzgiuz.",
+    "zh": "下课以后，我们要去打篮球。"
+   },
+   "zrb6e5fa40aea5": {
+    "rule_id": "rule-22cd19",
+    "za": "gij maeg",
+    "zh": "那些墨水"
+   },
+   "zrb6e8617da65a": {
+    "rule_id": "rule-5877a",
+    "za": "haetlwenz",
+    "zh": "昨天早上"
+   },
+   "zrb7d0cd08c0ae": {
+    "rule_id": "rule-411f71",
+    "za": "Mwngz naengh dwk.",
+    "zh": "你坐着。"
+   },
+   "zrba71349ac633": {
+    "rule_id": "rule-84f479",
+    "za": "it nyied it hauh",
+    "zh": "（阳历）一月一日"
+   },
+   "zrbaf270b7bcbf": {
+    "rule_id": "rule-68f249",
+    "za": "byangjbyangj bae",
+    "zh": "辣辣儿的"
+   },
+   "zrbd40dfb60c67": {
+    "rule_id": "rule-74357f",
+    "za": "daeg ngux",
+    "zh": "五儿子"
+   },
+   "zrbe54a8267b4a": {
+    "rule_id": "rule-1070725",
+    "za": "Aen ci de loemq boengz.",
+    "zh": "那辆车陷于泥潭。"
+   },
+   "zrbf6e3089bd21": {
+    "rule_id": "rule-8019fb",
+    "za": "rauq it",
+    "zh": "耙第一遍"
+   },
+   "zrc0175a149c68": {
+    "rule_id": "rule-5877a",
+    "za": "haetbonz",
+    "zh": "前天早上"
+   },
+   "zrc141816a2040": {
+    "rule_id": "rule-611ec0",
+    "za": "Gou yawj bonj saw neix gvaq.",
+    "zh": "我看过这本书。"
+   },
+   "zrc2772eaad5c9": {
+    "rule_id": "rule-40e429",
+    "za": "baenz mugrih",
+    "zh": "流鼻涕"
+   },
+   "zrc9f7c80eed73": {
+    "rule_id": "rule-12aa44",
+    "za": "ronghyabyab",
+    "zh": "亮闪闪的"
+   },
+   "zrcc73669ab1e3": {
+    "rule_id": "rule-5877a",
+    "za": "haetrawz",
+    "zh": "后天早上"
+   },
+   "zrcc8136f9b523": {
+    "rule_id": "rule-611ec0",
+    "za": "De bae daengz Bwzgingh gvaq.",
+    "zh": "他到过北京。"
+   },
+   "zrd500bd98bf73": {
+    "rule_id": "rule-487912",
+    "za": "doxdingqnyi",
+    "zh": "互相听见"
+   },
+   "zrd664be0b049b": {
+    "rule_id": "rule-32b471",
+    "za": "Gij mak neix mwngz cawx geijlai ngaenz gaen?",
+    "zh": "你买的水果多少钱一斤？"
+   },
+   "zrd6ba2268a56c": {
+    "rule_id": "rule-1045b84",
+    "za": "go hung",
+    "zh": "大的(那棵)"
+   },
+   "zrd8c446541477": {
+    "rule_id": "rule-81f371",
+    "za": "co it",
+    "zh": "初一"
+   },
+   "zrda7437c3dcba": {
+    "rule_id": "rule-98d511",
+    "za": "yied ngoenz yied ndei",
+    "zh": "一天比一天 (过得) 好"
+   },
+   "zrdcba2dfa0bb6": {
+    "rule_id": "rule-19c213",
+    "za": "De daeuj laeng gou guhcaemz gonq.",
+    "zh": "他先来我家玩。"
+   },
+   "zrdd7995aa2f99": {
+    "rule_id": "rule-33b87f",
+    "za": "sien aeu gijneix gonq",
+    "zh": "先要这些。"
+   },
+   "zrdeb14a0a1a6d": {
+    "rule_id": "rule-73a702",
+    "za": "daih it",
+    "zh": "第一"
+   },
+   "zre2d3287bade8": {
+    "rule_id": "rule-23c7ea",
+    "za": "gij gwn",
+    "zh": "吃的东西"
+   },
+   "zrea23bdc43af4": {
+    "rule_id": "rule-44de0c",
+    "za": "De ak gvaq gou.",
+    "zh": "他比我强。"
+   },
+   "zreafab5448b24": {
+    "rule_id": "rule-106163d",
+    "za": "Duzgaeq cak dwk byux .",
+    "zh": "鸡“扑”地挣扎了一下。"
+   },
+   "zrec225520f3b8": {
+    "rule_id": "rule-603074",
+    "za": "De riu dwk yawj gou.",
+    "zh": "她笑着看我。"
+   },
+   "zrf36be01dcaad": {
+    "rule_id": "rule-105af5a",
+    "za": "rag duz",
+    "zh": "拉一只"
+   },
+   "zrf3b4f83a54af": {
+    "rule_id": "rule-109b97",
+    "za": "Duz song liengx naek.",
+    "zh": "一只（有）二两重。"
+   },
+   "zrf616fd8a9660": {
+    "rule_id": "rule-954e4e",
+    "za": "Gag gou bae.",
+    "zh": "只有我去。"
+   },
+   "zrfbca33256b46": {
+    "rule_id": "rule-45d1c0",
+    "za": "ngoenz singhgiz roek naj",
+    "zh": "下个星期六"
+   },
+   "zrfc7ad482c8d3": {
+    "rule_id": "rule-603074",
+    "za": "haeuj liux ranz",
+    "zh": "睡了觉"
+   },
+   "zrfe6d4683516b": {
+    "rule_id": "rule-43735a",
+    "za": "Bae yihyen byaij aeu roxnaeuz naengh ci aeu?",
+    "zh": "去医院走着好还是坐车去好？"
+   },
+   "zrffca16327e19": {
+    "rule_id": "rule-954e4e",
+    "za": "Mwngz gag bae.",
+    "zh": "你自己去。"
+   }
+  },
+  "application_zh2za": {
+   "zr003cc36458e4": {
+    "rule_id": "rule-929412",
+    "za": "aensuj",
+    "zh": "锁头"
+   },
+   "zr045c69441545": {
+    "rule_id": "rule-22cd19",
+    "za": "gij neix",
+    "zh": "这些"
+   },
+   "zr0502cb70f151": {
+    "rule_id": "rule-2995f4",
+    "za": "Gonjbit mwngz youq gwnz daiz mbouj dwg ha?",
+    "zh": "你的笔在桌子上不是吗？"
+   },
+   "zr054ba51feb73": {
+    "rule_id": "rule-171d1a",
+    "za": "baihgwnz",
+    "zh": "上边"
+   },
+   "zr05bc482cfde6": {
+    "rule_id": "rule-3f6fd",
+    "za": "mbawmbaw",
+    "zh": "每张"
+   },
+   "zr070402e9876e": {
+    "rule_id": "rule-73a702",
+    "za": "daih sam",
+    "zh": "第三"
+   },
+   "zr08112e1833eb": {
+    "rule_id": "rule-32b471",
+    "za": "Mwngz gwn geijlai vanj donq?",
+    "zh": "你一餐吃几碗？"
+   },
+   "zr0976a7f79963": {
+    "rule_id": "rule-479b9a",
+    "za": "Gonq hwnj dangz doeg caemh ndaej.",
+    "zh": "上课之前也可以读。"
+   },
+   "zr0b7a709da411": {
+    "rule_id": "rule-603074",
+    "za": "Nin dwk yawj saw mbouj ndei.",
+    "zh": "躺着看书不好。"
+   },
+   "zr0b9d0f035a4e": {
+    "rule_id": "rule-3411dc",
+    "za": "Ngoenzneix fwn doek dwk roen myagmyadmyad.",
+    "zh": "今天下雨，以至道路很湿滑。"
+   },
+   "zr127916a3ec5e": {
+    "rule_id": "rule-5877a",
+    "za": "haemhbonz",
+    "zh": "前天晚上"
+   },
+   "zr130beac16fc6": {
+    "rule_id": "rule-31cd57",
+    "za": "Gou baez daengz ranz, couh daj denva hawj mwngz.",
+    "zh": "我一到家就给你打电话。"
+   },
+   "zr1685d067d79e": {
+    "rule_id": "rule-7267d7",
+    "za": "haeu mwt",
+    "zh": "有霉味"
+   },
+   "zr16c86626a28b": {
+    "rule_id": "rule-105af5a",
+    "za": "aeu aen",
+    "zh": "拿一个"
+   },
+   "zr1c1fcc48c047": {
+    "rule_id": "rule-37c954",
+    "za": "Diuz buh neix raez bae di.",
+    "zh": "这件衣服长了一点儿。"
+   },
+   "zr1ef761541e23": {
+    "rule_id": "rule-5877a",
+    "za": "haemhlwenz",
+    "zh": "昨天晚上"
+   },
+   "zr1f20e3be4a4d": {
+    "rule_id": "rule-75227c",
+    "za": "haj faenh cih ngeih",
+    "zh": "五分之二"
+   },
+   "zr230c461b3553": {
+    "rule_id": "rule-11794",
+    "za": "gyoengq vunz",
+    "zh": "人们"
+   },
+   "zr255e49bb8246": {
+    "rule_id": "rule-89b861",
+    "za": "baez bonj baez bonj daeh",
+    "zh": "一本一本地搬运"
+   },
+   "zr263ac8743afc": {
+    "rule_id": "rule-954e4e",
+    "za": "Gou gag guh.",
+    "zh": "我自己做。"
+   },
+   "zr279f8d46afca": {
+    "rule_id": "rule-578be9",
+    "za": "Reih mbouj naz.",
+    "zh": "没有田地。"
+   },
+   "zr282d21c85013": {
+    "rule_id": "rule-68f249",
+    "za": "ndatndat bae",
+    "zh": "烫烫儿的"
+   },
+   "zr2869523d391c": {
+    "rule_id": "rule-611ec0",
+    "za": "Gou bae daengq de gvaq.",
+    "zh": "我去嘱咐过他。"
+   },
+   "zr2879976ab9a3": {
+    "rule_id": "rule-59f5ec",
+    "za": "ninz mbouj ninz",
+    "zh": "睡不睡"
+   },
+   "zr28c700319349": {
+    "rule_id": "rule-5877a",
+    "za": "haemhneix",
+    "zh": "今天晚上"
+   },
+   "zr2c79492f6569": {
+    "rule_id": "rule-82114a",
+    "za": "ik ndeu",
+    "zh": "一亿"
+   },
+   "zr2d96351ce190": {
+    "rule_id": "rule-487912",
+    "za": "doxraen",
+    "zh": "相见"
+   },
+   "zr2dbca3420fb3": {
+    "rule_id": "rule-641594",
+    "za": "sik si siksak",
+    "zh": "快点撕掉吧"
+   },
+   "zr2e3da67b35d0": {
+    "rule_id": "rule-8019fb",
+    "za": "son it",
+    "zh": "教第一次"
+   },
+   "zr34d7b1b9bae2": {
+    "rule_id": "rule-40e429",
+    "za": "baenz nit",
+    "zh": "发冷"
+   },
+   "zr35e36d14da1c": {
+    "rule_id": "rule-8308a7",
+    "za": "it duz",
+    "zh": "一只"
+   },
+   "zr3600ea7125b3": {
+    "rule_id": "rule-52ee4f",
+    "za": "mbiengjswix",
+    "zh": "左边"
+   },
+   "zr3c7d5fce3beb": {
+    "rule_id": "rule-565a76",
+    "za": "mbouj fwngz mbouj ga",
+    "zh": "没有手脚"
+   },
+   "zr3ff8aa4f9236": {
+    "rule_id": "rule-74357f",
+    "za": "cej sam",
+    "zh": "三姐"
+   },
+   "zr41f33ea8f257": {
+    "rule_id": "rule-246bf4",
+    "za": "gij raeuz",
+    "zh": "我们的东西"
+   },
+   "zr43250ba01e2a": {
+    "rule_id": "rule-611ec0",
+    "za": "Dingq gienh saeh neix gvaq.",
+    "zh": "听说过这件事。"
+   },
+   "zr43c916ed0e0a": {
+    "rule_id": "rule-487912",
+    "za": "doxcam",
+    "zh": "互问"
+   },
+   "zr45c4f5798a72": {
+    "rule_id": "rule-44de0c",
+    "za": "Gij byaek ngoenzneix feihgwn gvaq gij ngoenzlwenz.",
+    "zh": "今天的饭菜比昨天的好吃。"
+   },
+   "zr49ec0938c31d": {
+    "rule_id": "rule-5877a",
+    "za": "haemhcog",
+    "zh": "明天晚上"
+   },
+   "zr4d360ca21c4b": {
+    "rule_id": "rule-52ee4f",
+    "za": "mbiengjlaj",
+    "zh": "下面"
+   },
+   "zr4d75c265109f": {
+    "rule_id": "rule-905928",
+    "za": "bouxgonq",
+    "zh": "前人"
+   },
+   "zr4e579d61cf82": {
+    "rule_id": "rule-98d511",
+    "za": "yied fag yied raeh",
+    "zh": "一把比一把锋利"
+   },
+   "zr5184723bf927": {
+    "rule_id": "rule-108cd35",
+    "za": "Dawz aenriep saeg seuq bae.",
+    "zh": "把蚊帐洗干净了。"
+   },
+   "zr526f7a23ea28": {
+    "rule_id": "rule-487912",
+    "za": "doxcieng",
+    "zh": "争抢"
+   },
+   "zr537083050057": {
+    "rule_id": "rule-555234",
+    "za": "gyoengq vunz",
+    "zh": "人们"
+   },
+   "zr556d1743d195": {
+    "rule_id": "rule-411f71",
+    "za": "De haengj ninz dwk yawj saw.",
+    "zh": "他喜欢躺着看书。"
+   },
+   "zr56debfde23dd": {
+    "rule_id": "rule-88dc97",
+    "za": "loeg nyied co loeg",
+    "zh": "(阴历)六月初六"
+   },
+   "zr5a92fa09592f": {
+    "rule_id": "rule-12aa44",
+    "za": "soemsetset",
+    "zh": "尖尖的"
+   },
+   "zr5d0bfa53b491": {
+    "rule_id": "rule-82114a",
+    "za": "it cien it",
+    "zh": "一千一"
+   },
+   "zr5df1e7f722d5": {
+    "rule_id": "rule-603074",
+    "za": "Ndwn dwk gangj geij coenz vah.",
+    "zh": "站着说几句话。"
+   },
+   "zr5eb628d26ba8": {
+    "rule_id": "rule-22cd19",
+    "za": "gij haenx",
+    "zh": "那些"
+   },
+   "zr5f1252a2e7f7": {
+    "rule_id": "rule-8308a7",
+    "za": "duz ndeu",
+    "zh": "一只"
+   },
+   "zr629fee13ed80": {
+    "rule_id": "rule-74357f",
+    "za": "daeg sam",
+    "zh": "三儿子"
+   },
+   "zr63b36b35792a": {
+    "rule_id": "rule-423a6c",
+    "za": "yied gangj yied vaiq",
+    "zh": "越说越快"
+   },
+   "zr64a66312ddae": {
+    "rule_id": "rule-89b861",
+    "za": "haj boux haj boux guhdoih bae",
+    "zh": "每五个相伴而去"
+   },
+   "zr653640ecd93b": {
+    "rule_id": "rule-64053",
+    "za": "Daengj gou yaep ndeu.",
+    "zh": "等我一会儿。"
+   },
+   "zr664ef7309ec2": {
+    "rule_id": "rule-794cd0",
+    "za": "ik gaiq",
+    "zh": "一亿块"
+   },
+   "zr6b8758c019f1": {
+    "rule_id": "rule-4c5a3",
+    "za": "De gwn vanj haeux ndeu.",
+    "zh": "他吃了一碗饭。"
+   },
+   "zr6ca570f05c94": {
+    "rule_id": "rule-538a08",
+    "za": "De seizneix byaekbyaek nohnoh cungj gwn ndaej.",
+    "zh": "他现在什么菜都能吃了。"
+   },
+   "zr6d5c895045bc": {
+    "rule_id": "rule-705ef3",
+    "za": "byom byi byombyat",
+    "zh": "骨瘦如柴的"
+   },
+   "zr70e6dcf662d2": {
+    "rule_id": "rule-7267d7",
+    "za": "gyuek lwed",
+    "zh": "有血污"
+   },
+   "zr72e9525e1247": {
+    "rule_id": "rule-97f41c",
+    "za": "duz maz",
+    "zh": "什么动物"
+   },
+   "zr73e53f6dc44a": {
+    "rule_id": "rule-40e429",
+    "za": "baenz baez",
+    "zh": "生疮"
+   },
+   "zr74c6d561d78e": {
+    "rule_id": "rule-949e52",
+    "za": "buh maz",
+    "zh": "什么衣服"
+   },
+   "zr7938a6cfe9cc": {
+    "rule_id": "rule-84f479",
+    "za": "ngeih nyied co ngeih",
+    "zh": "（农历）二月初二"
+   },
+   "zr7941c4453d6b": {
+    "rule_id": "rule-964c21",
+    "za": "duz gaeqlwg neix",
+    "zh": "这只小鸡"
+   },
+   "zr79710472a5ec": {
+    "rule_id": "rule-19c213",
+    "za": "Raeuz bae gwn haeux gonq.",
+    "zh": "我们先去吃饭。"
+   },
+   "zr7a02aa871e41": {
+    "rule_id": "rule-219b0d",
+    "za": "Ndaek ngauq rin ndeu.",
+    "zh": "好大的一块石头。"
+   },
+   "zr7a2e6cb6ad4c": {
+    "rule_id": "rule-81f371",
+    "za": "duz cib it",
+    "zh": "第十一只"
+   },
+   "zr7cb633bc0b0a": {
+    "rule_id": "rule-45d1c0",
+    "za": "aensinghgiz naj",
+    "zh": "下个星期"
+   },
+   "zr7d7055e37044": {
+    "rule_id": "rule-33b87f",
+    "za": "Gou sien aeu raemx ma saj gonq.",
+    "zh": "我先拿水来洒一洒。"
+   },
+   "zr9868ad96fb2b": {
+    "rule_id": "rule-8019fb",
+    "za": "cae ngeih",
+    "zh": "犁第二遍"
+   },
+   "zr9a91dc0bb05f": {
+    "rule_id": "rule-109b97",
+    "za": "Mbaw cih.",
+    "zh": "一张（纸）一字。"
+   },
+   "zr9d3c24bfc3fa": {
+    "rule_id": "rule-423a6c",
+    "za": "Aen hojceh hai yied daeuj yied vaiq.",
+    "zh": "火车开得越来越快。"
+   },
+   "zr9f4e5f17b654": {
+    "rule_id": "rule-905928",
+    "za": "bouxsang",
+    "zh": "高个的"
+   },
+   "zra10434ddde9f": {
+    "rule_id": "rule-1045b84",
+    "za": "boux sang",
+    "zh": "高个的(那人)"
+   },
+   "zrab097993137d": {
+    "rule_id": "rule-82114a",
+    "za": "it ik",
+    "zh": "一亿"
+   },
+   "zrabde444dfc9f": {
+    "rule_id": "rule-98d511",
+    "za": "yied duz yied vaiq",
+    "zh": "一只比一只(跑得) 快"
+   },
+   "zrac67d2fa302a": {
+    "rule_id": "rule-664132",
+    "za": "yawj bonj dawz bonj",
+    "zh": "看了一本又一本"
+   },
+   "zracc48d995814": {
+    "rule_id": "rule-12aa44",
+    "za": "daemqdetdet",
+    "zh": "矮矮的"
+   },
+   "zrace93339041d": {
+    "rule_id": "rule-30bb10",
+    "za": "byaij bae byaij ma",
+    "zh": "走来走去"
+   },
+   "zrae216a3453c0": {
+    "rule_id": "rule-1020d91",
+    "za": "gwn ndaej song vanj haeux",
+    "zh": "吃了两碗饭"
+   },
+   "zraee5a22e483d": {
+    "rule_id": "rule-40e429",
+    "za": "baenz bingh",
+    "zh": "生病"
+   },
+   "zrb36e34cd7478": {
+    "rule_id": "rule-135a62",
+    "za": "De youq gwnz daengq ninz dwk.",
+    "zh": "他在凳子上睡着。"
+   },
+   "zrb49de50381aa": {
+    "rule_id": "rule-781297",
+    "za": "ngoengz daih roek",
+    "zh": "第六天"
+   },
+   "zrb600f367df00": {
+    "rule_id": "rule-87877a",
+    "za": "cej ngux",
+    "zh": "五姐"
+   },
+   "zrb71af112cf61": {
+    "rule_id": "rule-1070725",
+    "za": "Go faexlwg neix dai ndit.",
+    "zh": "这棵小树是死于阳光太强。"
+   },
+   "zrbb751b1c227f": {
+    "rule_id": "rule-508dd7",
+    "za": "doxhaengj",
+    "zh": "爱慕"
+   },
+   "zrbde83c03894d": {
+    "rule_id": "rule-30bb10",
+    "za": "swiq bae swiq ma",
+    "zh": "洗来洗去"
+   },
+   "zrc279bd31026d": {
+    "rule_id": "rule-68f249",
+    "za": "byombyom bae",
+    "zh": "瘦瘦的"
+   },
+   "zrc3028e90a7ed": {
+    "rule_id": "rule-5877a",
+    "za": "haemhrawz",
+    "zh": "后天晚上"
+   },
+   "zrc3d21a2180b0": {
+    "rule_id": "rule-23c7ea",
+    "za": "gij daej",
+    "zh": "哭的样子"
+   },
+   "zrca0150a44ae0": {
+    "rule_id": "rule-105af5a",
+    "za": "gwn vanj",
+    "zh": "吃一碗"
+   },
+   "zrcb9380cbd0fa": {
+    "rule_id": "rule-11794",
+    "za": "gyoengq de",
+    "zh": "他们/她们/它们"
+   },
+   "zrccb6810b1a97": {
+    "rule_id": "rule-11ffc2",
+    "za": "byombyom bae",
+    "zh": "瘦瘦的"
+   },
+   "zrcd46b1bbfdcc": {
+    "rule_id": "rule-26442b",
+    "za": "Gwnz daiz miz saw maz mbangj?",
+    "zh": "桌子上有些什么书？"
+   },
+   "zrcdfdedbe3ce6": {
+    "rule_id": "rule-44de0c",
+    "za": "Gij hagseng bi daihngeih lai gvaq bi daih'it.",
+    "zh": "第二年的学生比第一年的多。"
+   },
+   "zrcee589e02069": {
+    "rule_id": "rule-11ffc2",
+    "za": "ndatndat bae",
+    "zh": "烫烫的"
+   },
+   "zrd4df2e873eea": {
+    "rule_id": "rule-603074",
+    "za": "Doeg liux song bienq cihmoq.",
+    "zh": "读了两遍生字。"
+   },
+   "zrdefd29e49206": {
+    "rule_id": "rule-43735a",
+    "za": "Byaij aeu ndaej lo.",
+    "zh": "走着去就行了。"
+   },
+   "zre13293e58181": {
+    "rule_id": "rule-135a62",
+    "za": "Gyoengqvunz youq gizhaenx baizdoih dwk.",
+    "zh": "人们在那里排着队。"
+   },
+   "zre3c2d1116476": {
+    "rule_id": "rule-712605",
+    "za": "haeuxbieg",
+    "zh": "白米"
+   },
+   "zre881e9c0e22d": {
+    "rule_id": "rule-99de08",
+    "za": "roeg mbin byuxbyux",
+    "zh": "鸟“扑扑”地飞着"
+   },
+   "zre8ab39faadcd": {
+    "rule_id": "rule-106163d",
+    "za": "Gofaex raek dwk hat.",
+    "zh": "树“哒” 地一声断了。"
+   },
+   "zrec93571974ab": {
+    "rule_id": "rule-905928",
+    "za": "bouxhek",
+    "zh": "客人"
+   },
+   "zredcd211ec5cb": {
+    "rule_id": "rule-108cd35",
+    "za": "Dawz diuz buh de daenj lo.",
+    "zh": "把那件衣服穿了。"
+   },
+   "zrf0c0e149c384": {
+    "rule_id": "rule-36b099",
+    "za": "saek bi",
+    "zh": "大概一年"
+   },
+   "zrf1f81deb066d": {
+    "rule_id": "rule-286e4d",
+    "za": "Go faex neix sang raixcaix bae.",
+    "zh": "这棵树高高的。"
+   },
+   "zrf87ab0e8b5aa": {
+    "rule_id": "rule-653b62",
+    "za": "dajcae",
+    "zh": "犁地"
+   },
+   "zrfb40fee5be1f": {
+    "rule_id": "rule-39553d",
+    "za": "Raeuz baenz aenban cungj bae laeng lauxsae guhcaemz lo.",
+    "zh": "我们全班都去老师家玩了。"
+   },
+   "zrfe8047e3485d": {
+    "rule_id": "rule-171d1a",
+    "za": "baihswix",
+    "zh": "左边"
+   },
+   "zrff920f297c47": {
+    "rule_id": "rule-73a702",
+    "za": "co sam",
+    "zh": "初三"
+   }
+  },
+  "retrieval_za2zh": {
+   "zr0021ec2be23a": {
+    "rule_id": "rule-8308a7",
+    "za": "it fag",
+    "zh": "一把"
+   },
+   "zr00895b94d23e": {
+    "rule_id": "rule-30bb10",
+    "za": "gangj bae gangj ma",
+    "zh": "说来说去"
+   },
+   "zr01125067c135": {
+    "rule_id": "rule-73a702",
+    "za": "daih haj",
+    "zh": "第五"
+   },
+   "zr01fa8952a561": {
+    "rule_id": "rule-44de0c",
+    "za": "De sang gvaq gou.",
+    "zh": "他比我高。"
+   },
+   "zr03ae27df9628": {
+    "rule_id": "rule-12aa44",
+    "za": "henjrwgrwg",
+    "zh": "黄澄澄的"
+   },
+   "zr04e70fecaa61": {
+    "rule_id": "rule-52ee4f",
+    "za": "mbiengjgwnz",
+    "zh": "上面"
+   },
+   "zr0e8e9897d177": {
+    "rule_id": "rule-1020d91",
+    "za": "bae ndaej song ngoenz",
+    "zh": "去了两天"
+   },
+   "zr120eaaf3e05f": {
+    "rule_id": "rule-538a08",
+    "za": "Ndaw ranz youzyouz mbouj miz, gyugyu mbouj miz.",
+    "zh": "家里什么油盐都没有"
+   },
+   "zr127e00280274": {
+    "rule_id": "rule-40e429",
+    "za": "baenz hozhep",
+    "zh": "喉咙哑"
+   },
+   "zr12889b503a6c": {
+    "rule_id": "rule-3411dc",
+    "za": "Haemhlwenz mbwn oem dwk ninz mbouj laep.",
+    "zh": "昨晚天气很闷热，以至睡不着。"
+   },
+   "zr166d637eba5b": {
+    "rule_id": "rule-929412",
+    "za": "fagcanj",
+    "zh": "铲子"
+   },
+   "zr1c049b752b41": {
+    "rule_id": "rule-8308a7",
+    "za": "fag ndeu",
+    "zh": "一把"
+   },
+   "zr1c59b3343f19": {
+    "rule_id": "rule-32b471",
+    "za": "Gij gaeqlwg neix geijlai ngaenz duz?",
+    "zh": "这些小鸡多少钱一只？"
+   },
+   "zr1d9eb3a00346": {
+    "rule_id": "rule-74357f",
+    "za": "ngoenz cibhaj",
+    "zh": "第十五天"
+   },
+   "zr2618a3f91929": {
+    "rule_id": "rule-565a76",
+    "za": "mbouj buh mbouj vaq",
+    "zh": "没有衣服"
+   },
+   "zr27c49dba8719": {
+    "rule_id": "rule-109b97",
+    "za": "Boux aen.",
+    "zh": "一人一个。"
+   },
+   "zr287c0ee36ad3": {
+    "rule_id": "rule-87877a",
+    "za": "daih roek cek",
+    "zh": "第六册"
+   },
+   "zr30289f12d635": {
+    "rule_id": "rule-68f249",
+    "za": "ronghrongh bae",
+    "zh": "亮亮儿的"
+   },
+   "zr31197af24e15": {
+    "rule_id": "rule-108cd35",
+    "za": "Dawz aenmauh duet bae.",
+    "zh": "把帽子脱掉。"
+   },
+   "zr381e3f73f2e1": {
+    "rule_id": "rule-479b9a",
+    "za": "Gonq ninz laep, gou haengj dingq go.",
+    "zh": "睡觉之前，我喜欢听歌。"
+   },
+   "zr38f8765d1743": {
+    "rule_id": "rule-45d1c0",
+    "za": "ndwennaj",
+    "zh": "下个月"
+   },
+   "zr3a24bd30614a": {
+    "rule_id": "rule-22cd19",
+    "za": "gij bit",
+    "zh": "这些笔"
+   },
+   "zr3f597a71397a": {
+    "rule_id": "rule-36b099",
+    "za": "saek song bingz raemxmaeg",
+    "zh": "一两瓶墨水"
+   },
+   "zr40744c2607c1": {
+    "rule_id": "rule-664132",
+    "za": "veh mbaw dawz mbaw",
+    "zh": "画了一张又一张"
+   },
+   "zr41860e97320a": {
+    "rule_id": "rule-12aa44",
+    "za": "byombyatbyat",
+    "zh": "瘦骨嶙峋的"
+   },
+   "zr41d9fb5e7e0f": {
+    "rule_id": "rule-641594",
+    "za": "coeb ci coebcag",
+    "zh": "快点烧掉吧"
+   },
+   "zr42bba7fde553": {
+    "rule_id": "rule-246bf4",
+    "za": "gij gou",
+    "zh": "我的东西"
+   },
+   "zr42d83cd87810": {
+    "rule_id": "rule-1643c6",
+    "za": "ndawndaw rogrog",
+    "zh": "里里外外"
+   },
+   "zr436945ba15c8": {
+    "rule_id": "rule-28ef2",
+    "za": "bineix",
+    "zh": "今年"
+   },
+   "zr441d7570c12e": {
+    "rule_id": "rule-39553d",
+    "za": "Geu buh neix gyaeu lai, gou couh cawx baenz geij diuz.",
+    "zh": "这件衣服很漂亮，我就买了好几件。"
+   },
+   "zr4ba870636c22": {
+    "rule_id": "rule-88dc97",
+    "za": "ngux nyied co ngux",
+    "zh": "(阴历)五月初五"
+   },
+   "zr4ef10f08c295": {
+    "rule_id": "rule-74357f",
+    "za": "ndwen ngux",
+    "zh": "五月份"
+   },
+   "zr4f7cd354e819": {
+    "rule_id": "rule-33b87f",
+    "za": "Mwngz sien bae gwn haeux gonq.",
+    "zh": "你先去吃饭。"
+   },
+   "zr51f87be4dc75": {
+    "rule_id": "rule-135a62",
+    "za": "Gaej boemz dwk sij saw.",
+    "zh": "别趴着写字。"
+   },
+   "zr53428bef8f9c": {
+    "rule_id": "rule-11ffc2",
+    "za": "ronghrongh bae",
+    "zh": "亮亮的"
+   },
+   "zr55dab9d8088a": {
+    "rule_id": "rule-7267d7",
+    "za": "haeu remj",
+    "zh": "有烧焦味"
+   },
+   "zr560c937ccff4": {
+    "rule_id": "rule-3f6fd",
+    "za": "bouxboux",
+    "zh": "每人"
+   },
+   "zr59d849585c45": {
+    "rule_id": "rule-82114a",
+    "za": "cien ndeu",
+    "zh": "一千"
+   },
+   "zr5b6508f5d55e": {
+    "rule_id": "rule-286e4d",
+    "za": "Vanj haeux neix rim dangqmaz bae.",
+    "zh": "这碗饭满满的。"
+   },
+   "zr61c2d94c2731": {
+    "rule_id": "rule-664132",
+    "za": "aeu gaiq dawz gaiq",
+    "zh": "拿了一个又一个"
+   },
+   "zr626014e08ea1": {
+    "rule_id": "rule-40e429",
+    "za": "baenz gyak",
+    "zh": "长癣"
+   },
+   "zr6589d3a69f7d": {
+    "rule_id": "rule-30bb10",
+    "za": "sij bae sij ma",
+    "zh": "写来写去"
+   },
+   "zr69623eecfc24": {
+    "rule_id": "rule-105af5a",
+    "za": "aemq boux",
+    "zh": "背一个"
+   },
+   "zr6c2b96ede403": {
+    "rule_id": "rule-964c21",
+    "za": "go haeux neix",
+    "zh": "这棵稻子"
+   },
+   "zr6c5a8c6f05bd": {
+    "rule_id": "rule-59f5ec",
+    "za": "heuh mbouj heuh",
+    "zh": "叫不叫"
+   },
+   "zr6d50a63b2494": {
+    "rule_id": "rule-171d1a",
+    "za": "baihsae",
+    "zh": "西边"
+   },
+   "zr7055192d1162": {
+    "rule_id": "rule-37c954",
+    "za": "Gou coengh de noix bae di.",
+    "zh": "我对他的帮助少了一点儿。"
+   },
+   "zr711750887522": {
+    "rule_id": "rule-578be9",
+    "za": "Byaek mbouj noh.",
+    "zh": "什么菜或肉都没有。"
+   },
+   "zr737b3647e269": {
+    "rule_id": "rule-31cd57",
+    "za": "Mwngz baez heuh, gou couh rox dwg mwngz lo.",
+    "zh": "你一叫，我就知道是你了。"
+   },
+   "zr74206af278a3": {
+    "rule_id": "rule-52ee4f",
+    "za": "mbiengjsae",
+    "zh": "西边"
+   },
+   "zr786847389658": {
+    "rule_id": "rule-2995f4",
+    "za": "De ngoenzlwenz cix daeuj lo mbouj dwg ha?",
+    "zh": "他昨天就来了不是吗？"
+   },
+   "zr7b7f0eb3f7d2": {
+    "rule_id": "rule-603074",
+    "za": "De ninz dwk yawj saw.",
+    "zh": "他躺着看书。"
+   },
+   "zr7cac47aa2eef": {
+    "rule_id": "rule-508dd7",
+    "za": "doxhaemz",
+    "zh": "怨恨"
+   },
+   "zr7d7f85f1180b": {
+    "rule_id": "rule-1045b84",
+    "za": "duz biz",
+    "zh": "肥的(那只)"
+   },
+   "zr84a3ff0df207": {
+    "rule_id": "rule-219b0d",
+    "za": "De laemh ndaej ndaek duz bya ndeu.",
+    "zh": "他摸着了一条大鱼。"
+   },
+   "zr853e707004f8": {
+    "rule_id": "rule-712605",
+    "za": "liengjndaem",
+    "zh": "黑伞"
+   },
+   "zr86a9c6be9985": {
+    "rule_id": "rule-26442b",
+    "za": "Mwngz yaek cawx maz mbangj?",
+    "zh": "你要买些什么？"
+   },
+   "zr89f7d897ac57": {
+    "rule_id": "rule-7267d7",
+    "za": "rang noh",
+    "zh": "有肉香味"
+   },
+   "zr8adfabc80036": {
+    "rule_id": "rule-73a702",
+    "za": "co ngux",
+    "zh": "初五"
+   },
+   "zr8efb60544992": {
+    "rule_id": "rule-423a6c",
+    "za": "yied buet yied vaiq",
+    "zh": "越跑越快"
+   },
+   "zr90e97f505613": {
+    "rule_id": "rule-99de08",
+    "za": "byajraez yiengj rumxrumx",
+    "zh": "雷声轰隆隆地响着"
+   },
+   "zr9541d903ebdb": {
+    "rule_id": "rule-82114a",
+    "za": "it cien",
+    "zh": "一千"
+   },
+   "zr95728bacf393": {
+    "rule_id": "rule-64053",
+    "za": "Danghnaeuz baeg lo, couh yiebaeg yaepndeu.",
+    "zh": "如果累了, 就歇一会儿。"
+   },
+   "zr971ca3e0ede9": {
+    "rule_id": "rule-628329",
+    "za": "Hemqhemq guhmaz hemq ne.",
+    "zh": "喊什么喊呢。"
+   },
+   "zr97f95f7611e3": {
+    "rule_id": "rule-171d1a",
+    "za": "baihbaek",
+    "zh": "北边"
+   },
+   "zr9b99723db525": {
+    "rule_id": "rule-81f371",
+    "za": "it ngeih duz",
+    "zh": "一两只"
+   },
+   "zr9c5d523522f3": {
+    "rule_id": "rule-44de0c",
+    "za": "Ngoenzneix hwngq gvaq ngoenzlwenz.",
+    "zh": "今天比昨天热。"
+   },
+   "zr9dbe0578691a": {
+    "rule_id": "rule-89b861",
+    "za": "baez gaemz baez gaemz bwnq",
+    "zh": "一口一口地喂"
+   },
+   "zra12abefbb25d": {
+    "rule_id": "rule-135a62",
+    "za": "Mwngz laep da dwk, gaej doengh.",
+    "zh": "你闭着眼睛，别动。"
+   },
+   "zra2caba9a1724": {
+    "rule_id": "rule-603074",
+    "za": "Gwn liux vanj haeuxcuk ndeu.",
+    "zh": "吃了一碗稀饭。"
+   },
+   "zra829d7eb8d15": {
+    "rule_id": "rule-84f479",
+    "za": "cieng nyied co it",
+    "zh": "（农历）正月初一"
+   },
+   "zra97583fed569": {
+    "rule_id": "rule-487912",
+    "za": "doxndaq",
+    "zh": "对骂"
+   },
+   "zrae54ae8e7bf5": {
+    "rule_id": "rule-611ec0",
+    "za": "Gou bae laeng de gvaq.",
+    "zh": "我去过他家。"
+   },
+   "zrb24a7641a6b1": {
+    "rule_id": "rule-423a6c",
+    "za": "Seizhah daengz lo, doengxngoenz yied daeuj yied raez.",
+    "zh": "夏天到了，白天越来越长了。"
+   },
+   "zrb58ebc803f60": {
+    "rule_id": "rule-12aa44",
+    "za": "citcemqcemq",
+    "zh": "淡淡的"
+   },
+   "zrb59def4a6aac": {
+    "rule_id": "rule-538a08",
+    "za": "Gou buhbuh mbouj miz saek diuz.",
+    "zh": "我一件衣服也没有。"
+   },
+   "zrb6047e579210": {
+    "rule_id": "rule-653b62",
+    "za": "dajdoq",
+    "zh": "做木工"
+   },
+   "zrbbfa225aeaa2": {
+    "rule_id": "rule-89b861",
+    "za": "roek aen boek aen guh cumh",
+    "zh": "每六个做一簇"
+   },
+   "zrbc1d8cf82863": {
+    "rule_id": "rule-43735a",
+    "za": "Gij saw neix daj aeu roxnaeuz sij aeu?",
+    "zh": "这些字用打字还是手写?"
+   },
+   "zrbc2d5769817e": {
+    "rule_id": "rule-641594",
+    "za": "doemq di doemqdak",
+    "zh": "赶快推倒吧"
+   },
+   "zrbd6206efc7fc": {
+    "rule_id": "rule-98d511",
+    "za": "yied boux yied gyaeu",
+    "zh": "一个比一个(长得) 漂亮"
+   },
+   "zrc028e15b7432": {
+    "rule_id": "rule-611ec0",
+    "za": "Gaxgonq duz vaiz neix doek roengz dat gvaq .",
+    "zh": "以前这头牛掉下过悬崖。"
+   },
+   "zrc1b1aa7661a4": {
+    "rule_id": "rule-954e4e",
+    "za": "De gag ninz haemhlwenz.",
+    "zh": "他昨晚自己睡的。"
+   },
+   "zrc2cd0a7dfaf7": {
+    "rule_id": "rule-705ef3",
+    "za": "haemz hi haemzhad",
+    "zh": "苦不堪言的"
+   },
+   "zrc33d8562e9dd": {
+    "rule_id": "rule-108cd35",
+    "za": "Dawz aen vanj de swiq bae.",
+    "zh": "把那个碗洗了。"
+   },
+   "zrc51b5b029d60": {
+    "rule_id": "rule-411f71",
+    "za": "Lauxsae ndwn dwk gangj naeuz.",
+    "zh": "老师站着说道。"
+   },
+   "zrcc1d1e58c137": {
+    "rule_id": "rule-487912",
+    "za": "doxnyinh",
+    "zh": "相认"
+   },
+   "zrcc387a55b9cc": {
+    "rule_id": "rule-23c7ea",
+    "za": "gij daenj",
+    "zh": "穿的衣服"
+   },
+   "zrce57ed1a99ba": {
+    "rule_id": "rule-555234",
+    "za": "gyoengq lauxsae",
+    "zh": "老师们"
+   },
+   "zrd08183a09fd1": {
+    "rule_id": "rule-97f41c",
+    "za": "fag bouxlawz",
+    "zh": "谁的工具"
+   },
+   "zrd1287100576b": {
+    "rule_id": "rule-8019fb",
+    "za": "rap it",
+    "zh": "挑第一担"
+   },
+   "zrd3bae4911d20": {
+    "rule_id": "rule-106163d",
+    "za": "Duzroeg mbin dwk byux.",
+    "zh": "鸟儿“扑”地一声飞了。"
+   },
+   "zrd49c09f32fed": {
+    "rule_id": "rule-19c213",
+    "za": "Gou bae gyausiz gonq.",
+    "zh": "我先去教室。"
+   },
+   "zrd52443cd370f": {
+    "rule_id": "rule-30bb10",
+    "za": "buet bae buet ma",
+    "zh": "跑来跑去"
+   },
+   "zrd59e0d1167f4": {
+    "rule_id": "rule-905928",
+    "za": "bouxlaeng",
+    "zh": "后人"
+   },
+   "zrdf99d59448d5": {
+    "rule_id": "rule-584a2b",
+    "za": "Mbouj bit cix gaeq.",
+    "zh": "（笼子里）不是鸡就是鸭。"
+   },
+   "zre037b18ec248": {
+    "rule_id": "rule-1045b84",
+    "za": "vanj rim",
+    "zh": "满的(那碗)"
+   },
+   "zre2ef1ca4cbe5": {
+    "rule_id": "rule-954e4e",
+    "za": "Gag de youq.",
+    "zh": "只有他在。"
+   },
+   "zre412f0169626": {
+    "rule_id": "rule-781297",
+    "za": "mbaw daih caet",
+    "zh": "第七张"
+   },
+   "zre52103ba3159": {
+    "rule_id": "rule-949e52",
+    "za": "byaek gizlawz",
+    "zh": "哪里的菜"
+   },
+   "zrf02b681a8d50": {
+    "rule_id": "rule-3f6fd",
+    "za": "vunzvunz",
+    "zh": "每人"
+   },
+   "zrf177653aa338": {
+    "rule_id": "rule-75227c",
+    "za": "cib faen cih sam",
+    "zh": "十分之三"
+   },
+   "zrf2f77f608ef8": {
+    "rule_id": "rule-603074",
+    "za": "ndaem liux naz",
+    "zh": "种了田"
+   },
+   "zrf58354ed62ac": {
+    "rule_id": "rule-1070725",
+    "za": "Duz ma neix ndoq gyak.",
+    "zh": "这只狗因癣而掉光了毛。"
+   },
+   "zrf699f5cf9c41": {
+    "rule_id": "rule-487912",
+    "za": "doxbaedauq",
+    "zh": "互相来往"
+   },
+   "zrfba410805f5e": {
+    "rule_id": "rule-794cd0",
+    "za": "bak go",
+    "zh": "一百棵"
+   },
+   "zrfebae2ebc164": {
+    "rule_id": "rule-653b62",
+    "za": "dajcawj",
+    "zh": "烹饪"
+   }
+  },
+  "retrieval_zh2za": {
+   "zr001cd40056bf": {
+    "rule_id": "rule-33b87f",
+    "za": "Gou sien ninz yaepndeu gonq.",
+    "zh": "我先睡一会儿。"
+   },
+   "zr0089ae283362": {
+    "rule_id": "rule-3411dc",
+    "za": "Raeuz ndwn dwk ga maz lo.",
+    "zh": "我们站得腿都发麻了。"
+   },
+   "zr072fd926b63e": {
+    "rule_id": "rule-712605",
+    "za": "najna",
+    "zh": "厚脸皮"
+   },
+   "zr08b563b54a3d": {
+    "rule_id": "rule-23c7ea",
+    "za": "gij yungh",
+    "zh": "用的东西"
+   },
+   "zr0b85aa21272c": {
+    "rule_id": "rule-19c213",
+    "za": "Daengj gou aeu vanj aeu dawh gonq.",
+    "zh": "”等我先拿好碗和筷子。"
+   },
+   "zr0da4891773db": {
+    "rule_id": "rule-37c954",
+    "za": "Fungh ranz neix gaeb bae di.",
+    "zh": "这个房间窄了一点儿。"
+   },
+   "zr100fe6bc9444": {
+    "rule_id": "rule-89b861",
+    "za": "song diuz song diuz doxcug",
+    "zh": "每两条捆在一起。"
+   },
+   "zr10686239d1c3": {
+    "rule_id": "rule-603074",
+    "za": "gwn liux haeux",
+    "zh": "吃了饭"
+   },
+   "zr11960c70e93e": {
+    "rule_id": "rule-84f479",
+    "za": "haj nyied cib it hauh",
+    "zh": "（阳历）五月十一日"
+   },
+   "zr1256afc946a5": {
+    "rule_id": "rule-1643c6",
+    "za": "gwnzgwnz lajlaj",
+    "zh": "上上下下"
+   },
+   "zr142923f01edb": {
+    "rule_id": "rule-75227c",
+    "za": "sam faen cih it",
+    "zh": "三分之一"
+   },
+   "zr143437b136d5": {
+    "rule_id": "rule-81f371",
+    "za": "boux daih it",
+    "zh": "第一个"
+   },
+   "zr1602e7d59b7c": {
+    "rule_id": "rule-1020d91",
+    "za": "guh ndaej song aen daenq",
+    "zh": "做了两个凳子"
+   },
+   "zr17fa03611341": {
+    "rule_id": "rule-4c5a3",
+    "za": "Gou cawx bonj saw ndeu.",
+    "zh": "我买了一本书。"
+   },
+   "zr18c54a3718f8": {
+    "rule_id": "rule-11794",
+    "za": "gyoengq doengzhag",
+    "zh": "同学们"
+   },
+   "zr1a7c003d3baa": {
+    "rule_id": "rule-171d1a",
+    "za": "baihnamz",
+    "zh": "南边"
+   },
+   "zr221d61ee69e0": {
+    "rule_id": "rule-664132",
+    "za": "caij go dawz go",
+    "zh": "踩了一棵又一棵"
+   },
+   "zr269c0e924382": {
+    "rule_id": "rule-5877a",
+    "za": "ngoenzbonz",
+    "zh": "前天"
+   },
+   "zr26cc9c859cc6": {
+    "rule_id": "rule-7267d7",
+    "za": "rang youz",
+    "zh": "有油香味"
+   },
+   "zr2c1f3408c749": {
+    "rule_id": "rule-653b62",
+    "za": "dajrap",
+    "zh": "挑担"
+   },
+   "zr2ea170a3cdfd": {
+    "rule_id": "rule-43735a",
+    "za": "Mwngz naengh aeu roxnaeuz ndwn aeu?",
+    "zh": "你想坐着还是站着?"
+   },
+   "zr2ed3c2d4e4a5": {
+    "rule_id": "rule-949e52",
+    "za": "vunz gizlawz",
+    "zh": "哪里人"
+   },
+   "zr2f6e5617f907": {
+    "rule_id": "rule-1070725",
+    "za": "Duz gaeqlwg neix dai nyungz.",
+    "zh": "这只小鸡死于被蚊子叮咬。"
+   },
+   "zr336115ed982c": {
+    "rule_id": "rule-40e429",
+    "za": "baenz dungxin",
+    "zh": "肚子疼"
+   },
+   "zr362d7f3c1dc1": {
+    "rule_id": "rule-578be9",
+    "za": "Vaiz mbouj cwz.",
+    "zh": "水牛黄牛都没有。"
+   },
+   "zr37e820b9edfb": {
+    "rule_id": "rule-538a08",
+    "za": "Hwnj caengz gwnzgwnz bae.",
+    "zh": "上到最高的一层。"
+   },
+   "zr3953e5b7305b": {
+    "rule_id": "rule-32b471",
+    "za": "Gij saw neix geijlai ngaenz bonj?",
+    "zh": "这些书多少钱一本？"
+   },
+   "zr3a4c83ec6299": {
+    "rule_id": "rule-781297",
+    "za": "rap daih it",
+    "zh": "第一担"
+   },
+   "zr3aaf0d04d9b7": {
+    "rule_id": "rule-82114a",
+    "za": "it bak it",
+    "zh": "一百一"
+   },
+   "zr3baa87d5ab78": {
+    "rule_id": "rule-5877a",
+    "za": "ngoenzcog",
+    "zh": "明天"
+   },
+   "zr3c12d7ccbad2": {
+    "rule_id": "rule-555234",
+    "za": "gyoengq doengzhag",
+    "zh": "同学们"
+   },
+   "zr3e1df4f04c54": {
+    "rule_id": "rule-8019fb",
+    "za": "gangj ngeih",
+    "zh": "讲第二遍"
+   },
+   "zr43b7fc290a4b": {
+    "rule_id": "rule-22cd19",
+    "za": "Bouxlawz aeu gij saw gou bae lo?",
+    "zh": "是谁拿走了我的书？"
+   },
+   "zr45ee11245c37": {
+    "rule_id": "rule-28ef2",
+    "za": "ngoenzneix",
+    "zh": "今天"
+   },
+   "zr461f246d6aa0": {
+    "rule_id": "rule-26442b",
+    "za": "Ndaw ranz daeuj bouxlawz mbangj?",
+    "zh": "家里来些什么人？"
+   },
+   "zr4c00977174d4": {
+    "rule_id": "rule-1045b84",
+    "za": "fag raeh",
+    "zh": "锋利的(那把)"
+   },
+   "zr5322c757bfb9": {
+    "rule_id": "rule-98d511",
+    "za": "yied go yied sang",
+    "zh": "一棵比一棵(长得) 高"
+   },
+   "zr53278127ea1b": {
+    "rule_id": "rule-40e429",
+    "za": "baenz ganjmau",
+    "zh": "感冒"
+   },
+   "zr55802f0c21ad": {
+    "rule_id": "rule-653b62",
+    "za": "dajndaem",
+    "zh": "种植"
+   },
+   "zr5639b63ad5c9": {
+    "rule_id": "rule-5877a",
+    "za": "ngoenzneix",
+    "zh": "今天"
+   },
+   "zr5b18a68a87f3": {
+    "rule_id": "rule-508dd7",
+    "za": "doxgyaez",
+    "zh": "相爱"
+   },
+   "zr5c915d18d5e5": {
+    "rule_id": "rule-12aa44",
+    "za": "biegbedbed",
+    "zh": "白白的"
+   },
+   "zr5cd039161aab": {
+    "rule_id": "rule-105af5a",
+    "za": "rap rap",
+    "zh": "挑一担"
+   },
+   "zr5ea552d0cd3c": {
+    "rule_id": "rule-8308a7",
+    "za": "go ndeu",
+    "zh": "一棵"
+   },
+   "zr63135b09c7b7": {
+    "rule_id": "rule-628329",
+    "za": "Daejdaej guhmaz daej ne.",
+    "zh": "哭什么哭呢。"
+   },
+   "zr63dd6d9198be": {
+    "rule_id": "rule-30bb10",
+    "za": "hemq bae hemq ma",
+    "zh": "喊来喊去"
+   },
+   "zr657db6d1caec": {
+    "rule_id": "rule-487912",
+    "za": "doxroeb",
+    "zh": "相遇"
+   },
+   "zr6a614161400e": {
+    "rule_id": "rule-171d1a",
+    "za": "baihgvaz",
+    "zh": "右边"
+   },
+   "zr6b18b95f6bb6": {
+    "rule_id": "rule-1045b84",
+    "za": "aen diemz",
+    "zh": "甜的(那个)"
+   },
+   "zr6b630f850d22": {
+    "rule_id": "rule-964c21",
+    "za": "boux haenx",
+    "zh": "那个(人)"
+   },
+   "zr6c229f84e623": {
+    "rule_id": "rule-479b9a",
+    "za": "Gonq yenjcuz raeuz yaek cangndang saekyaep.",
+    "zh": "演出之前，我们要打扮一下。"
+   },
+   "zr7768a5160cc3": {
+    "rule_id": "rule-36b099",
+    "za": "saek boux",
+    "zh": "个把人"
+   },
+   "zr783d9bfea757": {
+    "rule_id": "rule-52ee4f",
+    "za": "mbiengjgvaz",
+    "zh": "右边"
+   },
+   "zr78e89c0674a8": {
+    "rule_id": "rule-641594",
+    "za": "gwn gi gwngak",
+    "zh": "快点吃掉吧"
+   },
+   "zr7a8c6207fa9e": {
+    "rule_id": "rule-487912",
+    "za": "doxdaj",
+    "zh": "互相打架"
+   },
+   "zr7ad22a685a07": {
+    "rule_id": "rule-538a08",
+    "za": "Rumzrumz fwnfwn gou cungj bae.",
+    "zh": "无论风雨我都去。"
+   },
+   "zr7b63454023b9": {
+    "rule_id": "rule-905928",
+    "za": "bouxbiz",
+    "zh": "胖人"
+   },
+   "zr7db9fddb71a5": {
+    "rule_id": "rule-5877a",
+    "za": "ngoenzlwenz",
+    "zh": "昨天"
+   },
+   "zr82d9cd489fd0": {
+    "rule_id": "rule-39553d",
+    "za": "De youq laeng gou youq baenz geij ndwen lo.",
+    "zh": "他在我家住了好几个月了。"
+   },
+   "zr83a01ec2d639": {
+    "rule_id": "rule-411f71",
+    "za": "De gyaeuj dot dwk.",
+    "zh": "他头疼着呢。"
+   },
+   "zr842c69245d40": {
+    "rule_id": "rule-33b87f",
+    "za": "Hawj de sien gangj gonq.",
+    "zh": "让她先讲一讲。"
+   },
+   "zr87c1ab0db50b": {
+    "rule_id": "rule-565a76",
+    "za": "mbouj loz mbouj gyoi",
+    "zh": "没有箩筐和泥箕"
+   },
+   "zr9080bfb30d80": {
+    "rule_id": "rule-30bb10",
+    "za": "fonj bae fonj ma",
+    "zh": "翻来覆去"
+   },
+   "zr90f8dfe8b2ff": {
+    "rule_id": "rule-82114a",
+    "za": "fanh ndeu",
+    "zh": "一万"
+   },
+   "zr92b7ce40f960": {
+    "rule_id": "rule-7267d7",
+    "za": "gyuek maeg",
+    "zh": "有墨污"
+   },
+   "zr93282b00060d": {
+    "rule_id": "rule-705ef3",
+    "za": "ndaem di ndaemndat",
+    "zh": "黑乎乎的"
+   },
+   "zr93d37182f6d8": {
+    "rule_id": "rule-954e4e",
+    "za": "Gag mwngz mbouj daeuj.",
+    "zh": "只有你没来。"
+   },
+   "zr981f0dd3f717": {
+    "rule_id": "rule-11794",
+    "za": "gyoengq gou",
+    "zh": "我们"
+   },
+   "zr9b08dacefe8c": {
+    "rule_id": "rule-106163d",
+    "za": "De hup aendou dwk gumx.",
+    "zh": "他“乓” 地一声关上门。"
+   },
+   "zr9c149daa548e": {
+    "rule_id": "rule-87877a",
+    "za": "au ngux",
+    "zh": "六叔"
+   },
+   "zr9df1c8ae2518": {
+    "rule_id": "rule-89b861",
+    "za": "baez go baez go ciemz",
+    "zh": "一棵一棵地拔掉"
+   },
+   "zr9e9a953d3ef1": {
+    "rule_id": "rule-59f5ec",
+    "za": "bae mbouj bae",
+    "zh": "去不去"
+   },
+   "zra163ed5c3bcd": {
+    "rule_id": "rule-73a702",
+    "za": "daih seiq",
+    "zh": "第四"
+   },
+   "zra36620b3cddf": {
+    "rule_id": "rule-286e4d",
+    "za": "Duz vaiz neix hung dangqmaz bae.",
+    "zh": "这头牛高高大大的。"
+   },
+   "zra38f1053e83f": {
+    "rule_id": "rule-3f6fd",
+    "za": "vanjvanj",
+    "zh": "每碗"
+   },
+   "zra5a3ee513c7e": {
+    "rule_id": "rule-487912",
+    "za": "doxbang",
+    "zh": "互助"
+   },
+   "zra658c1e82c6e": {
+    "rule_id": "rule-794cd0",
+    "za": "cien boux",
+    "zh": "一千个人"
+   },
+   "zra977bad78db1": {
+    "rule_id": "rule-219b0d",
+    "za": "Ndaek duz vaiz ndeu.",
+    "zh": "好壮的一头牛。"
+   },
+   "zraae55e6ad075": {
+    "rule_id": "rule-108cd35",
+    "za": "Dawz bat raemx de bok bae.",
+    "zh": "把那盆水倒了。"
+   },
+   "zrabe1dbc3431f": {
+    "rule_id": "rule-611ec0",
+    "za": "Gou son sawcuengh de gvaq.",
+    "zh": "我教过他壮文。"
+   },
+   "zrb34530fc83b5": {
+    "rule_id": "rule-423a6c",
+    "za": "yied hai yied gvangq",
+    "zh": "越开越宽"
+   },
+   "zrb3bb1b5d9b2e": {
+    "rule_id": "rule-964c21",
+    "za": "fag cax haenx",
+    "zh": "那把刀子"
+   },
+   "zrb458ab7c9dd1": {
+    "rule_id": "rule-74357f",
+    "za": "dah seiq",
+    "zh": "四女儿"
+   },
+   "zrb60d3bd264e2": {
+    "rule_id": "rule-12aa44",
+    "za": "ndaemndatndat",
+    "zh": "⿊漆漆的"
+   },
+   "zrb60df4e8ff86": {
+    "rule_id": "rule-584a2b",
+    "za": "Mbouj boh cix meh.",
+    "zh": "（家里）不是父亲就是母亲。"
+   },
+   "zrb7c7bd8b266f": {
+    "rule_id": "rule-64053",
+    "za": "Gou yawj bonj saw neix yaep ndeu.",
+    "zh": "我看一会儿这本书。"
+   },
+   "zrb9877e719c63": {
+    "rule_id": "rule-135a62",
+    "za": "Raeuz naengh dwk caj mwngz.",
+    "zh": "我们坐着等候你。"
+   },
+   "zrbc3b95e05735": {
+    "rule_id": "rule-2995f4",
+    "za": "Mwngz haemhlwenz daeuj laeng gou gwn laeuj mbouj dwg ha?",
+    "zh": "你昨晚来我家喝酒了不是吗？"
+   },
+   "zrc07aa453b7d7": {
+    "rule_id": "rule-3f6fd",
+    "za": "ranzranz",
+    "zh": "每家"
+   },
+   "zrc178ec574d96": {
+    "rule_id": "rule-246bf4",
+    "za": "gij mwngz",
+    "zh": "你的东西"
+   },
+   "zrc181ecea04b5": {
+    "rule_id": "rule-109b97",
+    "za": "Gumz go.",
+    "zh": "一坑一棵。"
+   },
+   "zrcc47ee7da40e": {
+    "rule_id": "rule-44de0c",
+    "za": "Fungh neix hung gvaq fungh haenx.",
+    "zh": "这间比那间大。"
+   },
+   "zrcf30a8bdbd1b": {
+    "rule_id": "rule-43735a",
+    "za": "Gij haeux neix cawj aeu roxnaeuz naengj aeu?",
+    "zh": "这大米是煮着好还是蒸着好？"
+   },
+   "zrcf92f3f1ba06": {
+    "rule_id": "rule-87877a",
+    "za": "daih haj duz",
+    "zh": "第五只"
+   },
+   "zrd45294a6f93c": {
+    "rule_id": "rule-23c7ea",
+    "za": "gij gai",
+    "zh": "卖的东西"
+   },
+   "zrd4c76e5a9ab6": {
+    "rule_id": "rule-68f249",
+    "za": "heuheu bae",
+    "zh": "绿绿儿的"
+   },
+   "zrd72dddb58eb0": {
+    "rule_id": "rule-88dc97",
+    "za": "haj nyied haj hauh",
+    "zh": "(阳历)五月五日"
+   },
+   "zrdb5ff1e241e0": {
+    "rule_id": "rule-5877a",
+    "za": "ngoenzrawz",
+    "zh": "后天"
+   },
+   "zrdf2a47168770": {
+    "rule_id": "rule-11ffc2",
+    "za": "heuheu bae",
+    "zh": "绿绿的"
+   },
+   "zre0c4a7024688": {
+    "rule_id": "rule-82114a",
+    "za": "it fanh",
+    "zh": "一万"
+   },
+   "zre881bb3d60d2": {
+    "rule_id": "rule-31cd57",
+    "za": "De baez haeuj gyausiz, gyoengq doengzhag couh riu lo.",
+    "zh": "他一进教室，同学们就笑了。"
+   },
+   "zre983729e66dc": {
+    "rule_id": "rule-603074",
+    "za": "hwnj liux ci",
+    "zh": "上了车"
+   },
+   "zrf34b71d33b83": {
+    "rule_id": "rule-45d1c0",
+    "za": "binaj",
+    "zh": "明年"
+   },
+   "zrf69d04179ee1": {
+    "rule_id": "rule-12aa44",
+    "za": "heuswdswd",
+    "zh": "绿油油的"
+   },
+   "zrf8f73c5ef7b1": {
+    "rule_id": "rule-712605",
+    "za": "byoem henj",
+    "zh": "黄头发"
+   },
+   "zrfc9aa2d55b64": {
+    "rule_id": "rule-97f41c",
+    "za": "go maz",
+    "zh": "什么植物"
+   },
+   "zrfcd8e6258176": {
+    "rule_id": "rule-74357f",
+    "za": "dah ngeih",
+    "zh": "二女儿"
+   }
+  }
+ }
+}

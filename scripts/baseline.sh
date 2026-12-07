@@ -1,57 +1,35 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh no_rule
-#   bash scripts/baseline.sh bm25
-
-set -e
-
+# Run the paper's baselines.
+#   bash scripts/baseline.sh llm    # no-rule / textual-rule application, textual-rule retrieval,
+#                                   # text->text, whole-book and no-rule end-to-end (Qwen2.5-7B)
+#   bash scripts/baseline.sh bm25   # BM25 top-1 / top-5 retrieval (CPU)
+set -euo pipefail
 cd /home/user
-
-BASELINE_NAME="${1:-no_rule}"
-MODEL_PATH="${MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-1.5B-Instruct}"
-LIMIT="${LIMIT:-0}"
+WHICH="${1:-bm25}"
+MODEL_PATH="${MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-7B-Instruct}"
 OUTPUTS_DIR="${OUTPUTS_DIR:-outputs}"
-
 mkdir -p "$OUTPUTS_DIR"
-
-case "$BASELINE_NAME" in
-  no_rule)
-    for direction in za2zh zh2za; do
-      python method/run_application.py \
-        --model-path "$MODEL_PATH" \
-        --direction "$direction" \
-        --condition no_rule \
-        --num-parallel-sent 0 \
-        --limit "$LIMIT" \
-        --output-path "$OUTPUTS_DIR/${direction}_no_rule.jsonl"
+case "$WHICH" in
+  llm)
+    TASKS=()
+    for d in za2zh zh2za; do
+      TASKS+=(--task "application:$d:text_rule:gold_text_rule"
+              --task "application:$d:no_rule:no_rule"
+              --task "retrieval:$d:text:rule_by_rule_text"
+              --task "pipeline:$d:retrieved_text_rule:rule_by_rule_text_to_text_rule:rule_by_rule_text"
+              --task "pipeline:$d:all_text_rules:no_retrieval_text_rule"
+              --task "pipeline:$d:no_rule:no_rule")
     done
+    python method/run_method.py --model-path "$MODEL_PATH" --out-dir "$OUTPUTS_DIR" --skip-existing "${TASKS[@]}"
     ;;
   bm25)
-    for direction in za2zh zh2za; do
-      for top_k in 1 5; do
-        python baseline/run_bm25_retrieval.py \
-          --direction "$direction" \
-          --top-k "$top_k" \
-          --limit "$LIMIT" \
-          --output-path "$OUTPUTS_DIR/retrieval_${direction}_bm25_top${top_k}.jsonl"
+    for d in za2zh zh2za; do
+      for k in 1 5; do
+        python baseline/run_bm25_retrieval.py --direction "$d" --top-k "$k" \
+          --output-path "$OUTPUTS_DIR/retrieval_${d}_bm25_top${k}.jsonl"
       done
     done
     ;;
-  *)
-    echo "Unknown baseline: $BASELINE_NAME" >&2
-    exit 2
-    ;;
+  *) echo "usage: baseline.sh llm|bm25" >&2; exit 2 ;;
 esac
-
-bash scripts/evaluate.sh "$OUTPUTS_DIR"
+bash scripts/evaluate_train.sh "$OUTPUTS_DIR"

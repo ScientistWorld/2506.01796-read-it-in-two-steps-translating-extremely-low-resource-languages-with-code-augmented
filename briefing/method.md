@@ -6,36 +6,42 @@ The paper decomposes grammar-book translation into two stages:
 2. Apply the selected rule or rules in an LLM prompt to generate the
    translation.
 
-## Key Contribution
+## Key contribution
 
-The key contribution is representing grammar rules as code-like Python
-pseudocode. Each code rule contains a short description and a function body that
-spells out the procedural steps for applying the rule during translation.
+Grammar rules are represented as code-like Python pseudocode. Each code rule
+holds the rule text and a function body that spells out the procedural steps
+(one version for checking whether a rule applies, one for applying it).
 
 ## Approach
 
-For rule retrieval, the paper compares full-book prompting with a
-RULE-BY-RULE strategy. The latter asks the model to judge each candidate rule's
-relevance to a test sentence independently, reducing the context length and
-turning retrieval into repeated binary decisions.
+**Retrieval (RULE-BY-RULE).** For each candidate rule, the model receives one
+rule (textual, or textual plus the retrieval-version code) and one sentence with
+its lexicon, and answers yes/no. The selected set is every rule answered "yes".
+The baseline FULL-BOOK prompt and BM25 over rule texts are the paper's
+comparisons; the gym runs BM25 top-1/top-5.
 
-For rule application, the model receives the test sentence, a bilingual
-lexicon, optional parallel examples, and either no grammar rule, a textual
-grammar rule, or a code-format grammar rule. It then greedily decodes the
-translation. The proposed best-practice pipeline converts grammar entries to
-code, performs rule-by-rule retrieval over the code entries, and applies the
-retrieved code rules during translation.
+**Application.** The model receives the sentence, its lexicon and either no
+rule, the textual rule, or the code rule, and greedily decodes the translation
+(zero-shot: the paper's Gold Textual/Code Rule rows).
 
-This workspace uses the authors' released ZHUANGRULES repository under
-`method/ZhuangRules` and wraps its prompt builders in
-`method/run_application.py` and `method/run_retrieval.py` for local model
-inference. `scripts/pipeline.sh` runs the end-to-end setting by applying the
-rules selected in retrieval output files.
+**End to end.** The rules selected by retrieval are put into the translation
+prompt (textual rules after textual retrieval, code rules after code
+retrieval). Baselines: the whole textual book in the prompt (no retrieval) and
+no rule.
 
-## Main Claims
+## Implementation in this workspace
 
-The primary claim is that code-format grammar rules improve translation quality
-when the relevant rule is supplied. A second claim is that code-format rules and
-rule-by-rule retrieval improve the rule-selection bottleneck. Together these
-support the end-to-end claim that grammar books are more useful when rules are
-selected and represented procedurally.
+`method/run_method.py` wraps the authors' released prompt builders
+(`method/ZhuangRules/src/`) for local inference with Qwen2.5-7B-Instruct:
+greedy decoding with the upstream repetition penalty 1.05, prompts batched with
+left padding, one rule and one sentence per retrieval prompt (the upstream
+default). `scripts/reproduce.sh` runs every reference and baseline output for
+train and test items in one model load, then the BM25 baselines and both
+evaluators. `scripts/method.sh` runs the proposed method only.
+
+## Main claims
+
+Code-format rules improve rule application when the relevant rule is supplied,
+and code-format rules with rule-by-rule judgement improve rule retrieval.
+Together they improve end-to-end translation over prompting with the whole
+grammar book.

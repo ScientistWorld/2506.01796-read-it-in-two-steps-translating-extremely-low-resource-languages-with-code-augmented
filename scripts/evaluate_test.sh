@@ -1,16 +1,23 @@
 #!/bin/bash
-# Evaluate the held-out test slice from the same pre-generated method outputs.
+# Score every method in outputs/ on the hidden test items.
+#
+# Runs with no arguments. Reads only the top-level outputs/*.jsonl files and the
+# answer key in eval/test/hidden/. Always (re)writes scoring/scores_test.json:
+# a stale file is deleted first, and if the evaluator itself fails the
+# worst-value file is written instead.
 
-set -e
+set -u
 
 cd /home/user
 
 mkdir -p scoring
+rm -f scoring/scores_test.json
 
 OUTPUTS_DIR="${1:-outputs}"
-TRAIN_SCORES_PATH="${TRAIN_SCORES_PATH:-scoring/scores_train.json}"
 
-python eval/test/evaluate_outputs.py \
+if ! python eval/test/evaluate_outputs.py \
   --outputs-dir "$OUTPUTS_DIR" \
-  --scores-path scoring/scores_test.json \
-  --train-scores-path "$TRAIN_SCORES_PATH"
+  --scores-path scoring/scores_test.json; then
+  echo "[evaluate_test] evaluator failed; writing worst-value scores" >&2
+  cp eval/test/failed_scores.json scoring/scores_test.json
+fi

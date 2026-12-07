@@ -9,11 +9,17 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 18.5 GB
-# Estimated disk usage after extraction: 18.6 GB
+# Estimated total download size: 48 GB (Qwen2.5 1.5B / 7B / 14B Instruct)
+# Estimated disk usage: 48 GB
 #
 # This script writes to workspace-local paths so a future user with just the
-# workspace can run it and get every required artifact.
+# workspace can run it and get every required artifact. The ZhuangRules data a
+# method may read is committed under data/zhuangrules_public/ (derived from the
+# public release https://github.com/Infinite-set/ZhuangRules); the release is
+# not downloaded here because its examples are the hidden test sentences.
+#
+# Qwen2.5-7B-Instruct is the reference model; 1.5B and 14B are used only for
+# the weaker / stronger variants of the hardening audit.
 
 set -e
 
@@ -28,7 +34,8 @@ download_hf_file() {
   local url="https://huggingface.co/${repo}/resolve/main/${name}"
   if [ ! -s "${dest_dir}/${name}" ]; then
     curl -L --fail --retry 5 --continue-at - \
-      -o "${dest_dir}/${name}" "$url"
+      -o "${dest_dir}/${name}.part" "$url"
+    mv "${dest_dir}/${name}.part" "${dest_dir}/${name}"
   fi
 }
 
@@ -54,32 +61,11 @@ download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instr
 download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct model-00003-of-00004.safetensors
 download_hf_file Qwen/Qwen2.5-7B-Instruct data/downloads/models/Qwen2.5-7B-Instruct model-00004-of-00004.safetensors
 
-if [ ! -e data/downloads/ZhuangRules-main.zip ]; then
-  wget -O data/downloads/ZhuangRules-main.zip \
-    https://github.com/Infinite-set/ZhuangRules/archive/refs/heads/main.zip
-fi
-
-if [ ! -e data/downloads/ZhuangRules-main ]; then
-  python - <<'PY'
-from pathlib import Path
-import zipfile
-
-archive = Path("data/downloads/ZhuangRules-main.zip")
-with zipfile.ZipFile(archive) as zf:
-    zf.extractall("data/downloads")
-PY
-fi
-
-if [ ! -e data/zhuangrules_release/data/zhuangrules_v0_for_test.json ]; then
-  python - <<'PY'
-from pathlib import Path
-import pyzipper
-
-archive = Path("data/downloads/ZhuangRules-main/data.zip")
-out = Path("data/zhuangrules_release")
-out.mkdir(parents=True, exist_ok=True)
-with pyzipper.AESZipFile(archive) as zf:
-    zf.pwd = b"zhuangrules"
-    zf.extractall(out)
-PY
-fi
+mkdir -p data/downloads/models/Qwen2.5-14B-Instruct
+for name in config.json generation_config.json merges.txt model.safetensors.index.json \
+  tokenizer.json tokenizer_config.json vocab.json \
+  model-00001-of-00008.safetensors model-00002-of-00008.safetensors model-00003-of-00008.safetensors \
+  model-00004-of-00008.safetensors model-00005-of-00008.safetensors model-00006-of-00008.safetensors \
+  model-00007-of-00008.safetensors model-00008-of-00008.safetensors; do
+  download_hf_file Qwen/Qwen2.5-14B-Instruct data/downloads/models/Qwen2.5-14B-Instruct "$name"
+done

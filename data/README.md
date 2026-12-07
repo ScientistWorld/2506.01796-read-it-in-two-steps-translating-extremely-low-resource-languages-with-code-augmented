@@ -1,9 +1,23 @@
 # Data
 
-`zhuangrules_release/` contains the authors' released ZHUANGRULES dataset,
-extracted from `Infinite-set/ZhuangRules` commit
-`f66e35f1b8e942af4f0f1a1d5544033f1289c2a5`. The upstream archive is
-password-protected with password `zhuangrules` to reduce test-set leakage.
+`zhuangrules_public/` holds everything a method may read about ZhuangRules
+(Zhang et al., 2025; released at https://github.com/Infinite-set/ZhuangRules).
+It is derived from the authors' release by the gym's split script; the
+release itself is not part of the workspace, because its examples are the test
+sentences.
 
-The dataset is small, so it is tracked in git rather than placed in
-`data/downloads/`.
+| file | content |
+|---|---|
+| `rules.json` | all 109 grammar rules (textual description, keywords, difficulty, operations, `split`). Rules with `split: "train"` list their example sentences (with translations and lexicons); rules with `split: "test"` publish no example sentence. |
+| `code_rules_za2zh.json`, `code_rules_zh2za.json` | the authors' code-format rules for translation, one per rule |
+| `code_rules4retrieval_za2zh.json`, `code_rules4retrieval_zh2za.json` | the authors' code-format rules for retrieval, one per rule (the release's worked-example traces are omitted because they quote example sentences; one duplicated id in the za2zh release file is corrected) |
+| `train.json` | the 164 sentences of the 28 train rules: `id`, `rule_id`, `za`, `zh`, `related_words` (sentence lexicon) |
+| `test_application_za2zh.json` / `test_application_zh2za.json` | hidden-answer translation inputs given the required rule: `id`, `rule_id`, source sentence, `related_words` |
+| `test_retrieval_za2zh.json` / `test_retrieval_zh2za.json` | hidden-answer inputs without the rule: `id`, source sentence, `related_words`. Used for rule retrieval and for end-to-end translation. |
+
+Every test sentence belongs to a test rule, appears in exactly one of the four
+test files, and has an opaque id. Its translation and its rule (for the
+retrieval files) are held only by the hidden evaluator.
+
+`downloads/` (gitignored) holds the model weights fetched by
+`scripts/download.sh`.

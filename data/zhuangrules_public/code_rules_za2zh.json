@@ -1,0 +1,547 @@
+[
+ {
+  "rule_id": "rule-04128",
+  "description": "在壮语中，单词“dwg”是系动词。在表示肯定判断的简单句中，“dwg”一般省略。然而，在表示否定时，“dwg”不可省略，且否定词“mbouj”需置于系动词“dwg”之前。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，单词“dwg”是系动词。在表示肯定判断的简单句中，“dwg”一般省略。然而，在表示否定时，“dwg”不可省略，且否定词“mbouj”需置于系动词“dwg”之前。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 检查句子中是否包含“mbouj dwg”\n    2. 如果包含，翻译为“不是”\n    3. 如果不包含，推测为肯定句，省略“是”\n    4. 翻译句子剩余部分\n    \"\"\"\n\n    # 1. 检查句子中是否包含“mbouj dwg”\n    if \"mbouj dwg\" in source_sentence:\n        # 2. 如果包含，翻译为“不是”\n        source_sentence = source_sentence.replace(\"mbouj dwg\", \"不是\")\n    else:\n        # 3. 如果不包含，推测为肯定句，省略“是”\n        source_sentence = source_sentence.replace(\"dwg\", \"\")\n\n    # 4. 翻译句子剩余部分\n    target_sentence = translate(source_sentence, dictionary)\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-11794",
+  "description": "壮语中指代人的名词或代词在表示复数时，需通过在单数词前添加集体量词“gyoengq”（群）以构成对应的复数形式。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中指代人的名词或代词在表示复数时，需通过在单数词前添加集体量词“gyoengq”（群）以构成对应的复数形式。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除集体量词“gyoengq”\n    2. 翻译剩余的名词或代词\n    3. 在翻译后的名词或代词后面加上“们”以表示复数\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除集体量词“gyoengq”\n    source_sentence = source_sentence.replace(\"gyoengq\", \"\").strip()\n\n    # 2. 翻译剩余的名词或代词\n    noun_or_pronoun_in_chinese = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的名词或代词后面加上“们”以表示复数\n    modified_noun_or_pronoun_in_chinese = noun_or_pronoun_in_chinese + \"们\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun_or_pronoun\": modified_noun_or_pronoun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-28ef2",
+  "description": "壮文中存在复合词，例如“名词＋指示代词”组成的词，此类复合词之间不能加空格，需要连写。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮文中存在复合词，例如“名词＋指示代词”组成的词，此类复合词之间不能加空格，需要连写。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 将复合词拆分为名词和指示代词\n    2. 翻译名词和指示代词\n    3. 将翻译后的名词和指示代词结合\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 将复合词拆分为名词和指示代词\n    noun, demonstrative_pronoun = extract_noun_and_demonstrative(source_sentence)\n\n    # 2. 将名词和指示代词翻译成汉语\n    noun_in_chinese = translate(noun, dictionary)\n    demonstrative_pronoun_in_chinese = translate(demonstrative_pronoun, dictionary)\n\n    # 3. 将翻译后的名词和指示代词结合\n    translated_phrase = demonstrative_pronoun_in_chinese + noun_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"compound_word\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-3f6fd",
+  "description": "壮语的单音节量词能够重叠，额外表示“每一”的含义。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的单音节量词能够重叠，额外表示“每一”的含义。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 检查量词是否重叠\n    2. 如果重叠，提取单个量词\n    3. 翻译单个量词\n    4. 在翻译后的量词前加上“每”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 检查量词是否重叠\n    if is_reduplicated(source_sentence):\n        # 2. 提取单个量词\n        single_measure_word = extract_single_measure_word(source_sentence)\n\n        # 3. 将单个量词翻译成汉语\n        measure_word_in_chinese = translate(single_measure_word, dictionary)\n\n        # 4. 在翻译后的量词前面加上“每”\n        modified_measure_word_in_chinese = \"每\" + measure_word_in_chinese\n\n        # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n        target_sentence = translate(source_sentence, dictionary, translated_part={\"measure_word\": modified_measure_word_in_chinese})\n\n        return target_sentence\n\n    return translate(source_sentence, dictionary)\n\n    "
+ },
+ {
+  "rule_id": "rule-4c5a3",
+  "description": "在壮语中，当需要强调数量为“一”时，使用单词“ndeu”，并且要将“ndeu”置于“量词＋名词”结构之后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，当需要强调数量为“一”时，使用单词“ndeu”，并且要将“ndeu”置于“量词＋名词”结构之后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“ndeu”\n    2. 提取“量词＋名词”结构\n    3. 翻译“量词＋名词”结构\n    4. 在翻译后的“量词＋名词”结构前加上“一”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“ndeu”\n    source_sentence = source_sentence.replace(\" ndeu\", \"\")\n\n    # 2. 提取“量词＋名词”结构\n    classifier_noun_phrase = extract_classifier_noun_phrase(source_sentence)\n\n    # 3. 将“量词＋名词”结构翻译成汉语\n    classifier_noun_phrase_in_chinese = translate(classifier_noun_phrase, dictionary)\n\n    # 4. 在翻译后的“量词＋名词”结构前面加上“一”\n    modified_classifier_noun_phrase_in_chinese = \"一\" + classifier_noun_phrase_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"classifier_noun_phrase\": modified_classifier_noun_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-5877a",
+  "description": "壮语时间名词的表达具有一定规律性，通过加入特定后缀可以表示特定某天的时间。后缀 -bonz、-lwenz、-neix、-cog、-rawz 分别表示“前天”、“昨天”、“今天”、“明天”和“后天”的时间。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\" \n    语法规则：壮语时间名词的表达具有一定规律性，通过加入特定后缀可以表示特定某天的时间。后缀 -bonz、-lwenz、-neix、-cog、-rawz 分别表示“前天”、“昨天”、“今天”、“明天”和“后天”的时间。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取时间名词\n    2. 定位并去除后缀，并根据后缀确定是哪一天\n    3. 将去除后缀的时间名词翻译为汉语\n    4. 将翻译后的时间名词与对应的哪一天结合\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取时间名词\n    time_noun = extract_time_noun(source_sentence)\n\n    # 2. 定位到后缀“bonz”、“lwenz”、“neix”、“cog”、“rawz”并去除，基于后缀确定要描述的时间属于“前天”、“昨天”、“今天”、“明天”或“后天”中的哪一天\n    if \"bonz\" in source_sentence:\n        time_suffix_in_chinese = \"前天\"  # bonz -> 前天\n        time_noun = time_noun.replace(\"bonz\", \"\")\n    elif \"lwenz\" in source_sentence:\n        time_suffix_in_chinese = \"昨天\"  # lwenz -> 昨天\n        time_noun = time_noun.replace(\"lwenz\", \"\")\n    elif \"neix\" in source_sentence:\n        time_suffix_in_chinese = \"今天\"  # neix -> 今天\n        time_noun = time_noun.replace(\"neix\", \"\")\n    elif \"cog\" in source_sentence:\n        time_suffix_in_chinese = \"明天\"  # cog -> 明天\n        time_noun = time_noun.replace(\"cog\", \"\")\n    elif \"rawz\" in source_sentence:\n        time_suffix_in_chinese = \"后天\"  # rawz -> 后天\n        time_noun = time_noun.replace(\"rawz\", \"\")\n    else:\n        time_suffix_in_chinese = \"\"  # 没有时间后缀，直接处理原时间名词\n\n    # 3. 将去除后缀的时间名词翻译为汉语\n    time_noun_in_chinese = translate(time_noun, dictionary)\n\n    # 4. 将翻译后的时间名词与该时间所在的那一天结合\n    translated_time_noun = time_suffix_in_chinese + time_noun_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"time_noun\": translated_time_noun})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-64053",
+  "description": "“yaep ndeu” 意为“一会儿，一下”，在口语中使用频率较高，用来表示时间的短暂性，需要放在句尾。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“yaep ndeu” 意为“一会儿，一下”，在口语中使用频率较高，用来表示时间的短暂性，需要放在句尾。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“yaep ndeu”\n    2. 翻译句子剩余部分\n    3. 在翻译后的句子末尾加上“一会儿”或“一下”\n    \"\"\"\n\n    # 1. 删除句子中的“yaep ndeu”\n    source_sentence = source_sentence.replace(\"yaep ndeu\", \"\").strip()\n\n    # 2. 翻译句子剩余部分\n    translated_sentence = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的句子末尾加上“一会儿”或“一下”\n    target_sentence = translated_sentence + \"一会儿\"\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-7f633",
+  "description": "当表示领属关系时，壮语量词应该直接放在人称代词之前，且应该省略判断词 “dwg”（“是”）。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：当表示领属关系时，壮语量词应该直接放在人称代词之前，且应该省略判断词 “dwg”（“是”）。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词、指示代词和人称代词\n    2. 翻译量词、指示代词和人称代词\n    3. 组合翻译结果，补充省略的判断词“是”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词、指示代词和人称代词\n    quantifier, demonstrative, pronoun = extract_quantifier_demonstrative_pronoun(source_sentence)\n\n    # 2. 将量词、指示代词和人称代词翻译成汉语\n    quantifier_in_chinese = translate(quantifier, dictionary)\n    demonstrative_in_chinese = translate(demonstrative, dictionary)\n    pronoun_in_chinese = translate(pronoun, dictionary)\n\n    # 3. 组合翻译结果，补充省略的判断词“是”\n    translated_phrase = demonstrative_in_chinese + quantifier_in_chinese + \"是\" + pronoun_in_chinese + \"的\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"quantifier_demonstrative_pronoun\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-85c31",
+  "description": "“nw”用在叙述句末尾，起到强调自己所说内容的作用，用以征求对方的允许或提醒对方注意，类似于汉语中的“……啊”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“nw”用在叙述句末尾，起到强调自己所说内容的作用，用以征求对方的允许或提醒对方注意，类似于汉语中的“……啊”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子末尾的“nw”\n    2. 翻译句子\n    3. 在翻译后的句子末尾加上“啊”\n    \"\"\"\n\n    # 1. 删除句子末尾的“nw”\n    source_sentence = source_sentence.replace(\" nw\", \"\")\n\n    # 2. 翻译句子\n    translated_sentence = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的句子末尾加上“啊”\n    target_sentence = translated_sentence + \"啊\"\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-93d37",
+  "description": "壮语中的单音节动词通常可以通过重叠来表示动作的“短暂性”——即“一下”。此外，当表示“尝试性”时，还需在重叠形式后加上“yawj”（看）。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中的单音节动词通常可以通过重叠来表示动作的“短暂性”——即“一下”。此外，当表示“尝试性”时，还需在重叠形式后加上“yawj”（看）。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 检查动词是否重叠\n    2. 翻译动词\n    3. 在翻译后的动词后加上“一下”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 检查动词是否重叠\n    verb = extract_repeated_verb(source_sentence)\n\n    # 2. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 在翻译后的动词后面加上“一下”\n    modified_verb_in_chinese = verb_in_chinese + \"一下\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb\": modified_verb_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-109b97",
+  "description": "当名词的数量为“一”时，壮语中的量词可以单独作为主语或宾语使用，且不需要与表示“一”的数词 it 或 ndeu 搭配。联系上下文，两个量词之间的动词可以省略。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：当名词的数量为“一”时，壮语中的量词可以单独作为主语或宾语使用，且不需要与表示“一”的数词 it 或 ndeu 搭配。联系上下文，两个量词之间的动词可以省略。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词\n    2. 翻译量词\n    3. 判断是否有省略的动词，根据上下文补充\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取句子中的量词\n    quantifiers = extract_quantifiers(source_sentence)\n\n    # 2. 将量词翻译成汉语\n    quantifiers_in_chinese = [translate(q, dictionary) for q in quantifiers]\n\n    # 3. 判断是否有省略的动词，根据上下文补充\n    # 这里假设省略的动词是“有”或其他合适的动词\n    if len(quantifiers_in_chinese) == 2:\n        translated_phrase = f\"一{quantifiers_in_chinese[0]}（有）{quantifiers_in_chinese[1]}\"\n    else:\n        translated_phrase = \"一\" + \"一\".join(quantifiers_in_chinese)\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"quantifiers\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-11ffc2",
+  "description": "壮语形容词本身可以重叠形成一个新词（即“AA式重叠”），且在其后加上另一个词“bae”以表示语义的加重，进一步增强形容效果。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语形容词本身可以重叠形成一个新词（即“AA式重叠”），且在其后加上另一个词“bae”以表示语义的加重，进一步增强形容效果。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“bae”\n    2. 提取重叠的形容词\n    3. 翻译形容词\n    4. 将翻译后的形容词重叠\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“bae”\n    source_sentence = source_sentence.replace(\"bae\", \"\").strip()\n\n    # 2. 提取重叠的形容词\n    adjective = extract_repeated_adjective(source_sentence)\n\n    # 3. 将形容词翻译成汉语\n    adjective_in_chinese = translate(adjective, dictionary)\n\n    # 4. 将翻译后的形容词重叠\n    modified_adjective_in_chinese = adjective_in_chinese + adjective_in_chinese + \"的\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"adjective\": modified_adjective_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-12aa44",
+  "description": "壮语形容词通过在词尾添加叠音音节（即重复形容词的最后一个音节）形成 ABB 式结构，以表示程度的加深。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语形容词通过在词尾添加叠音音节（即重复形容词的最后一个音节）形成 ABB 式结构，以表示程度的加深。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取形容词的基础形式和叠音部分\n    2. 翻译基础形容词\n    3. 根据叠音部分构建汉语的程度加深表达\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取形容词的基础形式和叠音部分\n    base_adjective, reduplication = extract_base_and_reduplication(source_sentence)\n\n    # 2. 将基础形容词翻译成汉语\n    base_adjective_in_chinese = translate(base_adjective, dictionary)\n\n    # 3. 根据叠音部分构建汉语的程度加深表达\n    if base_adjective_in_chinese in dictionary:\n        deepened_expression = dictionary[base_adjective_in_chinese] + dictionary[base_adjective_in_chinese]\n    else:\n        deepened_expression = base_adjective_in_chinese + base_adjective_in_chinese + \"的\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"deepened_expression\": deepened_expression})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-135a62",
+  "description": "壮语词汇“dwk”作为方式助词，相当于“着”，表示动作在进行或状态在持续。“dwk”之前的词或短语往往是动词性的。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语词汇“dwk”作为方式助词，相当于“着”，表示动作在进行或状态在持续。“dwk”之前的词或短语往往是动词性的。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到“dwk”并将其替换为“着”\n    2. 提取“dwk”之前的动词短语\n    3. 翻译动词短语\n    4. 将“着”插入到翻译后的动词短语中\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 找到“dwk”并将其替换为“着”\n    source_sentence = source_sentence.replace(\" dwk \", \" 着 \")\n\n    # 2. 提取“dwk”之前的动词短语\n    verb_phrase = extract_verb_phrase_before_dwk(source_sentence)\n\n    # 3. 将动词短语翻译成汉语\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 4. 将“着”插入到翻译后的动词短语中\n    modified_verb_phrase_in_chinese = verb_phrase_in_chinese.replace(\"着\", \"着\")\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrase\": modified_verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-148271",
+  "description": "对于两个意义相对的方位词，可以在他们之间加上mbouj（“不”），表示事物所在位置不便于用具体的方位词来确定。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：对于两个意义相对的方位词，可以在他们之间加上mbouj（“不”），表示事物所在位置不便于用具体的方位词来确定。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取两个方位词\n    2. 翻译两个方位词\n    3. 在两个方位词之间加上“不”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取两个方位词\n    position1, position2 = extract_positions(source_sentence)\n\n    # 2. 将两个方位词翻译成汉语\n    position1_in_chinese = translate(position1, dictionary)\n    position2_in_chinese = translate(position2, dictionary)\n\n    # 3. 在两个方位词之间加上“不”\n    translated_phrase = f\"不{position1_in_chinese}不{position2_in_chinese}的\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"positions\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-15cee2",
+  "description": "壮语的单纯方位词有AA式的重叠形式，表示动作发展的最高程度。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的单纯方位词有AA式的重叠形式，表示动作发展的最高程度。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取方位词的重叠形式\n    2. 翻译方位词\n    3. 在翻译后的方位词前加上“最”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取方位词的重叠形式\n    direction_word = extract_reduplicated_direction_word(source_sentence)\n\n    # 2. 将方位词翻译成汉语\n    direction_word_in_chinese = translate(direction_word, dictionary)\n\n    # 3. 在翻译后的方位词前面加上“最”\n    modified_direction_word_in_chinese = \"最\" + direction_word_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"direction_word\": modified_direction_word_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-1643c6",
+  "description": "壮语的单纯方位词有AABB式的重叠形式，表示遍及各处的含义。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的单纯方位词有AABB式的重叠形式，表示遍及各处的含义。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取方位词\n    2. 翻译方位词\n    3. 将翻译后的方位词以AABB形式组合\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取方位词\n    position_words = extract_position_words(source_sentence)\n\n    # 2. 将方位词翻译成汉语\n    position_words_in_chinese = [translate(word, dictionary) for word in position_words]\n\n    # 3. 将翻译后的方位词以AABB形式组合\n    translated_phrase = \"\".join([word * 2 for word in position_words_in_chinese])\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"position_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-171d1a",
+  "description": "在壮语中，baih是表示方位的前缀，可以跟一些名词组合，表示方位。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，baih是表示方位的前缀，可以跟一些名词组合，表示方位。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 去掉前缀“baih”\n    2. 翻译剩余的名词\n    3. 在翻译后的名词后面加上“边”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 去掉前缀“baih”\n    source_sentence = source_sentence.replace(\"baih\", \"\")\n\n    # 2. 将剩余的名词翻译成汉语\n    noun_in_chinese = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的名词后面加上“边”\n    modified_noun_in_chinese = noun_in_chinese + \"边\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun\": modified_noun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-182c91",
+  "description": "gag“自己”是壮语中的反身代词。一般与人称代词同时使用，位于人称代词之后。其格式一般是：“人称代词＋反身代词＋动词短语”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：gag“自己”是壮语中的反身代词。一般与人称代词同时使用，位于人称代词之后。其格式一般是：“人称代词＋反身代词＋动词短语”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取人称代词、反身代词和动词短语\n    2. 翻译人称代词\n    3. 在人称代词后加上“自己”\n    4. 翻译动词短语\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取人称代词、反身代词和动词短语\n    pronoun, reflexive, verb_phrase = extract_pronoun_reflexive_verb(source_sentence)\n\n    # 2. 将人称代词翻译成汉语\n    pronoun_in_chinese = translate(pronoun, dictionary)\n\n    # 3. 在人称代词后面加上“自己”\n    modified_pronoun_in_chinese = pronoun_in_chinese + \"自己\"\n\n    # 4. 将动词短语翻译成汉语\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 5. 将翻译后的部分组合成完整句子\n    target_sentence = modified_pronoun_in_chinese + verb_phrase_in_chinese\n\n    # 6. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"pronoun_reflexive_verb\": target_sentence})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-19c213",
+  "description": "gonq“先，前”是个副词，表示对动作行为先后的选择。从语法结构上讲，gonq都必须远离主要动词，放到句子末尾。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：gonq“先，前”是个副词，表示对动作行为先后的选择。从语法结构上讲，gonq都必须远离主要动词，放到句子末尾。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子末尾的“gonq”\n    2. 翻译句子中的其他部分\n    3. 在翻译后的句子中适当位置插入“先”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子末尾的“gonq”\n    source_sentence = source_sentence.replace(\"gonq\", \"\").strip()\n\n    # 2. 翻译句子中的其他部分\n    translated_sentence = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的句子中适当位置插入“先”\n    # 假设“先”一般放在动词前面\n    translated_sentence = insert_adverb(translated_sentence, \"先\")\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"adverb\": \"先\"})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-20b9a1",
+  "description": "naengz本身无实际意义，但附加在一些时间名词或动量词之后，便含有“每”“全部”“往常”的意思。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：naengz本身无实际意义，但附加在一些时间名词或动量词之后，便含有“每”“全部”“往常”的意思。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“naengz”\n    2. 提取时间名词或动量词\n    3. 翻译时间名词或动量词\n    4. 在翻译后的时间名词或动量词前加上“每”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“naengz”\n    source_sentence = source_sentence.replace(\"naengz\", \"\")\n\n    # 2. 提取时间名词或动量词\n    time_or_measure_word = extract_time_or_measure_word(source_sentence)\n\n    # 3. 将时间名词或动量词翻译成汉语\n    time_or_measure_word_in_chinese = translate(time_or_measure_word, dictionary)\n\n    # 4. 在翻译后的时间名词或动量词前面加上“每”\n    modified_time_or_measure_word_in_chinese = \"每\" + time_or_measure_word_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"time_or_measure_word\": modified_time_or_measure_word_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-219b0d",
+  "description": "ndaek常常被放在相关量词前面，对所描述的对象表达夸张、赞美、惊讶等褒义的语气。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：ndaek常常被放在相关量词前面，对所描述的对象表达夸张、赞美、惊讶等褒义的语气。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 检查句子中是否包含“ndaek”\n    2. 提取量词和名词\n    3. 翻译量词和名词\n    4. 在量词前面加上“好大”或其他合适的褒义词\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 检查句子中是否包含“ndaek”\n    if \"ndaek\" in source_sentence:\n        # 2. 提取量词和名词\n        parts = source_sentence.split()\n        index_of_ndaek = parts.index(\"ndaek\")\n        quantity_phrase = parts[index_of_ndaek + 1] + \" \" + parts[index_of_ndaek + 2]\n\n        # 3. 将量词和名词翻译成汉语\n        quantity_phrase_in_chinese = translate(quantity_phrase, dictionary)\n\n        # 4. 在量词前面加上“好大”或其他合适的褒义词\n        modified_quantity_phrase_in_chinese = \"好大\" + quantity_phrase_in_chinese\n\n        # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n        target_sentence = translate(source_sentence, dictionary, translated_part={\"quantity_phrase\": modified_quantity_phrase_in_chinese})\n\n        return target_sentence\n\n    return translate(source_sentence, dictionary)\n\n    "
+ },
+ {
+  "rule_id": "rule-22cd19",
+  "description": "gij放在名词、指示代词之前，是一个不定量词，相当于“一些，一部分”的意思，表示对一类事物的多数集合体的概括",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：gij放在名词、指示代词之前，是一个不定量词，相当于“一些，一部分”的意思，表示对一类事物的多数集合体的概括。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“gij”\n    2. 提取名词或指示代词\n    3. 翻译名词或指示代词\n    4. 在翻译后的名词或指示代词前加上“一些”或“那些”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“gij”\n    source_sentence = source_sentence.replace(\"gij\", \"\").strip()\n\n    # 2. 提取名词或指示代词\n    noun_or_pronoun = extract_noun_or_pronoun(source_sentence)\n\n    # 3. 将名词或指示代词翻译成汉语\n    noun_or_pronoun_in_chinese = translate(noun_or_pronoun, dictionary)\n\n    # 4. 在翻译后的名词或指示代词前面加上“一些”或“那些”\n    if noun_or_pronoun_in_chinese in [\"这\", \"那\"]:\n        modified_noun_or_pronoun_in_chinese = \"那些\" if noun_or_pronoun_in_chinese == \"那\" else \"这些\"\n    else:\n        modified_noun_or_pronoun_in_chinese = \"一些\" + noun_or_pronoun_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun_or_pronoun\": modified_noun_or_pronoun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-23c7ea",
+  "description": "gij放在动词前，起到将该动词名物化的作用，即动词被弱化成为泛化名词，可以充当主语和宾语成分，相当千汉语的“的”字结构。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：gij放在动词前，起到将该动词名物化的作用，即动词被弱化成为泛化名词，可以充当主语和宾语成分，相当于汉语的“的”字结构。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“gij”\n    2. 提取动词\n    3. 翻译动词\n    4. 在翻译后的动词后面加上“的东西”或其他合适的名词\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“gij”\n    source_sentence = source_sentence.replace(\"gij\", \"\").strip()\n\n    # 2. 提取句子中的动词\n    verb = extract_verb(source_sentence)\n\n    # 3. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 4. 在翻译后的动词后面加上“的东西”或其他合适的名词\n    modified_verb_in_chinese = verb_in_chinese + \"的东西\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb\": modified_verb_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-246bf4",
+  "description": "gij放在人称代词前，表示领属关系。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：gij放在人称代词前，表示领属关系。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取人称代词\n    2. 翻译人称代词\n    3. 在翻译后的人称代词后加上“的东西”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取人称代词\n    pronoun = extract_pronoun(source_sentence)\n\n    # 2. 将人称代词翻译成汉语\n    pronoun_in_chinese = translate(pronoun, dictionary)\n\n    # 3. 在翻译后的人称代词后加上“的东西”\n    translated_phrase = pronoun_in_chinese + \"的东西\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"pronoun\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-25b460",
+  "description": "“…… mbouj caengz?”是疑问语气词，表示“……了吗”“……了没有？”，是对某个预定的或估计要发生的事情，目前是否已经发生的提问。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“…… mbouj caengz?”是疑问语气词，表示“……了吗”“……了没有？”，是对某个预定的或估计要发生的事情，目前是否已经发生的提问。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子末尾的“mbouj caengz?”\n    2. 翻译句子剩余部分\n    3. 在翻译后的句子末尾加上“了吗？”\n    \"\"\"\n\n    # 1. 删除句子末尾的“mbouj caengz?”\n    source_sentence = source_sentence.replace(\"mbouj caengz?\", \"\")\n\n    # 2. 翻译句子剩余部分\n    translated_part = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的句子末尾加上“了吗？”\n    target_sentence = translated_part + \"了吗？\"\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-26442b",
+  "description": "mbangj的意思是“些，部分”。在疑问句里，mbangj的意义比较模糊，常放在句子未端，主要是表达一种委婉语气。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：mbangj的意思是“些，部分”。在疑问句里，mbangj的意义比较模糊，常放在句子未端，主要是表达一种委婉语气。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子末尾的“mbangj”\n    2. 翻译句子剩余部分\n    3. 在翻译后的句子中适当位置加入“些”以表达委婉语气\n    \"\"\"\n\n    # 1. 删除句子末尾的“mbangj”\n    source_sentence = source_sentence.replace(\"mbangj\", \"\").strip()\n\n    # 2. 翻译句子剩余部分\n    translated_sentence = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的句子中适当位置加入“些”以表达委婉语气\n    if \"什么\" in translated_sentence:\n        translated_sentence = translated_sentence.replace(\"什么\", \"些什么\")\n\n    return translated_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-270da5",
+  "description": "dox本身没有什么实际意义，与一些时间名词结合，表示某一个特定的时段。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：dox本身没有什么实际意义，与一些时间名词结合，表示某一个特定的时段。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“dox”\n    2. 提取时间名词\n    3. 翻译时间名词\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“dox”\n    source_sentence = source_sentence.replace(\"dox\", \"\")\n\n    # 2. 提取时间名词\n    time_noun = extract_time_noun(source_sentence)\n\n    # 3. 将时间名词翻译成汉语\n    time_noun_in_chinese = translate(time_noun, dictionary)\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"time_noun\": time_noun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-286e4d",
+  "description": "bae 的本义是动词“去”，bae可以用于句末，作为一个语法化了语气词，是对所要陈述事项的形容性的进一步强调。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：bae 的本义是动词“去”，bae可以用于句末，作为一个语法化了语气词，是对所要陈述事项的形容性的进一步强调。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子末尾的“bae”\n    2. 提取句子中的描述性成分\n    3. 翻译描述性成分\n    4. 在翻译后的描述性成分后面加上“的”以表示强调\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子末尾的“bae”\n    source_sentence = source_sentence.replace(\"bae\", \"\").strip()\n\n    # 2. 提取句子中的描述性成分\n    descriptive_phrase = extract_descriptive_phrase(source_sentence)\n\n    # 3. 将描述性成分翻译成汉语\n    descriptive_phrase_in_chinese = translate(descriptive_phrase, dictionary)\n\n    # 4. 在翻译后的描述性成分后面加上“的”以表示强调\n    modified_descriptive_phrase_in_chinese = descriptive_phrase_in_chinese + \"的\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"descriptive_phrase\": modified_descriptive_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-2995f4",
+  "description": "“……mbouj dwg ha?”的意思是“……不是吗？”。反问疑问句的语气词要用ha。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“……mbouj dwg ha?”的意思是“……不是吗？”。反问疑问句的语气词要用ha。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子末尾的“mbouj dwg ha?”\n    2. 翻译句子剩余部分\n    3. 在翻译后的句子末尾加上“不是吗？”\n    \"\"\"\n\n    # 1. 删除句子末尾的“mbouj dwg ha?”\n    source_sentence = source_sentence.replace(\"mbouj dwg ha?\", \"\").strip()\n\n    # 2. 翻译句子剩余部分\n    translated_sentence = translate(source_sentence, dictionary)\n\n    # 3. 在翻译后的句子末尾加上“不是吗？”\n    target_sentence = translated_sentence + \"不是吗？\"\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-30bb10",
+  "description": "“…… bae …… ma”表示某一动作行为的反复性，在词序上跟汉语的＂……来……去“正好相反。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“…… bae …… ma”表示某一动作行为的反复性，在词序上跟汉语的＂……来……去“正好相反。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词\n    2. 翻译动词\n    3. 将翻译后的动词与“来”和“去”结合\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词\n    verb = extract_verb(source_sentence)\n\n    # 2. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 将翻译后的动词与“来”和“去”结合\n    translated_phrase = verb_in_chinese + \"来\" + verb_in_chinese + \"去\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"repetitive_action\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-31cd57",
+  "description": "“baez …… couh ……”表示“一……就……”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“baez …… couh ……”表示“一……就……”\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到“baez”和“couh”之间的部分，翻译为“一……”\n    2. 找到“couh”之后的部分，翻译为“就……”\n    3. 将两部分结合\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 找到“baez”和“couh”之间的部分，翻译为“一……”\n    baez_index = source_sentence.find(\"baez\")\n    couh_index = source_sentence.find(\"couh\")\n    part_one = source_sentence[baez_index + len(\"baez\"):couh_index].strip()\n    part_one_in_chinese = \"一\" + translate(part_one, dictionary)\n\n    # 2. 找到“couh”之后的部分，翻译为“就……”\n    part_two = source_sentence[couh_index + len(\"couh\"):].strip()\n    part_two_in_chinese = \"就\" + translate(part_two, dictionary)\n\n    # 3. 将两部分结合\n    translated_sentence = part_one_in_chinese + part_two_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"baez_couh\": translated_sentence})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-32b471",
+  "description": "购物询价或类似情况时，壮语量词可以单独放在句末，相当于“每”“一”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：购物询价或类似情况时，壮语量词可以单独放在句末，相当于“每”“一”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取句子中的量词\n    2. 翻译句子中除量词外的部分\n    3. 将量词翻译为汉语，并在前面加上“每”或“一”\n    4. 将翻译后的量词与句子其他部分结合\n    \"\"\"\n\n    # 1. 提取句子中的量词\n    words = source_sentence.split()\n    quantifier = words[-1]  # 量词在句末\n    remaining_sentence = \" \".join(words[:-1])  # 除去量词的部分\n\n    # 2. 翻译句子中除量词外的部分\n    translated_remaining_sentence = translate(remaining_sentence, dictionary)\n\n    # 3. 将量词翻译为汉语，并在前面加上“每”或“一”\n    quantifier_in_chinese = \"一\" + translate(quantifier, dictionary)\n\n    # 4. 将翻译后的量词与句子其他部分结合\n    target_sentence = translated_remaining_sentence + quantifier_in_chinese\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-33b87f",
+  "description": "壮语中表达“先做某事”用“…… gonq”，壮语中也有汉语借词sien“先”，可以两者结合表达一个共同的意思。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中表达“先做某事”用“…… gonq”，壮语中也有汉语借词sien“先”，可以两者结合表达一个共同的意思。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“gonq”\n    2. 提取动词短语\n    3. 翻译动词短语\n    4. 在动词短语前面加上“先”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“gonq”\n    source_sentence = source_sentence.replace(\"gonq\", \"\").strip()\n\n    # 2. 提取句子中的动词短语\n    verb_phrase = extract_verb_phrase(source_sentence)\n\n    # 3. 将动词短语翻译成汉语\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 4. 在动词短语前面加上“先”\n    modified_verb_phrase_in_chinese = \"先\" + verb_phrase_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrase\": modified_verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-3411dc",
+  "description": "dwk是结构助词，补语标记词，相当于汉语的“得”，后边跟着一个补语。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：dwk是结构助词，补语标记词，相当于汉语的“得”，后边跟着一个补语。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到句子中的“dwk”\n    2. 将“dwk”翻译为“得”\n    3. 翻译“dwk”前后的部分\n    4. 将翻译后的部分组合成完整的句子\n    \"\"\"\n\n    # 1. 找到句子中的“dwk”\n    parts = source_sentence.split(\"dwk\")\n\n    # 2. 将“dwk”翻译为“得”\n    translated_dwk = \"得\"\n\n    # 3. 翻译“dwk”前后的部分\n    before_dwk = translate(parts[0].strip(), dictionary)\n    after_dwk = translate(parts[1].strip(), dictionary)\n\n    # 4. 将翻译后的部分组合成完整的句子\n    target_sentence = before_dwk + translated_dwk + after_dwk\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-3525b8",
+  "description": "壮语中不少量词等后能接着一个数量词组，形成“量＋数＋最”的紧密结构，表示该量词所代表的人或事物中，每个人或每件事物所具有或所需要的另一个数量。意义上与汉语“每＋量或数量＋数量”相当。当其中的“数”为“一”时，那么这个“一”可以省掉。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中不少量词等后能接着一个数量词组，形成“量＋数＋最”的紧密结构，表示该量词所代表的人或事物中，每个人或每件事物所具有或所需要的另一个数量。意义上与汉语“每＋量或数量＋数量”相当。当其中的“数”为“一”时，那么这个“一”可以省掉。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和数量词\n    2. 判断数量词是否为“一”，如果是则省略\n    3. 翻译量词和数量词\n    4. 在量词前加上“每”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和数量词\n    quantity_phrase = extract_quantity_phrase(source_sentence)\n\n    # 2. 判断数量词是否为“一”，如果是则省略\n    if \"it\" in quantity_phrase:\n        quantity_phrase = quantity_phrase.replace(\"it\", \"\")\n\n    # 3. 将量词和数量词翻译成汉语\n    quantity_phrase_in_chinese = translate(quantity_phrase, dictionary)\n\n    # 4. 在量词前加上“每”\n    modified_quantity_phrase_in_chinese = \"每\" + quantity_phrase_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"quantity_phrase\": modified_quantity_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-36b099",
+  "description": "saek后往往要接一个数量短语，表示仅仅是一个概数或是一个概略的时间，且数最极少。当后面的数目为“一”时，那么这个“一”也可以省略。也常与song（二）结合表示概数，与汉语的“一二”相当。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：saek后往往要接一个数量短语，表示仅仅是一个概数或是一个概略的时间，且数最极少。当后面的数目为“一”时，那么这个“一”也可以省略。也常与song（二）结合表示概数，与汉语的“一二”相当。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“saek”\n    2. 提取数量短语\n    3. 翻译数量短语\n    4. 在翻译后的数量短语前加上“个把”或“左右”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“saek”\n    source_sentence = source_sentence.replace(\"saek\", \"\")\n\n    # 2. 提取句子中的数量短语\n    quantity_phrase = extract_quantity_phrase(source_sentence)\n\n    # 3. 将数量短语翻译成汉语\n    quantity_phrase_in_chinese = translate(quantity_phrase, dictionary)\n\n    # 4. 在翻译后的数量短语前面加上“个把”或“左右”\n    if quantity_phrase_in_chinese in [\"斤\", \"支\", \"人\"]:\n        modified_quantity_phrase_in_chinese = \"个把\" + quantity_phrase_in_chinese\n    else:\n        modified_quantity_phrase_in_chinese = quantity_phrase_in_chinese + \"左右\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"quantity_phrase\": modified_quantity_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-37c954",
+  "description": "“…… bae di”的意思是“……了一点儿”，常用放在形容词之后，表示与预期的目标效果相比，超过了或尚未达到适当的程度。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“…… bae di”的意思是“……了一点儿”，常用放在形容词之后，表示与预期的目标效果相比，超过了或尚未达到适当的程度。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“bae di”\n    2. 提取形容词短语\n    3. 翻译形容词短语\n    4. 在翻译后的形容词短语后面加上“了一点儿”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“bae di”\n    source_sentence = source_sentence.replace(\"bae di\", \"\")\n\n    # 2. 提取句子中的形容词短语\n    adjective_phrase = extract_adjective_phrase(source_sentence)\n\n    # 3. 将形容词短语翻译成汉语\n    adjective_phrase_in_chinese = translate(adjective_phrase, dictionary)\n\n    # 4. 在翻译后的形容词短语后面加上“了一点儿”\n    modified_adjective_phrase_in_chinese = adjective_phrase_in_chinese + \"了一点儿\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"adjective_phrase\": modified_adjective_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-38881b",
+  "description": "baenz后加时间名词，表示“整个““全部”的意思。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：baenz后加时间名词，表示“整个”“全部”的意思。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“baenz”\n    2. 提取时间名词\n    3. 翻译时间名词\n    4. 在翻译后的时间名词前加上“整个”或“一整”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“baenz”\n    source_sentence = source_sentence.replace(\"baenz\", \"\")\n\n    # 2. 提取时间名词\n    time_noun = extract_time_noun(source_sentence)\n\n    # 3. 将时间名词翻译成汉语\n    time_noun_in_chinese = translate(time_noun, dictionary)\n\n    # 4. 在翻译后的时间名词前面加上“整个”或“一整”\n    if time_noun_in_chinese in [\"晚上\", \"夜\", \"月\"]:\n        modified_time_noun_in_chinese = \"一整\" + time_noun_in_chinese\n    else:\n        modified_time_noun_in_chinese = \"整个\" + time_noun_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"time_noun\": modified_time_noun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-39553d",
+  "description": "baenz 后往往接一个集体量词或数量词组的，表示这个集体量词或数最词组所代表的人或事物都怎么样怎么样了，与汉语的“全部、整个、整整、好”相当。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：baenz 后往往接一个集体量词或数量词组的，表示这个集体量词或数最词组所代表的人或事物都怎么样怎么样了，与汉语的“全部、整个、整整、好”相当。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到并提取“baenz”后面的集体量词或数量词组\n    2. 翻译集体量词或数量词组\n    3. 在翻译后的词组前加上“全部、整个、整整、好”等词\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 找到并提取“baenz”后面的集体量词或数量词组\n    parts = source_sentence.split(\"baenz\")\n    before_baenz = parts[0].strip()\n    after_baenz = parts[1].strip()\n\n    # 2. 翻译集体量词或数量词组\n    collective_or_quantity_phrase_in_chinese = translate(after_baenz, dictionary)\n\n    # 3. 在翻译后的词组前加上“全部、整个、整整、好”等词\n    if \"aenban\" in after_baenz:\n        modified_phrase_in_chinese = \"全\" + collective_or_quantity_phrase_in_chinese\n    elif \"buenq\" in after_baenz:\n        modified_phrase_in_chinese = \"整整\" + collective_or_quantity_phrase_in_chinese\n    elif \"geij\" in after_baenz:\n        modified_phrase_in_chinese = \"好\" + collective_or_quantity_phrase_in_chinese\n    else:\n        modified_phrase_in_chinese = collective_or_quantity_phrase_in_chinese\n\n    # 4. 翻译剩余部分\n    translated_before_baenz = translate(before_baenz, dictionary)\n    target_sentence = translated_before_baenz + modified_phrase_in_chinese\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-40e429",
+  "description": "baenz可以当动词“成为，生成”。对于得了什么疾病，一般都用baenz来表示。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：baenz可以当动词“成为，生成”。对于得了什么疾病，一般都用baenz来表示。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“baenz”\n    2. 提取疾病名词\n    3. 翻译疾病名词\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“baenz”\n    source_sentence = source_sentence.replace(\"baenz\", \"\").strip()\n\n    # 2. 提取疾病名词\n    disease_noun = extract_disease_noun(source_sentence)\n\n    # 3. 将疾病名词翻译成汉语\n    disease_noun_in_chinese = translate(disease_noun, dictionary)\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"disease_noun\": disease_noun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-411f71",
+  "description": "“dwk”可以用作表示动作或状态持续的意思，相当于汉语中的“着”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“dwk”可以用作表示动作或状态持续的意思，相当于汉语中的“着”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到句子中的“dwk”\n    2. 将“dwk”翻译为汉语的“着”\n    3. 翻译句子中的其他部分\n    4. 将“着”插入到合适的位置\n    \"\"\"\n\n    # 1. 找到句子中的“dwk”\n    if \"dwk\" in source_sentence:\n        # 2. 将“dwk”翻译为汉语的“着”\n        continuous_marker = \"着\"\n        source_sentence = source_sentence.replace(\"dwk\", \"\").strip()\n    else:\n        continuous_marker = \"\"\n\n    # 3. 翻译句子中的其他部分\n    translated_sentence = translate(source_sentence, dictionary)\n\n    # 4. 将“着”插入到合适的位置\n    if continuous_marker:\n        translated_sentence = insert_continuous_marker(translated_sentence, continuous_marker)\n\n    return translated_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-423a6c",
+  "description": "“yied …… yied ……”表示随着时间的推移或事物的发展，数量或程度逐渐增加或减少，类似于汉语中的“越来越……”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“yied …… yied ……”表示随着时间的推移或事物的发展，数量或程度逐渐增加或减少，类似于汉语中的“越来越……”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到句子中的“yied … yied …”结构\n    2. 提取两个“yied”之间的内容\n    3. 翻译提取的内容\n    4. 将翻译后的内容用“越来越”连接\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 找到句子中的“yied … yied …”结构\n    parts = source_sentence.split(\" yied \")\n\n    # 2. 提取两个“yied”之间的内容\n    first_part = parts[0].replace(\"yied \", \"\")\n    second_part = parts[1]\n\n    # 3. 翻译提取的内容\n    first_part_in_chinese = translate(first_part, dictionary)\n    second_part_in_chinese = translate(second_part, dictionary)\n\n    # 4. 将翻译后的内容用“越来越”连接\n    translated_phrase = \"越来越\" + first_part_in_chinese + \"越\" + second_part_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"yied_structure\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-43735a",
+  "description": "“aeu”一般用于主要动词短语之后，是对某一动作行为方式的选择，表”采取……方式”的意思。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“aeu”一般用于主要动词短语之后，是对某一动作行为方式的选择，表“采取……方式”的意思。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“aeu”\n    2. 提取动词短语\n    3. 翻译动词短语\n    4. 在翻译后的动词短语后加上“着”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“aeu”\n    source_sentence = source_sentence.replace(\"aeu\", \"\")\n\n    # 2. 提取句子中的动词短语\n    verb_phrases = extract_verb_phrases(source_sentence)\n\n    # 3. 将动词短语翻译成汉语\n    verb_phrases_in_chinese = [translate(verb_phrase, dictionary) for verb_phrase in verb_phrases]\n\n    # 4. 在翻译后的动词短语后面加上“着”\n    modified_verb_phrases_in_chinese = [verb_phrase + \"着\" for verb_phrase in verb_phrases_in_chinese]\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrases\": modified_verb_phrases_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-44de0c",
+  "description": "“gvaq”是壮语中用来表示比较的介词，类似于汉语中的“比”，用于表达比较性状和程度的句子结构。其句式为“A + 形容词及其短语 + gvaq + B”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“gvaq”是壮语中用来表示比较的介词，类似于汉语中的“比”，用于表达比较性状和程度的句子结构。其句式为“A + 形容词及其短语 + gvaq + B”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到“gvaq”并分割句子为两部分：前半部分（A + 形容词及其短语）和后半部分（B）\n    2. 翻译前半部分和后半部分\n    3. 将“比”插入到翻译后的前半部分和后半部分之间\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 找到“gvaq”并分割句子为两部分\n    parts = source_sentence.split(\" gvaq \")\n    part_a = parts[0]\n    part_b = parts[1]\n\n    # 2. 翻译前半部分和后半部分\n    part_a_in_chinese = translate(part_a, dictionary)\n    part_b_in_chinese = translate(part_b, dictionary)\n\n    # 3. 将“比”插入到翻译后的前半部分和后半部分之间\n    target_sentence = part_a_in_chinese + \"比\" + part_b_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"comparison\": target_sentence})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-45d1c0",
+  "description": "naj可以放在时间名词后面，要表达下一个同等时间的概念时。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：nǎj可以放在时间名词后面，要表达下一个同等时间的概念时。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取时间名词\n    2. 删除时间名词后的“naj”\n    3. 翻译时间名词\n    4. 在翻译后的时间名词前加上“下个”或“明”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取时间名词\n    time_noun = extract_time_noun(source_sentence)\n\n    # 2. 删除时间名词后的“naj”\n    time_noun = time_noun.replace(\"naj\", \"\")\n\n    # 3. 将时间名词翻译成汉语\n    time_noun_in_chinese = translate(time_noun, dictionary)\n\n    # 4. 在翻译后的时间名词前面加上“下个”或“明”\n    if \"月\" in time_noun_in_chinese:\n        modified_time_noun_in_chinese = \"下个\" + time_noun_in_chinese\n    elif \"年\" in time_noun_in_chinese:\n        modified_time_noun_in_chinese = \"明\" + time_noun_in_chinese\n    else:\n        modified_time_noun_in_chinese = \"下个\" + time_noun_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"time_noun\": modified_time_noun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-460832",
+  "description": "baenz表示掌握（会）某种技能，放在动词短语之后。与baenz相对的、更高一级的是ak，表示具有很高的技能。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：baenz表示掌握（会）某种技能，放在动词短语之后。与baenz相对的、更高一级的是ak，表示具有很高的技能。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“baenz”\n    2. 提取动词短语\n    3. 翻译动词短语\n    4. 在翻译后的动词短语前加上“会”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“baenz”\n    source_sentence = source_sentence.replace(\"baenz\", \"\")\n\n    # 2. 提取句子中的动词短语\n    verb_phrase = extract_verb_phrase(source_sentence)\n\n    # 3. 将动词短语翻译成汉语\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 4. 在翻译后的动词短语前面加上“会”\n    modified_verb_phrase_in_chinese = \"会\" + verb_phrase_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrase\": modified_verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-479b9a",
+  "description": "“gonq ……”意思是“……之前”，“laeng ……”意思是“……之后”，用于表示动作行为的先后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“gonq ……”意思是“……之前”，“laeng ……”意思是“……之后”，用于表示动作行为的先后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 判断句子中是否包含“gonq”或“laeng”\n    2. 根据“gonq”或“laeng”确定是“之前”还是“之后”\n    3. 提取“gonq”或“laeng”后面的部分\n    4. 翻译提取的部分\n    5. 将翻译后的部分与“之前”或“之后”结合\n    6. 翻译剩余部分\n    \"\"\"\n\n    # 1. 判断句子中是否包含“gonq”或“laeng”\n    if \"gonq\" in source_sentence:\n        time_indicator = \"之前\"\n        source_sentence = source_sentence.replace(\"gonq\", \"\")\n    elif \"laeng\" in source_sentence:\n        time_indicator = \"之后\"\n        source_sentence = source_sentence.replace(\"laeng\", \"\")\n    else:\n        time_indicator = \"\"\n\n    # 2. 提取“gonq”或“laeng”后面的部分\n    action_phrase = extract_action_phrase(source_sentence)\n\n    # 3. 将提取的部分翻译成汉语\n    action_phrase_in_chinese = translate(action_phrase, dictionary)\n\n    # 4. 将翻译后的部分与“之前”或“之后”结合\n    translated_phrase = action_phrase_in_chinese + time_indicator\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"action_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-487912",
+  "description": "dox+一般动词，表示动作行为是由甲乙双方相互进行的。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：dox+一般动词，表示动作行为是由甲乙双方相互进行的。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词\n    2. 翻译动词\n    3. 在动词前加上表示“相互”意义的汉语单词\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词\n    verb = extract_verb(source_sentence)\n\n    # 2. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 在动词前面加上表示“相互”意义的汉语单词\n    modified_verb_in_chinese = \"互\" + verb_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb\": modified_verb_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-492c9e",
+  "description": "dox＋趋向动词，表示动作行为的方向。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：dox＋趋向动词，表示动作行为的方向。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取趋向动词\n    2. 翻译趋向动词\n    3. 在翻译后的趋向动词前加上“往”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取句子中的趋向动词\n    direction_verb = extract_direction_verb(source_sentence)\n\n    # 2. 将趋向动词翻译成汉语\n    direction_verb_in_chinese = translate(direction_verb, dictionary)\n\n    # 3. 在翻译后的趋向动词前面加上“往”\n    modified_direction_verb_in_chinese = \"往\" + direction_verb_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"direction_verb\": modified_direction_verb_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-508dd7",
+  "description": "dox＋形容词（心理），表示甲乙双方的心理活动方面的交互状态。但结合后，原来的形容词性词根已基本变为动词性，具有了动词的性质。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：dox＋形容词（心理），表示甲乙双方的心理活动方面的交互状态。但结合后，原来的形容词性词根已基本变为动词性，具有了动词的性质。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 去掉前缀“dox”\n    2. 提取形容词性词根\n    3. 翻译形容词性词根\n    4. 将翻译后的词根转化为动词性词汇\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 去掉前缀“dox”\n    adjective_root = source_sentence.replace(\"dox\", \"\")\n\n    # 2. 提取形容词性词根\n    # 这里已经在上一步完成\n\n    # 3. 将形容词性词根翻译成汉语\n    adjective_root_in_chinese = translate(adjective_root, dictionary)\n\n    # 4. 将翻译后的词根转化为动词性词汇\n    # 由于规则中已经给出具体翻译，直接使用翻译后的词汇\n    translated_verb = adjective_root_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb\": translated_verb})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-511e1f",
+  "description": "dox＋介词，含有“一起、共同”等副词意义。作为副词，它们是可以修饰动词的。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：dox＋介词，含有“一起、共同”等副词意义。作为副词，它们是可以修饰动词的。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取介词\n    2. 翻译介词\n    3. 在翻译后的介词前加上“一起”或“共同”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取介词\n    preposition = extract_preposition(source_sentence)\n\n    # 2. 将介词翻译成汉语\n    preposition_in_chinese = translate(preposition, dictionary)\n\n    # 3. 在翻译后的介词前面加上“一起”或“共同”\n    modified_preposition_in_chinese = \"一起\" + preposition_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"preposition\": modified_preposition_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-52ee4f",
+  "description": "壮语中，mbiengj(“半”) 可以放在“东、西, 左、右, 上、下” 方位词前，可以说mbiengj的作用与baih(“边” 或“面”)基本相当。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中，mbiengj(“半”) 可以放在“东、西, 左、右, 上、下” 方位词前，可以说mbiengj的作用与baih(“边” 或“面”)基本相当。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“mbiengj”\n    2. 提取方位词\n    3. 翻译方位词\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“mbiengj”\n    source_sentence = source_sentence.replace(\"mbiengj\", \"\")\n\n    # 2. 提取句子中的方位词\n    direction_word = extract_direction_word(source_sentence)\n\n    # 3. 将方位词翻译成汉语\n    direction_word_in_chinese = translate(direction_word, dictionary)\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"direction_word\": direction_word_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-538a08",
+  "description": "壮语除在特定的语境下， 为表示强调或夸张，也可以重叠量词以外的名词。这样的重叠形式主要有两种，一种是AA式，另一种是AABB式。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语除在特定的语境下，为表示强调或夸张，也可以重叠量词以外的名词。这样的重叠形式主要有两种，一种是AA式，另一种是AABB式。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 检查句子中是否存在名词的重叠形式（AA或AABB）\n    2. 将重叠形式的名词还原为单个名词\n    3. 翻译句子\n    4. 根据语境添加适当的汉语表达以表示强调或夸张\n    \"\"\"\n\n    # 1. 检查句子中是否存在名词的重叠形式（AA或AABB）\n    words = source_sentence.split()\n    for i, word in enumerate(words):\n        if is_reduplicated_noun(word):\n            # 2. 将重叠形式的名词还原为单个名词\n            base_noun = reduce_noun(word)\n            words[i] = base_noun\n\n    # 3. 翻译句子\n    translated_sentence = translate(\" \".join(words), dictionary)\n\n    # 4. 根据语境添加适当的汉语表达以表示强调或夸张\n    translated_sentence = add_emphasis(translated_sentence)\n\n    return translated_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-542dc4",
+  "description": "壮语中有一种习惯用语AA + guhmaz + A， 若这种重叠形式中的A为名词，则往往表示谦虚的客套话，类似汉语中的“什么A不A的”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中有一种习惯用语AA + guhmaz + A，若这种重叠形式中的A为名词，则往往表示谦虚的客套话，类似汉语中的“什么A不A的”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取重叠名词A\n    2. 翻译名词A\n    3. 形成“什么A不A的”结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取重叠名词A\n    parts = source_sentence.split(\" \")\n    repeated_noun = parts[0]  # AA形式\n    noun = repeated_noun[:len(repeated_noun)//2]  # 提取A\n\n    # 2. 将名词A翻译成汉语\n    noun_in_chinese = translate(noun, dictionary)\n\n    # 3. 形成“什么A不A的”结构\n    target_phrase = f\"什么{noun_in_chinese}不{noun_in_chinese}的\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"phrase\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-555234",
+  "description": "壮语在表示复数时, 通常在该名词前加一个集体量词“gyoengq”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语在表示复数时, 通常在该名词前加一个集体量词“gyoengq”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“gyoengq”\n    2. 提取名词\n    3. 翻译名词\n    4. 在翻译后的名词后面加上“们”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“gyoengq”\n    source_sentence = source_sentence.replace(\"gyoengq\", \"\").strip()\n\n    # 2. 提取句子中的名词\n    noun = extract_noun(source_sentence)\n\n    # 3. 将名词翻译成汉语\n    noun_in_chinese = translate(noun, dictionary)\n\n    # 4. 在翻译后的名词后面加上“们”\n    modified_noun_in_chinese = noun_in_chinese + \"们\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun\": modified_noun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-565a76",
+  "description": "在“mbouj + A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“没有A和B”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在“mbouj + A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“没有A和B”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 确认句子结构为“mbouj + A + mbouj + B”\n    2. 提取名词A和名词B\n    3. 翻译名词A和名词B\n    4. 组合翻译结果为“没有A和B”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 确认句子结构为“mbouj + A + mbouj + B”\n    parts = source_sentence.split(\"mbouj\")\n    if len(parts) != 3:\n        return None  # 结构不符合预期\n\n    # 2. 提取名词A和名词B\n    noun_a = parts[1].strip()\n    noun_b = parts[2].strip()\n\n    # 3. 翻译名词A和名词B\n    noun_a_in_chinese = translate(noun_a, dictionary)\n    noun_b_in_chinese = translate(noun_b, dictionary)\n\n    # 4. 组合翻译结果为“没有A和B”\n    translated_phrase = f\"没有{noun_a_in_chinese}{noun_b_in_chinese}\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"negation_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-578be9",
+  "description": "在“A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“A和B都没有”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在“A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“A和B都没有”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取名词A和名词B\n    2. 翻译名词A和名词B\n    3. 组合翻译结果，表示否定\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取名词A和名词B\n    noun_a, noun_b = extract_nouns(source_sentence)\n\n    # 2. 将名词A和名词B翻译成汉语\n    noun_a_in_chinese = translate(noun_a, dictionary)\n    noun_b_in_chinese = translate(noun_b, dictionary)\n\n    # 3. 组合翻译结果，表示否定\n    target_phrase = noun_a_in_chinese + noun_b_in_chinese + \"都没有\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun_phrase\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-584a2b",
+  "description": "在“mbouj + A + cix + B”式结构中，壮语副词的mbouj“不”和cix“即、就”可以置于属性相近的名词前的，表示选择，意思是“不是A就是B”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在“mbouj + A + cix + B”式结构中，壮语副词的mbouj“不”和cix“即、就”可以置于属性相近的名词前的，表示选择，意思是“不是A就是B”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取名词A和名词B\n    2. 翻译名词A和名词B\n    3. 组合成“不是A就是B”的结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取名词A和名词B\n    noun_a, noun_b = extract_nouns(source_sentence)\n\n    # 2. 将名词A和名词B翻译成汉语\n    noun_a_in_chinese = translate(noun_a, dictionary)\n    noun_b_in_chinese = translate(noun_b, dictionary)\n\n    # 3. 组合成“不是A就是B”的结构\n    target_phrase = f\"不是{noun_a_in_chinese}就是{noun_b_in_chinese}\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"choice_phrase\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-59f5ec",
+  "description": "动词可以通过肯定否定相叠的方式，构成“A mbouj A”的结构，表示疑问。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：动词可以通过肯定否定相叠的方式，构成“A mbouj A”的结构，表示疑问。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词A\n    2. 翻译动词A\n    3. 构建“动词A + 不 + 动词A”的结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词A\n    verb = extract_verb(source_sentence)\n\n    # 2. 将动词A翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 构建“动词A + 不 + 动词A”的结构\n    question_structure = verb_in_chinese + \"不\" + verb_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"question_structure\": question_structure})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-603074",
+  "description": "动词后边一般能直接加上时态助词dwk“着”、liux“了”， 分别表示正在进行、完成的时态。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：动词后边一般能直接加上时态助词dwk“着”、liux“了”，分别表示正在进行、完成的时态。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词和时态助词\n    2. 翻译动词\n    3. 根据时态助词选择合适的汉语时态词\n    4. 将时态词与动词结合\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词和时态助词\n    verb, tense_particle = extract_verb_and_tense(source_sentence)\n\n    # 2. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 根据时态助词选择合适的汉语时态词\n    if tense_particle == \"dwk\":\n        tense_in_chinese = \"着\"\n    elif tense_particle == \"liux\":\n        tense_in_chinese = \"了\"\n    else:\n        tense_in_chinese = \"\"\n\n    # 4. 将时态词与动词结合\n    modified_verb_in_chinese = verb_in_chinese + tense_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb\": modified_verb_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-611ec0",
+  "description": "动词后边一般能在后面带上时态助词gvaq“过”，表示经历时态。但壮汉语在结构上略有不同, 壮语的gvaq置于述宾词组之后，汉语的“过” 则紧贴着动词之后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：动词后边一般能在后面带上时态助词gvaq“过”，表示经历时态。但壮汉语在结构上略有不同, 壮语的gvaq置于述宾词组之后，汉语的“过” 则紧贴着动词之后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“gvaq”\n    2. 提取动词短语\n    3. 翻译动词短语\n    4. 在动词后面加上“过”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“gvaq”\n    source_sentence = source_sentence.replace(\"gvaq\", \"\")\n\n    # 2. 提取句子中的动词短语\n    verb_phrase = extract_verb_phrase(source_sentence)\n\n    # 3. 将动词短语翻译成汉语\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 4. 在动词后面加上“过”\n    modified_verb_phrase_in_chinese = verb_phrase_in_chinese + \"过\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrase\": modified_verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-628329",
+  "description": "壮语有一种习惯用语AA + guhmaz + A， 其中A为动词。这种重叠形式往往带有“ 训斥或劝慰” 的意思, 要求对方放弃某种行为，相当于汉语中的“A什么A”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语有一种习惯用语AA + guhmaz + A，其中A为动词。这种重叠形式往往带有“训斥或劝慰”的意思, 要求对方放弃某种行为，相当于汉语中的“A什么A”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词A\n    2. 翻译动词A\n    3. 构造“动词A + 什么 + 动词A”结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词A\n    verb = extract_verb(source_sentence)\n\n    # 2. 将动词A翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 构造“动词A + 什么 + 动词A”结构\n    modified_verb_phrase_in_chinese = f\"{verb_in_chinese}什么{verb_in_chinese}\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrase\": modified_verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-63fb12",
+  "description": "壮语中大部分单音的行为动词都能够加上声母相同、韵母为-awq (或-ak、-ag）的词尾音节, 表示“催促、干脆、索性、随便” 等附加的意义。这些词尾音节的声母与前面动词要保持一致。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中大部分单音的行为动词都能够加上声母相同、韵母为-awq (或-ak、-ag）的词尾音节, 表示“催促、干脆、索性、随便”等附加的意义。这些词尾音节的声母与前面动词要保持一致。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词和词尾音节\n    2. 翻译动词\n    3. 根据词尾音节选择合适的附加意义\n    4. 将附加意义与动词结合\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词和词尾音节\n    verb, suffix = extract_verb_and_suffix(source_sentence)\n\n    # 2. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 根据词尾音节选择合适的附加意义\n    if suffix == \"-awq\":\n        additional_meaning = \"快速地\"\n    elif suffix == \"-ak\":\n        additional_meaning = \"很随便地\"\n    elif suffix == \"-ag\":\n        additional_meaning = \"干脆地\"\n    else:\n        additional_meaning = \"\"\n\n    # 4. 将附加意义与动词结合\n    modified_verb_phrase_in_chinese = additional_meaning + verb_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrase\": modified_verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-641594",
+  "description": "壮语中大部分单音的行为动词都能够加上声母相同、韵母为-awq (或-ak、-ag）的词尾音节, 表示“催促、干脆、索性、随便” 等附加的意义。这些词尾音节的声母与前面动词要保持一致。壮语动词的这些AB式结构, 可以通过“A + E + AB” 的方式来表示因时间紧急而催促对方赶快采取某种行动, 不要拖延, 本身具有“催促的、不计后果的”意义, 其中的E是个固定音节, 声母与动词相同, 韵母一般用i。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中大部分单音的行为动词都能够加上声母相同、韵母为-awq (或-ak、-ag）的词尾音节, 表示“催促、干脆、索性、随便”等附加的意义。\n    这些词尾音节的声母与前面动词要保持一致。壮语动词的这些AB式结构, 可以通过“A + E + AB”的方式来表示因时间紧急而催促对方赶快采取某种行动, 不要拖延, 本身具有“催促的、不计后果的”意义, 其中的E是个固定音节, 声母与动词相同, 韵母一般用i。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句尾的表示“催促”意义的单词\n    2. 提取动词短语\n    3. 翻译动词短语\n    4. 在动词短语前面加上表示“催促”意义的汉语单词“快点”，并在后面加上“吧”\n    5. 翻译剩余部分\n    \"\"\"\n    \n    # 1. 删除句尾的表示“催促”意义的单词\n    source_sentence = \" \".join(source_sentence.split(\" \")[:-1])\n\n    # 2. 提取句子中的动词短语\n    verb_phrase = extract_verb_phrase(source_sentence)\n\n    # 3. 将动词短语翻译成汉语\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 4. 在动词短语前面加上表示“催促”意义的汉语单词“快点”，并在后面加上“吧”\n    modified_verb_phrase_in_chinese = \"快点\" + verb_phrase_in_chinese + \"吧\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_phrase\": modified_verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-653b62",
+  "description": "壮语有些单音及物动词前可以加上词头daj- 。这是动词标志的一种, 表示及物动词不仅变成了不及物动词, 而且还扩大其意义范围。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语有些单音及物动词前可以加上词头daj- 。这是动词标志的一种, 表示及物动词不仅变成了不及物动词, 而且还扩大其意义范围。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 去掉词头“daj-”\n    2. 翻译动词\n    3. 根据语境调整翻译后的动词以反映其扩大后的意义\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 去掉词头“daj-”\n    verb = source_sentence.replace(\"daj\", \"\")\n\n    # 2. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 根据语境调整翻译后的动词以反映其扩大后的意义\n    expanded_meaning = adjust_meaning(verb_in_chinese)\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb\": expanded_meaning})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-664132",
+  "description": "在“A + 量词 + dawz + 量词”结构中, A 是主要动词, dawz 则是说明在为A 的下一个动作做准备。这种格式都是用于强调某一动作行为的重复性, 在特定语境下, 含有“ 贪婪、霸占” 等贬义。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在“A + 量词 + dawz + 量词”结构中, A 是主要动词, dawz 则是说明在为A 的下一个动作做准备。这种格式都是用于强调某一动作行为的重复性, 在特定语境下, 含有“贪婪、霸占”等贬义。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取主要动词和量词\n    2. 翻译主要动词和量词\n    3. 形成“动词了一个又一个”的结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取主要动词和量词\n    main_verb, classifier = extract_main_verb_and_classifier(source_sentence)\n\n    # 2. 将主要动词和量词翻译成汉语\n    main_verb_in_chinese = translate(main_verb, dictionary)\n    classifier_in_chinese = translate(classifier, dictionary)\n\n    # 3. 形成“动词了一个又一个”的结构\n    translated_phrase = f\"{main_verb_in_chinese}了一个又一个\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"repetitive_action\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-670938",
+  "description": "在壮语中，可以通过将形容词肯定、否定相重叠，构成“A mbouj A”的形式，表示疑问。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，可以通过将形容词肯定、否定相重叠，构成“A mbouj A”的形式，表示疑问。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取形容词A\n    2. 翻译形容词A\n    3. 构造“形容词A + 不 + 形容词A”的形式\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取形容词A\n    adjective = extract_adjective(source_sentence)\n\n    # 2. 将形容词A翻译成汉语\n    adjective_in_chinese = translate(adjective, dictionary)\n\n    # 3. 构造“形容词A + 不 + 形容词A”的形式\n    translated_phrase = adjective_in_chinese + \"不\" + adjective_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"adjective_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-68f249",
+  "description": "壮语中，将形容词本身重叠，表示语意的加重。一般构成“AA”式结构，并在后边加上bae，以加强其形容性，类似于汉语中的“儿的”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中，将形容词本身重叠，表示语意的加重。一般构成“AA”式结构，并在后边加上bae，以加强其形容性，类似于汉语中的“儿的”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“bae”\n    2. 提取重叠的形容词\n    3. 翻译形容词\n    4. 在翻译后的形容词后面加上“儿的”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“bae”\n    source_sentence = source_sentence.replace(\"bae\", \"\").strip()\n\n    # 2. 提取重叠的形容词\n    adjective = extract_repeated_adjective(source_sentence)\n\n    # 3. 将形容词翻译成汉语\n    adjective_in_chinese = translate(adjective, dictionary)\n\n    # 4. 在翻译后的形容词后面加上“儿的”\n    modified_adjective_in_chinese = adjective_in_chinese + \"儿的\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"adjective\": modified_adjective_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-69ec84",
+  "description": "在壮语中，形容词会有AABB式重叠，这一格式大都是汉语借词, 其原形是复合词AB。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，形容词会有AABB式重叠，这一格式大都是汉语借词, 其原形是复合词AB。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取AABB格式的形容词\n    2. 将AABB格式的形容词还原为AB格式\n    3. 翻译AB格式的形容词\n    4. 将翻译后的AB格式形容词重叠为AABB格式\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取AABB格式的形容词\n    aabb_adjective = extract_aabb_adjective(source_sentence)\n\n    # 2. 将AABB格式的形容词还原为AB格式\n    ab_adjective = aabb_adjective[::2]  # 假设AABB格式的形容词是由两个相同的AB组成\n\n    # 3. 将AB格式的形容词翻译成汉语\n    ab_adjective_in_chinese = translate(ab_adjective, dictionary)\n\n    # 4. 将翻译后的AB格式形容词重叠为AABB格式\n    aabb_adjective_in_chinese = ab_adjective_in_chinese * 2\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"aabb_adjective\": aabb_adjective_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-705ef3",
+  "description": "壮语几乎所有的单音形容词都可以带后附音节，构成AB式的。形容词还有一种在AB式的基础上嵌入一个音节的格式, 即ACAB式，这里C 就是那个被嵌入的音节。嵌音C的声母要随词根A 音节声母的变化而变化, 保持一致，只有韵母固定为i。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语几乎所有的单音形容词都可以带后附音节，构成AB式的。形容词还有一种在AB式的基础上嵌入一个音节的格式, 即ACAB式，这里C 就是那个被嵌入的音节。嵌音C的声母要随词根A 音节声母的变化而变化, 保持一致，只有韵母固定为i。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取形容词和其修饰形式\n    2. 翻译形容词和修饰形式\n    3. 根据修饰形式选择合适的汉语表达\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取形容词和其修饰形式\n    adjective, modified_adjective = extract_adjective_and_modified(source_sentence)\n\n    # 2. 将形容词和修饰形式翻译成汉语\n    adjective_in_chinese = translate(adjective, dictionary)\n    modified_adjective_in_chinese = translate(modified_adjective, dictionary)\n\n    # 3. 根据修饰形式选择合适的汉语表达\n    if modified_adjective_in_chinese == \"很黑\":\n        target_phrase = \"黑乎乎的\"\n    elif modified_adjective_in_chinese == \"很深\":\n        target_phrase = \"深不见底的\"\n    elif modified_adjective_in_chinese == \"很苦\":\n        target_phrase = \"苦不堪言的\"\n    else:\n        target_phrase = modified_adjective_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"adjective\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-712605",
+  "description": "形容词作名词的修饰或限制时, 壮语名词在前, 形容词于后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\" \n    语法规则：形容词作名词的修饰或限制时，壮语名词在前，形容词在后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取名词和形容词\n    2. 翻译名词和形容词\n    3. 调整顺序\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取名词和形容词\n    noun, adjective = extract_noun_adjective(source_sentence)\n\n    # 2. 将名词和形容词翻译成汉语\n    noun_in_chinese = translate(noun, dictionary)\n    adjective_in_chinese = translate(adjective, dictionary)\n\n    # 3. 调整顺序，将形容词放在前，名词放在后\n    target_phrase = adjective_in_chinese + noun_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun_adjective\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-7267d7",
+  "description": "壮语形容词中的嗅觉类和部分视觉类可以活用为动词。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语形容词中的嗅觉类和部分视觉类可以活用为动词。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取形容词\n    2. 翻译形容词\n    3. 将翻译后的形容词转换为动词短语\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取形容词\n    adjective = extract_adjective(source_sentence)\n\n    # 2. 将形容词翻译成汉语\n    adjective_in_chinese = translate(adjective, dictionary)\n\n    # 3. 将翻译后的形容词转换为动词短语，表示“有...味”\n    verb_phrase_in_chinese = \"有\" + adjective_in_chinese + \"味\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"adjective\": verb_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-73a702",
+  "description": "壮语序数词的一种构成方法是在基数词前加词头daih (第)、co (初)。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语序数词的一种构成方法是在基数词前加词头daih (第)、co (初)。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取序数词的词头和基数词\n    2. 翻译基数词\n    3. 根据词头确定序数词的前缀\n    4. 结合前缀和翻译后的基数词\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取序数词的词头和基数词\n    prefix, cardinal_number = extract_prefix_and_cardinal(source_sentence)\n\n    # 2. 将基数词翻译成汉语\n    cardinal_number_in_chinese = translate(cardinal_number, dictionary)\n\n    # 3. 根据词头确定序数词的前缀\n    if prefix == \"daih\":\n        ordinal_prefix_in_chinese = \"第\"\n    elif prefix == \"co\":\n        ordinal_prefix_in_chinese = \"初\"\n    else:\n        ordinal_prefix_in_chinese = \"\"\n\n    # 4. 结合前缀和翻译后的基数词\n    translated_ordinal = ordinal_prefix_in_chinese + cardinal_number_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"ordinal\": translated_ordinal})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-74357f",
+  "description": "壮语序数词放在在时间名词、亲属称谓名词或一些量词之后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语序数词放在时间名词、亲属称谓名词或一些量词之后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取时间名词或量词和序数词\n    2. 翻译时间名词或量词和序数词\n    3. 调整顺序，将序数词放在时间名词或量词前\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取时间名词或量词和序数词\n    time_or_measure_noun, ordinal_number = extract_time_or_measure_and_ordinal(source_sentence)\n\n    # 2. 将时间名词或量词和序数词翻译成汉语\n    time_or_measure_noun_in_chinese = translate(time_or_measure_noun, dictionary)\n    ordinal_number_in_chinese = translate(ordinal_number, dictionary)\n\n    # 3. 调整顺序，将序数词放在时间名词或量词前\n    target_phrase = ordinal_number_in_chinese + time_or_measure_noun_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"time_or_measure_ordinal\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-75227c",
+  "description": "分数词是表示单位在整体中所占的比例的词, 其形式为“... faen cih ...”，类似于汉语的“几分之几”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：分数词是表示单位在整体中所占的比例的词, 其形式为“... faen cih ...”，类似于汉语的“几分之几”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取分子和分母\n    2. 翻译分子和分母\n    3. 组合成“几分之几”的形式\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取分子和分母\n    parts = source_sentence.split(\" faen cih \")\n    numerator = parts[0]\n    denominator = parts[1]\n\n    # 2. 将分子和分母翻译成汉语\n    numerator_in_chinese = translate(numerator, dictionary)\n    denominator_in_chinese = translate(denominator, dictionary)\n\n    # 3. 组合成“几分之几”的形式\n    translated_fraction = numerator_in_chinese + \"分之\" + denominator_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"fraction\": translated_fraction})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-762269",
+  "description": "在基数词后加lai“多(来)”、baj“把(来)”、doxhwnj“以上”、doxroengz“以下”、doxbae“以上”等词, 表示的是一个概数。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在基数词后加lai“多(来)”、baj“把(来)”、doxhwnj“以上”、doxroengz“以下”、doxbae“以上”等词, 表示的是一个概数。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取基数词和后缀\n    2. 翻译基数词\n    3. 根据后缀翻译成对应的汉语表达\n    4. 结合翻译后的基数词和后缀\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取基数词和后缀\n    base_number, suffix = extract_base_number_and_suffix(source_sentence)\n\n    # 2. 将基数词翻译成汉语\n    base_number_in_chinese = translate(base_number, dictionary)\n\n    # 3. 根据后缀翻译成对应的汉语表达\n    if suffix == \"lai\":\n        suffix_in_chinese = \"多\"\n    elif suffix == \"baj\":\n        suffix_in_chinese = \"来\"\n    elif suffix == \"doxhwnj\":\n        suffix_in_chinese = \"以上\"\n    elif suffix == \"doxroengz\":\n        suffix_in_chinese = \"以下\"\n    elif suffix == \"doxbae\":\n        suffix_in_chinese = \"以上\"\n    else:\n        suffix_in_chinese = translate(suffix, dictionary)\n\n    # 4. 结合翻译后的基数词和后缀\n    translated_phrase = base_number_in_chinese + suffix_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-77fa95",
+  "description": "“十”以内相邻的两个基数词可以连用, 表示不确定。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：“十”以内相邻的两个基数词可以连用, 表示不确定。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取两个相邻的基数词和量词\n    2. 翻译两个基数词和量词\n    3. 将两个基数词连用，表示不确定\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取两个相邻的基数词和量词\n    number1, number2, measure_word = extract_numbers_and_measure_word(source_sentence)\n\n    # 2. 将两个基数词和量词翻译成汉语\n    number1_in_chinese = translate(number1, dictionary)\n    number2_in_chinese = translate(number2, dictionary)\n    measure_word_in_chinese = translate(measure_word, dictionary)\n\n    # 3. 将两个基数词连用，表示不确定\n    translated_phrase = number1_in_chinese + number2_in_chinese + measure_word_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-781297",
+  "description": "壮语的序数词一般放在量词之后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的序数词一般放在量词之后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和序数词\n    2. 翻译量词和序数词\n    3. 调整顺序，将“第”加在序数词前面，并将序数词放在量词前面\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和序数词\n    classifier, ordinal_number = extract_classifier_and_ordinal(source_sentence)\n\n    # 2. 将量词和序数词翻译成汉语\n    classifier_in_chinese = translate(classifier, dictionary)\n    ordinal_number_in_chinese = translate(ordinal_number, dictionary)\n\n    # 3. 调整顺序，将“第”加在序数词前面，并将序数词放在量词前面\n    target_phrase = \"第\" + ordinal_number_in_chinese + classifier_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"classifier_ordinal\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-794cd0",
+  "description": "壮语数词bak“百”、cien“千”、fanh“万”、ik“亿”前面的数词为it“一” 时, 能直接与量词结合, 数词it“一”一般省略。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\" \n    语法规则：壮语数词bak“百”、cien“千”、fanh“万”、ik“亿”前面的数词为it“一”时, 能直接与量词结合, 数词it“一”一般省略。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取数词和量词\n    2. 判断数词是否为“bak”、“cien”、“fanh”、“ik”，并翻译\n    3. 翻译量词\n    4. 结合数词和量词\n    5. 翻译剩余部分\n    \"\"\"\n    \n    # 1. 提取句子中的数词和量词\n    number_phrase, noun_phrase = extract_number_and_noun(source_sentence)\n\n    # 2. 判断数词部分，如果是“bak”、“cien”、“fanh”或“ik”，直接转换为中文并加入数词“一”\n    if number_phrase == \"bak\":\n        number_phrase_in_chinese = \"一百\"\n    elif number_phrase == \"cien\":\n        number_phrase_in_chinese = \"一千\"\n    elif number_phrase == \"fanh\":\n        number_phrase_in_chinese = \"一万\"\n    elif number_phrase == \"ik\":\n        number_phrase_in_chinese = \"一亿\"\n    else:\n        number_phrase_in_chinese = translate(number_phrase, dictionary)\n\n    # 3. 量词部分翻译成中文\n    noun_phrase_in_chinese = translate(noun_phrase, dictionary)\n\n    # 4. 将翻译后的数词和量词结合\n    translated_phrase = number_phrase_in_chinese + noun_phrase_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-8019fb",
+  "description": "壮语的数词放在某些动词之后, 表示动作行为的次序。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的数词放在某些动词之后, 表示动作行为的次序。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词和数词\n    2. 翻译动词和数词\n    3. 将数词翻译为序数词\n    4. 结合动词和序数词\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词和数词\n    verb, number = extract_verb_and_number(source_sentence)\n\n    # 2. 将动词和数词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n    number_in_chinese = translate(number, dictionary)\n\n    # 3. 将数词翻译为序数词\n    ordinal_number_in_chinese = convert_to_ordinal(number_in_chinese)\n\n    # 4. 将动词和序数词结合\n    target_phrase = verb_in_chinese + ordinal_number_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_number\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-81f371",
+  "description": "壮语中ndeu和it都表示“一”。表示序数或概数时, 用it而不用ndeu。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中ndeu和it都表示“一”。表示序数或概数时, 用it而不用ndeu。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取数词和相关词\n    2. 判断是否使用了it表示序数或概数\n    3. 翻译数词和相关词\n    4. 结合翻译后的词语\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取数词和相关词\n    number_phrase, related_phrase = extract_number_and_related(source_sentence)\n\n    # 2. 判断数词部分是否为it\n    if \"it\" in number_phrase:\n        number_phrase_in_chinese = translate(number_phrase, dictionary)\n    else:\n        number_phrase_in_chinese = translate(number_phrase, dictionary)\n\n    # 3. 翻译相关词\n    related_phrase_in_chinese = translate(related_phrase, dictionary)\n\n    # 4. 将翻译后的数词和相关词结合\n    translated_phrase = number_phrase_in_chinese + related_phrase_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_related\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-82114a",
+  "description": "壮语中ndeu和it都表示“一”。bak“百”、cien“千”、fanh“ 万”、ik“ 亿” 等词后边不带零头, 表示整数时, 可用ndeu, 也可用it, 但ndeu 要置后, it 则要置前。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中ndeu和it都表示“一”。bak“百”、cien“千”、fanh“万”、ik“亿”等词后边不带零头, 表示整数时, 可用ndeu, 也可用it, 但ndeu要置后, it则要置前。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取数词和“ndeu”或“it”\n    2. 判断数词是“bak”、“cien”、“fanh”或“ik”\n    3. 根据“ndeu”或“it”的位置，确定翻译顺序\n    4. 翻译数词\n    5. 结合“一”和数词\n    6. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取数词和“ndeu”或“it”\n    if \"ndeu\" in source_sentence:\n        number_word = source_sentence.replace(\"ndeu\", \"\").strip()\n        one_word = \"ndeu\"\n    elif \"it\" in source_sentence:\n        number_word = source_sentence.replace(\"it\", \"\").strip()\n        one_word = \"it\"\n    else:\n        number_word = source_sentence\n        one_word = \"\"\n\n    # 2. 判断数词是“bak”、“cien”、“fanh”或“ik”\n    if number_word in [\"bak\", \"cien\", \"fanh\", \"ik\"]:\n        number_word_in_chinese = translate(number_word, dictionary)\n    else:\n        number_word_in_chinese = translate(number_word, dictionary)\n\n    # 3. 根据“ndeu”或“it”的位置，确定翻译顺序\n    if one_word == \"ndeu\":\n        translated_phrase = number_word_in_chinese + \"一\"\n    elif one_word == \"it\":\n        translated_phrase = \"一\" + number_word_in_chinese\n    else:\n        translated_phrase = number_word_in_chinese\n\n    # 4. 翻译数词\n    # 已在步骤2中完成\n\n    # 5. 结合“一”和数词\n    # 已在步骤3中完成\n\n    # 6. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-8308a7",
+  "description": "壮语中ndeu和it都表示“一”。与量词结合时, ndeu 常放在后边, it 则放在前。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中ndeu和it都表示“一”。与量词结合时, ndeu 常放在后边, it 则放在前。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和数词\n    2. 判断数词是“ndeu”还是“it”\n    3. 根据数词的位置调整顺序\n    4. 翻译量词和数词\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和数词\n    words = source_sentence.split()\n    if words[0] in dictionary and words[1] in dictionary:\n        noun, number = words[0], words[1]\n    else:\n        number, noun = words[0], words[1]\n\n    # 2. 判断数词是“ndeu”还是“it”\n    if number == \"ndeu\":\n        number_in_chinese = \"一\"\n    elif number == \"it\":\n        number_in_chinese = \"一\"\n    else:\n        number_in_chinese = translate(number, dictionary)\n\n    # 3. 根据数词的位置调整顺序\n    if number == \"ndeu\":\n        target_phrase = noun + number_in_chinese\n    else:\n        target_phrase = number_in_chinese + noun\n\n    # 4. 翻译量词和数词\n    noun_in_chinese = translate(noun, dictionary)\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_noun\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-84f479",
+  "description": "壮语中ndeu和it都表示“一”，ngeih和song都表示“二”。无论是阳历还是阴历, 只能用it和ngeih来表示, 而不能用ndeu和song。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中ndeu和it都表示“一”，ngeih和song都表示“二”。无论是阳历还是阴历, 只能用it和ngeih来表示, 而不能用ndeu和song。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取日期相关的词汇\n    2. 确认使用的数词是否为it或ngeih\n    3. 翻译日期相关的词汇\n    4. 根据数词选择阳历或阴历\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取日期相关的词汇\n    date_words = extract_date_words(source_sentence)\n\n    # 2. 确认使用的数词是否为it或ngeih\n    if \"it\" in date_words:\n        calendar_type = \"阳历\"\n    elif \"ngeih\" in date_words:\n        calendar_type = \"阳历\"\n    else:\n        calendar_type = \"农历\"\n\n    # 3. 将日期相关的词汇翻译成汉语\n    translated_date_words = translate(date_words, dictionary)\n\n    # 4. 根据数词选择阳历或阴历\n    translated_sentence = f\"（{calendar_type}）\" + translated_date_words\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"date\": translated_sentence})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-85fe4b",
+  "description": "在壮语中，ngeih和song都表示数字二。ngeih 只能用在bak“百”、cien“千”、fanh“ 万”、ik“亿”等词之后, 而song正好相反, 只能放在这些词的前边, 相当汉语的“两”。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，ngeih和song都表示数字二。ngeih 只能用在bak“百”、cien“千”、fanh“万”、ik“亿”等词之后, 而song正好相反, 只能放在这些词的前边, 相当汉语的“两”。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取数词和数字\n    2. 判断数词是否为“bak”、“cien”、“fanh”、“ik”，并翻译\n    3. 判断数字是否为“ngeih”，并翻译\n    4. 结合数词和数字\n    5. 翻译剩余部分\n    \"\"\"\n    \n    # 1. 提取句子中的数词和数字\n    number_word, digit = extract_number_and_digit(source_sentence)\n\n    # 2. 判断数词部分，如果是“bak”、“cien”、“fanh”或“ik”，直接转换为中文并加入数词“一”\n    if number_word == \"bak\":\n        number_word_in_chinese = \"一百\"\n    elif number_word == \"cien\":\n        number_word_in_chinese = \"一千\"\n    elif number_word == \"fanh\":\n        number_word_in_chinese = \"一万\"\n    elif number_word == \"ik\":\n        number_word_in_chinese = \"一亿\"\n    else:\n        number_word_in_chinese = translate(number_word, dictionary)\n\n    # 3. 判断数字部分，如果是“ngeih”，翻译成“二”\n    if digit == \"ngeih\":\n        digit_in_chinese = \"二\"\n    else:\n        digit_in_chinese = translate(digit, dictionary)\n\n    # 4. 将翻译后的数词和数字结合\n    translated_phrase = number_word_in_chinese + digit_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-860a39",
+  "description": "在壮语中，ngeih和song都表示数字二。表示序数时, 用ngeih而不用song。song能活用为概数, ngeih 却不能。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，ngeih和song都表示数字二。表示序数时, 用ngeih而不用song。song能活用为概数, ngeih 却不能。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取序数词或数量词\n    2. 判断使用的是ngeih还是song\n    3. 翻译序数词或数量词\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取序数词或数量词\n    words = source_sentence.split()\n    \n    # 2. 判断使用的是ngeih还是song\n    if \"ngeih\" in words:\n        number_in_chinese = translate(\"ngeih\", dictionary)  # 使用\"ngeih\"表示序数\n    elif \"song\" in words:\n        number_in_chinese = translate(\"song\", dictionary)  # 使用\"song\"表示概数\n    else:\n        number_in_chinese = \"\"\n\n    # 3. 翻译剩余部分\n    translated_parts = [translate(word, dictionary) for word in words if word not in [\"ngeih\", \"song\"]]\n    \n    # 4. 结合翻译后的序数词或数量词和其他部分\n    target_sentence = \"\".join(translated_parts) + number_in_chinese\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-87877a",
+  "description": "在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。计数或表示序数时, 一般用haj和roek，而不用ngux和loeg。但表示亲属排行时, 一般用ngux、loeg 而不用haj、roek。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。计数或表示序数时, 一般用haj和roek，而不用ngux和loeg。但表示亲属排行时, 一般用ngux、loeg 而不用haj、roek。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取数字和相关名词\n    2. 判断数字是用于计数/序数还是亲属排行\n    3. 根据上下文选择合适的数字翻译\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取数字和相关名词\n    number_word, related_noun = extract_number_and_related_noun(source_sentence)\n\n    # 2. 判断数字是用于计数/序数还是亲属排行\n    if related_noun in [\"duz\", \"cek\"]:  # 计数或序数\n        if number_word == \"haj\":\n            number_in_chinese = \"五\"\n        elif number_word == \"roek\":\n            number_in_chinese = \"六\"\n    elif related_noun in [\"cej\"]:  # 亲属排行\n        if number_word == \"ngux\":\n            number_in_chinese = \"五\"\n        elif number_word == \"loeg\":\n            number_in_chinese = \"六\"\n    else:\n        number_in_chinese = translate(number_word, dictionary)\n\n    # 3. 翻译相关名词\n    related_noun_in_chinese = translate(related_noun, dictionary)\n\n    # 4. 结合数字和相关名词\n    translated_phrase = number_in_chinese + related_noun_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_phrase\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-88dc97",
+  "description": "在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。表示日期时, 阳历一般用haj、roek, 而不用ngux、loeg。但阴历的表示法则相反, 一般用ngux、loeg 而不用haj、roek。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。表示日期时, 阳历一般用haj、roek, 而不用ngux、loeg。但阴历的表示法则相反, 一般用ngux、loeg 而不用haj、roek。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取日期中的数字\n    2. 判断使用的是阳历还是阴历\n    3. 翻译日期中的数字和其他部分\n    4. 根据阳历或阴历加上相应的前缀\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取日期中的数字\n    words = source_sentence.split()\n    month_number = words[0]\n    day_number = words[2]\n\n    # 2. 判断使用的是阳历还是阴历\n    if month_number in [\"haj\", \"roek\"]:\n        calendar_type = \"阳历\"\n    else:\n        calendar_type = \"阴历\"\n\n    # 3. 翻译日期中的数字和其他部分\n    month_in_chinese = translate(month_number, dictionary)\n    day_in_chinese = translate(day_number, dictionary)\n    other_parts_in_chinese = translate(\" \".join(words[1:2] + words[3:]), dictionary)\n\n    # 4. 根据阳历或阴历加上相应的前缀\n    translated_date = f\"({calendar_type}){month_in_chinese}{other_parts_in_chinese}{day_in_chinese}\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"date\": translated_date})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-89b861",
+  "description": "一些数量词组（数词+量词）也可以重叠使用, 重叠后表示某一动作行为的次序。当数量词组的数词为“一” 时, 一般不用it而被baez“次”取代。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：一些数量词组（数词+量词）也可以重叠使用, 重叠后表示某一动作行为的次序。当数量词组的数词为“一” 时, 一般不用it而被baez“次”取代。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取并识别重复的数量词组\n    2. 翻译数量词组\n    3. 在翻译后的数量词组前加上“每”\n    4. 翻译动词短语\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取并识别重复的数量词组\n    repeated_phrase = extract_repeated_phrase(source_sentence)\n\n    # 2. 将数量词组翻译成汉语\n    number, measure_word = extract_number_and_measure_word(repeated_phrase)\n    number_in_chinese = translate(number, dictionary)\n    measure_word_in_chinese = translate(measure_word, dictionary)\n    translated_repeated_phrase = number_in_chinese + measure_word_in_chinese\n\n    # 3. 在翻译后的数量词组前面加上“每”\n    modified_repeated_phrase_in_chinese = \"每\" + translated_repeated_phrase\n\n    # 4. 提取并翻译动词短语\n    verb_phrase = extract_verb_phrase(source_sentence)\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 5. 将翻译后的数量词组和动词短语结合\n    target_sentence = modified_repeated_phrase_in_chinese + verb_phrase_in_chinese\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-905928",
+  "description": "量词可作为名词的前缀，具有区分类别的作用。boux-这一前缀表示人物。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：量词可作为名词的前缀，具有区分类别的作用。boux-这一前缀表示人物。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 去掉前缀“boux-”\n    2. 翻译去掉前缀后的词\n    3. 根据词义调整翻译结果\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 去掉前缀“boux-”\n    noun = source_sentence.replace(\"boux\", \"\")\n\n    # 2. 翻译去掉前缀后的词\n    noun_in_chinese = translate(noun, dictionary)\n\n    # 3. 根据词义调整翻译结果\n    if noun_in_chinese in [\"客\", \"胖\"]:\n        target_phrase = noun_in_chinese + \"人\"\n    else:\n        target_phrase = noun_in_chinese + \"个的\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-915063",
+  "description": "量词可作为名词的前缀，具有区分类别的作用。cangh-这一前缀表示从事某一行业的人。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：量词可作为名词的前缀，具有区分类别的作用。cangh-这一前缀表示从事某一行业的人。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除前缀“cangh-”\n    2. 翻译剩余的名词\n    3. 将翻译后的名词与表示从事某一行业的词结合\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除前缀“cangh-”\n    source_sentence = source_sentence.replace(\"cangh\", \"\")\n\n    # 2. 翻译剩余的名词\n    noun_in_chinese = translate(source_sentence, dictionary)\n\n    # 3. 将翻译后的名词与表示从事某一行业的词结合\n    translated_phrase = noun_in_chinese + \"贩子\" if noun_in_chinese == \"菜\" else noun_in_chinese + \"夫\" if noun_in_chinese == \"鱼\" else \"医生\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"profession\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-929412",
+  "description": "量词可作为名词的前缀，能使动词名词化。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：量词可作为名词的前缀，能使动词名词化。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和动词\n    2. 翻译动词\n    3. 将动词名词化\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和动词\n    classifier, verb = extract_classifier_and_verb(source_sentence)\n\n    # 2. 将动词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n\n    # 3. 将动词名词化\n    noun_in_chinese = verb_in_chinese + \"子\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun\": noun_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-930b3f",
+  "description": "量词可作为名词的前缀，用于确定同音词的意义。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：量词可作为名词的前缀，用于确定同音词的意义。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和名词\n    2. 根据量词确定名词的具体意义\n    3. 翻译名词\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和名词\n    classifier, noun = extract_classifier_and_noun(source_sentence)\n\n    # 2. 根据量词确定名词的具体意义\n    if classifier in dictionary:\n        possible_meanings = dictionary[noun].split(\"；\")\n        if classifier in dictionary:\n            classifier_meaning = dictionary[classifier]\n            for meaning in possible_meanings:\n                if classifier_meaning in meaning:\n                    noun_in_chinese = meaning\n                    break\n        else:\n            noun_in_chinese = possible_meanings[0]  # 默认选择第一个意义\n    else:\n        noun_in_chinese = dictionary[noun]  # 如果没有量词，直接翻译名词\n\n    # 3. 翻译名词\n    translated_noun = noun_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun\": translated_noun})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-949e52",
+  "description": "壮语疑问代词与名词结合时, 位置在名词之后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语疑问代词与名词结合时, 位置在名词之后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取名词和疑问代词\n    2. 翻译名词和疑问代词\n    3. 调整顺序\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取名词和疑问代词\n    noun, question_word = extract_noun_and_question_word(source_sentence)\n\n    # 2. 将名词和疑问代词翻译成汉语\n    noun_in_chinese = translate(noun, dictionary)\n    question_word_in_chinese = translate(question_word, dictionary)\n\n    # 3. 调整顺序，将疑问代词放在前，名词放在后\n    target_phrase = question_word_in_chinese + noun_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"noun_question_word\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-954e4e",
+  "description": "壮语代词gag“自己” 与第一/第二/第三人称代词结合时, 放在第一/第二/第三代词前或后均可, 但意义各不相同。放在前面的表示“仅、只” 的意思。放在后面的表示“自己” 的意思。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语代词gag“自己”与第一/第二/第三人称代词结合时, 放在第一/第二/第三代词前或后均可, 但意义各不相同。放在前面的表示“仅、只”的意思。放在后面的表示“自己”的意思。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 检查gag的位置\n    2. 如果gag在代词前，翻译为“只有”\n    3. 如果gag在代词后，翻译为“自己”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 检查gag的位置\n    words = source_sentence.split()\n    if words[0].lower() == \"gag\":\n        # 2. 如果gag在代词前，翻译为“只有”\n        prefix = \"只有\"\n        remaining_sentence = \" \".join(words[1:])\n    else:\n        # 3. 如果gag在代词后，翻译为“自己”\n        prefix = \"自己\"\n        remaining_sentence = \" \".join(words[:-1])\n\n    # 4. 翻译剩余部分\n    translated_remaining = translate(remaining_sentence, dictionary)\n\n    # 组合翻译结果\n    target_sentence = prefix + translated_remaining\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-964c21",
+  "description": "壮语指示代词与量词结合时, 位置在量词后，构成“量词 + 名词 + 指示代词”或者“量词 + 指示代词”的结构。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语指示代词与量词结合时, 位置在量词后，构成“量词 + 名词 + 指示代词”或者“量词 + 指示代词”的结构。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词、名词和指示代词\n    2. 翻译量词、名词和指示代词\n    3. 调整顺序，将指示代词放在前面\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词、名词和指示代词\n    components = extract_components(source_sentence)\n\n    # 2. 将量词、名词和指示代词翻译成汉语\n    translated_components = [translate(component, dictionary) for component in components]\n\n    # 3. 调整顺序，将指示代词放在前面\n    if len(translated_components) == 2:\n        # 结构为“量词 + 指示代词”\n        target_phrase = translated_components[1] + translated_components[0]\n    elif len(translated_components) == 3:\n        # 结构为“量词 + 名词 + 指示代词”\n        target_phrase = translated_components[2] + translated_components[0] + translated_components[1]\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"components\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-97f41c",
+  "description": "壮语疑问代词能修饰量词, 位置在量词之后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语疑问代词能修饰量词, 位置在量词之后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和疑问代词\n    2. 翻译量词和疑问代词\n    3. 调整顺序，将疑问代词放在前，量词放在后\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和疑问代词\n    classifier, question_word = extract_classifier_and_question_word(source_sentence)\n\n    # 2. 将量词和疑问代词翻译成汉语\n    classifier_in_chinese = translate(classifier, dictionary)\n    question_word_in_chinese = translate(question_word, dictionary)\n\n    # 3. 调整顺序，将疑问代词放在前，量词放在后\n    target_phrase = question_word_in_chinese + classifier_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"classifier_question\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-98d511",
+  "description": "壮语中，可以构成“yied + 量词 + yied + 形容词”的结构，表示比较、递进的关系。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语中，可以构成“yied + 量词 + yied + 形容词”的结构，表示比较、递进的关系。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和形容词\n    2. 翻译量词和形容词\n    3. 形成“一个比一个...”的结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和形容词\n    parts = source_sentence.split(\" \")\n    if len(parts) == 4 and parts[0] == \"yied\" and parts[2] == \"yied\":\n        measure_word = parts[1]\n        adjective = parts[3]\n    else:\n        raise ValueError(\"Sentence structure does not match the expected pattern.\")\n\n    # 2. 将量词和形容词翻译成汉语\n    measure_word_in_chinese = translate(measure_word, dictionary)\n    adjective_in_chinese = translate(adjective, dictionary)\n\n    # 3. 形成“一个比一个...”的结构\n    target_phrase = f\"一{measure_word_in_chinese}比一{measure_word_in_chinese}({adjective_in_chinese})\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"comparison_structure\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-99de08",
+  "description": "壮语象声词中模拟自然界或动物声音的词主要是放在动词之后, 用作补语。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语象声词中模拟自然界或动物声音的词主要是放在动词之后, 用作补语。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词和象声词\n    2. 翻译动词和象声词\n    3. 将象声词放在动词前面，形成“象声词地动词”的结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词和象声词\n    verb, onomatopoeia = extract_verb_and_onomatopoeia(source_sentence)\n\n    # 2. 将动词和象声词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n    onomatopoeia_in_chinese = translate(onomatopoeia, dictionary)\n\n    # 3. 将象声词放在动词前面，形成“象声词地动词”的结构\n    modified_phrase_in_chinese = f\"{onomatopoeia_in_chinese}地{verb_in_chinese}\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_onomatopoeia\": modified_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-10072e3",
+  "description": "壮语的结构助词dwk用于谓语和补语之间, 表示各种附加意义, 与汉语的“ 得” 相当。dwk主要用于动词、形容词之后, 用作补语的一般是主谓词组或带后附音节的动词、形容词。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的结构助词dwk用于谓语和补语之间, 表示各种附加意义, 与汉语的“得”相当。dwk主要用于动词、形容词之后, 用作补语的一般是主谓词组或带后附音节的动词、形容词。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到句子中的“dwk”并将其替换为“得”\n    2. 翻译句子中的动词、形容词和补语\n    3. 组合翻译后的句子\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 找到句子中的“dwk”并将其替换为“得”\n    source_sentence = source_sentence.replace(\"dwk\", \"得\")\n\n    # 2. 翻译句子中的动词、形容词和补语\n    translated_sentence = translate(source_sentence, dictionary)\n\n    # 3. 组合翻译后的句子\n    target_sentence = translated_sentence\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"translated_sentence\": target_sentence})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-1018337",
+  "description": "壮语的结构助词ndaej用于谓语和补语之间, 表示各种附加意义, 与汉语的“得”相当。ndaej主要放在动词、形容词之后, 用作补语的一般是形容词。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的结构助词ndaej用于谓语和补语之间, 表示各种附加意义, 与汉语的“得”相当。ndaej主要放在动词、形容词之后, 用作补语的一般是形容词。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“ndaej”\n    2. 提取动词和补语\n    3. 翻译动词和补语\n    4. 在动词和补语之间加上“得”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“ndaej”\n    source_sentence = source_sentence.replace(\"ndaej\", \"\")\n\n    # 2. 提取动词和补语\n    verb, complement = extract_verb_and_complement(source_sentence)\n\n    # 3. 将动词和补语翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n    complement_in_chinese = translate(complement, dictionary)\n\n    # 4. 在动词和补语之间加上“得”\n    modified_phrase_in_chinese = verb_in_chinese + \"得\" + complement_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_complement\": modified_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-1020d91",
+  "description": "时态助词ndaej放在谓语动词和补语之间。ndaej虽可以和汉语“了”对译, 却附加了“达到、能够或完成”之意, 表示动作行为达到一定的量, 因而其后一般是数量结构的词组。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：时态助词ndaej放在谓语动词和补语之间。ndaej虽可以和汉语“了”对译, 却附加了“达到、能够或完成”之意, 表示动作行为达到一定的量, 因而其后一般是数量结构的词组。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 找到并删除句子中的“ndaej”\n    2. 提取谓语动词和补语\n    3. 翻译谓语动词和补语\n    4. 在谓语动词后面加上“了”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 找到并删除句子中的“ndaej”\n    source_sentence = source_sentence.replace(\"ndaej\", \"\")\n\n    # 2. 提取句子中的谓语动词和补语\n    verb, complement = extract_verb_and_complement(source_sentence)\n\n    # 3. 将谓语动词和补语翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n    complement_in_chinese = translate(complement, dictionary)\n\n    # 4. 在谓语动词后面加上“了”\n    modified_verb_in_chinese = verb_in_chinese + \"了\"\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb\": modified_verb_in_chinese, \"complement\": complement_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-10386e0",
+  "description": "壮语数量结构一般遵循汉语习惯, 即当ngeih“二”以上数目的数词与量词一起修饰、限制名词时, 数量结构位于名词之前。但是, 修饰、限制量词的数词为ndeu“一” 时,壮语数词和量词被名词分开, 即量词在名词前, 数词ndeu“一” 在名词后。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语数量结构一般遵循汉语习惯, 即当ngeih“二”以上数目的数词与量词一起修饰、限制名词时, 数量结构位于名词之前。但是, 修饰、限制量词的数词为ndeu“一” 时,壮语数词和量词被名词分开, 即量词在名词前, 数词ndeu“一” 在名词后。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取数词、量词和名词\n    2. 判断数词是否为“ndeu”\n    3. 如果数词不是“ndeu”，则将数词、量词和名词按顺序翻译\n    4. 如果数词是“ndeu”，则将量词和名词翻译后加上数词“一个”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取数词、量词和名词\n    number, classifier, noun = extract_number_classifier_noun(source_sentence)\n\n    # 2. 判断数词是否为“ndeu”\n    if number == \"ndeu\":\n        # 4. 如果数词是“ndeu”，则将量词和名词翻译后加上数词“一个”\n        classifier_in_chinese = translate(classifier, dictionary)\n        noun_in_chinese = translate(noun, dictionary)\n        translated_phrase = classifier_in_chinese + noun_in_chinese + \"一个\"\n    else:\n        # 3. 如果数词不是“ndeu”，则将数词、量词和名词按顺序翻译\n        number_in_chinese = translate(number, dictionary)\n        classifier_in_chinese = translate(classifier, dictionary)\n        noun_in_chinese = translate(noun, dictionary)\n        translated_phrase = number_in_chinese + classifier_in_chinese + noun_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"number_classifier_noun\": translated_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-1045b84",
+  "description": "壮语的偏正结构中有一种特殊的现象。量词能受形容词等其它词的修饰、限制, 构成“量词 + 修饰、限制成分”的偏正词组, 语义上相当于汉语的“的”字结构。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的偏正结构中有一种特殊的现象。量词能受形容词等其它词的修饰、限制, 构成“量词 + 修饰、限制成分”的偏正词组, 语义上相当于汉语的“的”字结构。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取量词和修饰、限制成分\n    2. 翻译量词和修饰、限制成分\n    3. 结合成“修饰、限制成分 + 的 + 量词”的结构\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取量词和修饰、限制成分\n    classifier, modifier = extract_classifier_and_modifier(source_sentence)\n\n    # 2. 将量词和修饰、限制成分翻译成汉语\n    classifier_in_chinese = translate(classifier, dictionary)\n    modifier_in_chinese = translate(modifier, dictionary)\n\n    # 3. 结合成“修饰、限制成分 + 的 + 量词”的结构\n    target_phrase = modifier_in_chinese + \"的\" + classifier_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"classifier_modifier\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-105af5a",
+  "description": "述宾词组是由述语和宾语构成的词组。壮语在特定的句式里, 述宾词组中动作行为所支配或涉及的对象还可以由量词来充当。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：述宾词组是由述语和宾语构成的词组。壮语在特定的句式里, 述宾词组中动作行为所支配或涉及的对象还可以由量词来充当。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取述语和宾语\n    2. 翻译述语和宾语\n    3. 在宾语前加上“一”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取述语和宾语\n    verb, object = extract_verb_and_object(source_sentence)\n\n    # 2. 将述语和宾语翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n    object_in_chinese = translate(object, dictionary)\n\n    # 3. 在宾语前加上“一”\n    modified_object_in_chinese = \"一\" + object_in_chinese\n\n    # 4. 将翻译后的述语和宾语结合\n    target_phrase = verb_in_chinese + modified_object_in_chinese\n\n    # 5. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_object\": target_phrase})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-106163d",
+  "description": "象声补语———一般由象声词充当, 放在动词之后, 以助词dwk来连接的, 并具有描绘的作用。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：象声补语———一般由象声词充当, 放在动词之后, 以助词dwk来连接的, 并具有描绘的作用。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取动词、助词“dwk”和象声词\n    2. 翻译动词和象声词\n    3. 将象声词放在动词前面，并加上“地一声”\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取动词、助词“dwk”和象声词\n    verb, onomatopoeia = extract_verb_and_onomatopoeia(source_sentence)\n\n    # 2. 将动词和象声词翻译成汉语\n    verb_in_chinese = translate(verb, dictionary)\n    onomatopoeia_in_chinese = translate(onomatopoeia, dictionary)\n\n    # 3. 将象声词放在动词前面，并加上“地一声”\n    modified_phrase_in_chinese = f\"“{onomatopoeia_in_chinese}”地一声{verb_in_chinese}\"\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"verb_onomatopoeia\": modified_phrase_in_chinese})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-1070725",
+  "description": "原因补语———一般由名词、形容词、动词充当, 放在不及物动词之后, 用于说明动作的原因。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：原因补语———一般由名词、形容词、动词充当, 放在不及物动词之后, 用于说明动作的原因。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 提取不及物动词和原因补语\n    2. 翻译不及物动词和原因补语\n    3. 结合不及物动词和原因补语，形成完整的动作描述\n    4. 翻译剩余部分\n    \"\"\"\n\n    # 1. 提取不及物动词和原因补语\n    intransitive_verb, reason_complement = extract_intransitive_verb_and_reason(source_sentence)\n\n    # 2. 将不及物动词和原因补语翻译成汉语\n    intransitive_verb_in_chinese = translate(intransitive_verb, dictionary)\n    reason_complement_in_chinese = translate(reason_complement, dictionary)\n\n    # 3. 结合不及物动词和原因补语，形成完整的动作描述\n    action_description = intransitive_verb_in_chinese + \"于\" + reason_complement_in_chinese\n\n    # 4. 如果句子还有其他部分没有翻译完成，则完成句子剩余部分的翻译\n    target_sentence = translate(source_sentence, dictionary, translated_part={\"action_description\": action_description})\n\n    return target_sentence\n\n    "
+ },
+ {
+  "rule_id": "rule-108cd35",
+  "description": "壮语的dawz字句与汉语的“把” 字句相当, 都具有将动词所涉及的对象提到动词之前的功能。",
+  "code": "def apply_rule(source_sentence, dictionary):\n    \"\"\"\n    语法规则：壮语的dawz字句与汉语的“把”字句相当, 都具有将动词所涉及的对象提到动词之前的功能。\n    应用此规则将壮语翻译为汉语的步骤如下：\n    1. 删除句子中的“dawz”\n    2. 提取动词和其涉及的对象\n    3. 翻译动词和对象\n    4. 在对象前加上“把”\n    5. 翻译剩余部分\n    \"\"\"\n\n    # 1. 删除句子中的“dawz”\n    source_sentence = source_sentence.replace(\"Dawz\", \"\").strip()\n\n    # 2. 提取动词和其涉及的对象\n    object_phrase, verb_phrase = extract_object_and_verb(source_sentence)\n\n    # 3. 将动词和对象翻译成汉语\n    object_phrase_in_chinese = translate(object_phrase, dictionary)\n    verb_phrase_in_chinese = translate(verb_phrase, dictionary)\n\n    # 4. 在对象前加上“把”\n    modified_object_phrase_in_chinese = \"把\" + object_phrase_in_chinese\n\n    # 5. 组合翻译后的句子\n    target_sentence = modified_object_phrase_in_chinese + verb_phrase_in_chinese\n\n    return target_sentence\n\n    "
+ }
+]

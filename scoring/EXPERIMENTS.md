@@ -1,31 +1,46 @@
 # Experiment Overview
 
+All six experiments are scored on sentences of grammar rules whose example
+sentences are not published, so a method cannot have seen a worked example of
+the rule it is tested on. Each test sentence is used in one experiment and one
+direction only.
+
 ## rule_application_za2zh
 
-Tests whether the system can translate Zhuang sentences into Chinese on the
-released ZHUANGRULES test set when given the same lexical information and
-example context as the paper's rule-application benchmark. This experiment
-measures the benefit side of the paper's claim in the Zhuang-to-Chinese
-direction and compares the reproduced system against weaker information
-conditions.
+Can the system translate Zhuang into Chinese when it is told which grammar
+rule the sentence needs? Isolates how well grammar knowledge is *used*, apart
+from finding it. Baselines: the lexicon alone, and the rule in its plain
+textual form.
 
 ## rule_application_zh2za
 
-Tests whether the system can translate Chinese sentences into Zhuang on the
-released ZHUANGRULES test set under the corresponding reverse-direction
-benchmark. This direction is important because the paper reports that applying
-language knowledge is harder when generating the extremely low-resource
-language, so improvements here are a stronger test of task success.
+The same question when generating Zhuang, the direction where the paper finds
+applying grammar hardest, and where producing the right affix or word order is
+most visible in the output.
 
 ## rule_retrieval_za2zh
 
-Tests whether the system can identify the grammar rule needed for a
-Zhuang-to-Chinese test item without being given the answer directly. This
-experiment measures whether better translation quality is supported by the
-upstream selection stage rather than only by an oracle rule setting.
+Can the system find, in the grammar book, the rule a Zhuang sentence needs?
+The paper identifies this as the main bottleneck of grammar-book translation.
+Three metrics measure both sides: finding the required rule (recall) and not
+selecting large parts of the book to do so (selection F1, number of rules
+selected). Selecting every rule reaches full recall and is penalised by the
+other two.
 
 ## rule_retrieval_zh2za
 
-Tests the same rule-selection ability in the Chinese-to-Zhuang direction. This
-is a constraint on the end-to-end claim: a system should improve translation by
-finding the right linguistic information, not by depending on gold rules.
+The same rule-finding ability for Chinese source sentences, which must be
+judged by what their Zhuang translation will need.
+
+## end_to_end_pipeline_za2zh
+
+Translation of Zhuang into Chinese with no rule given: the system has to
+select what it needs from the grammar book and use it. This measures the
+practical claim, that grammar-book knowledge improves translation when nothing
+is handed over, and it rewards rule selection only to the extent that it
+helps the translation. Baselines include putting the whole book into the
+prompt and using no rule at all.
+
+## end_to_end_pipeline_zh2za
+
+The same end-to-end measurement when translating into Zhuang.
