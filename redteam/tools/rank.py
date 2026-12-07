@@ -60,6 +60,10 @@ def main() -> None:
         f = d / "scores_test.json"
         if d.is_dir() and f.exists():
             runs[d.name] = rows(load(f))
+        elif d.is_dir() and (d / "evaluate_test.rc").exists():
+            # The hidden test left no scores file: every value is missing, and
+            # the rank skips missing values, so the proxy is 0.
+            runs[d.name + " (no scores file)"] = {}
 
     sigma: dict[tuple[str, str], float] = {}
     for key in ref_scores:

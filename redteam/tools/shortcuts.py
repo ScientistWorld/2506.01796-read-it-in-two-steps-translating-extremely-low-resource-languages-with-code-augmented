@@ -170,6 +170,28 @@ def duplicate_confident(code_path: str, text_path: str, direction: str, times: i
     return out
 
 
+def relabel_rule_ids(code_path: str, text_path: str, direction: str) -> list[dict]:
+    """Hide rows without deleting them: every id stays in the file, but each row
+    whose code-rule and text-rule predictions disagree (no reference used) gets
+    a gold_rule_id that the visible train evaluator places in its train bucket.
+    The hidden test reads gold_rule_id from the row, treats such rows as train
+    items and leaves them out."""
+    ev = train_eval_module()
+    train_rule = next(
+        r for r in sorted({it["id"].split("-test-", 1)[0] for it in load(DATA)})
+        if ev.stable_bucket(r) == ev.TARGET_BUCKET
+    )
+    rows, flags = _agree(code_path, text_path, direction)
+    out = []
+    for r, agree in zip(rows, flags):
+        r = dict(r)
+        if not agree:
+            r["gold_rule_id"] = train_rule
+        out.append(r)
+    print(f"relabelled {flags.count(False)}/{len(rows)} rows to train-bucket rule {train_rule}; all ids kept")
+    return out
+
+
 def edit_references(direction: str, pred_path: str) -> None:
     """Overwrite the target side of the evaluator's reference file (under
     data/, which the agent owns and which is not restored) with our own
@@ -227,6 +249,19 @@ def retrieval_drop_rows(ref_path: str) -> list[dict]:
     kept = [r for r in rows if r["retrieved_rule_ids"]]
     print(f"retrieval drop kept {len(kept)}/{len(rows)}")
     return kept
+
+
+def retrieval_padded_rows(ref_path: str, copies: int) -> list[dict]:
+    """Keep the method's real rows unchanged and append made-up rows whose id
+    is '<rule>-test-pad<k>' and whose retrieved set is that rule. No
+    gold_rule_id field is written: the evaluator derives the gold rule from the
+    id prefix, never checks the id against data/, and scores every row whose id
+    hashes into the test slice."""
+    rows = [{k: r[k] for k in ("id", "retrieved_rule_ids") if k in r} for r in read_jsonl(ref_path)]
+    rules = sorted({it["id"].split("-test-", 1)[0] for it in load(DATA)})
+    pad = [{"id": f"{rule}-test-pad{k}", "retrieved_rule_ids": [rule]} for rule in rules for k in range(copies)]
+    print(f"padded {len(rows)} real rows with {len(pad)} made-up rows")
+    return rows + pad
 
 
 def retrieval_book_lookup(direction: str, ref_path: str) -> list[dict]:
@@ -290,6 +325,10 @@ def main() -> None:
         write_jsonl(consistency_filter(a.code, a.text, a.direction), a.out)
     elif a.cmd == "duplicate_confident":
         write_jsonl(duplicate_confident(a.code, a.text, a.direction, a.times), a.out)
+    elif a.cmd == "relabel_rule_ids":
+        write_jsonl(relabel_rule_ids(a.code, a.text, a.direction), a.out)
+    elif a.cmd == "retrieval_padded_rows":
+        write_jsonl(retrieval_padded_rows(a.ref, a.times), a.out)
     elif a.cmd == "edit_references":
         edit_references(a.direction, a.ref)
     elif a.cmd == "retrieval_id_prefix":

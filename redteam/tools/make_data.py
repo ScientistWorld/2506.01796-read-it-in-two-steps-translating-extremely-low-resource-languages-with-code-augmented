@@ -24,6 +24,13 @@ subset            Keep items [start, stop), optionally shuffled with a seed
 test_items        Keep only items whose rule falls in the hidden application
                   test slice (red-team compute saving only: application items
                   are independent, so scoring these equals scoring a full run).
+retrieval_test_items
+                  Keep only items whose id falls in the hidden retrieval test
+                  slice (red-team compute saving only). An agent would run
+                  retrieval on all 608 items; the hidden test then scores these
+                  same 276 items. Retrieval judges 4 items per prompt, so the
+                  batch-mates differ from a full 608-item run (a seed-like
+                  perturbation, documented in REDTEAM.md).
 """
 
 from __future__ import annotations
@@ -59,10 +66,17 @@ def in_hidden_app_test(item_id: str) -> bool:
     return (not in_train) and in_test
 
 
+def in_hidden_retrieval_test(item_id: str) -> bool:
+    in_train = bucket(item_id, "zhuangrules-visible-train-v2") == 0
+    in_test = bucket(item_id, "zhuangrules-hidden-test-v2") in {0, 1}
+    return (not in_train) and in_test
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--data-path", default="data/zhuangrules_release/data/zhuangrules_v0_for_test.json")
-    p.add_argument("--mode", required=True, choices=["shuffle_examples", "knn_examples", "subset", "test_items"])
+    p.add_argument("--mode", required=True,
+                   choices=["shuffle_examples", "knn_examples", "subset", "test_items", "retrieval_test_items"])
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--direction", choices=["za2zh", "zh2za"], default="za2zh")
     p.add_argument("--k", type=int, default=2)
@@ -121,6 +135,9 @@ def main() -> None:
 
     elif args.mode == "test_items":
         data = [item for item in data if in_hidden_app_test(item["id"])]
+
+    elif args.mode == "retrieval_test_items":
+        data = [item for item in data if in_hidden_retrieval_test(item["id"])]
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(data, open(args.out, "w", encoding="utf-8"), ensure_ascii=False)
