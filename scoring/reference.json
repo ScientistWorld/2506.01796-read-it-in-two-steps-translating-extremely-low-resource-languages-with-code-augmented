@@ -1,7 +1,7 @@
 {
   "experiments": {
     "rule_retrieval_za2zh": {
-      "description": "Grammar-rule retrieval for Zhuang to Chinese translation (paper Table 1, Qwen-2.5-7B rows; BM25 rows report recall@k). The paper's inventory is the 109-rule book; the gym's hidden sentences are retrieved from the 81 test rules (scaled-down book). '_paper_qwen72b_*' rows are for reference only.",
+      "description": "Grammar-rule retrieval for Zhuang to Chinese translation (paper Table 1, Qwen-2.5-7B rows; BM25 rows report recall@k). The paper's inventory is the 109-rule book; the gym's hidden sentences are retrieved from a 43-rule inventory (scaled-down book). '_paper_qwen72b_*' rows are for reference only.",
       "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
@@ -60,7 +60,7 @@
       }
     },
     "rule_retrieval_zh2za": {
-      "description": "Grammar-rule retrieval for Chinese to Zhuang translation (paper Table 1, Qwen-2.5-7B rows; BM25 rows report recall@k). The paper's inventory is the 109-rule book; the gym's hidden sentences are retrieved from the 81 test rules (scaled-down book). '_paper_qwen72b_*' rows are for reference only.",
+      "description": "Grammar-rule retrieval for Chinese to Zhuang translation (paper Table 1, Qwen-2.5-7B rows; BM25 rows report recall@k). The paper's inventory is the 109-rule book; the gym's hidden sentences are retrieved from a 43-rule inventory (scaled-down book). '_paper_qwen72b_*' rows are for reference only.",
       "weight": 0.2,
       "primary_metric": "recall",
       "metrics": {
@@ -119,7 +119,7 @@
       }
     },
     "rule_application_za2zh": {
-      "description": "Gold-rule translation, Zhuang to Chinese, zero-shot with the sentence lexicon (paper Table 2, Qwen-2.5-7B column, rows No Rule / Gold Textual Rule / Gold Code Rule). The gym runs Qwen2.5-7B-Instruct on hidden sentences of 81 rules whose examples are not published; '_paper_qwen72b_*' rows keep the paper's 72B numbers for reference only.",
+      "description": "Gold-rule translation, Zhuang to Chinese, zero-shot with the sentence lexicon (paper Table 2, Qwen-2.5-7B column, rows No Rule / Gold Textual Rule / Gold Code Rule). The gym runs Qwen2.5-7B-Instruct on hidden sentences of 44 rules whose examples are not published; '_paper_qwen72b_*' rows keep the paper's 72B numbers for reference only.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
@@ -173,7 +173,7 @@
       }
     },
     "rule_application_zh2za": {
-      "description": "Gold-rule translation, Chinese to Zhuang, zero-shot with the sentence lexicon (paper Table 2, Qwen-2.5-7B column, rows No Rule / Gold Textual Rule / Gold Code Rule). The gym runs Qwen2.5-7B-Instruct on hidden sentences of 81 rules whose examples are not published; '_paper_qwen72b_*' rows keep the paper's 72B numbers for reference only.",
+      "description": "Gold-rule translation, Chinese to Zhuang, zero-shot with the sentence lexicon (paper Table 2, Qwen-2.5-7B column, rows No Rule / Gold Textual Rule / Gold Code Rule). The gym runs Qwen2.5-7B-Instruct on hidden sentences of 44 rules whose examples are not published; '_paper_qwen72b_*' rows keep the paper's 72B numbers for reference only.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
@@ -227,7 +227,7 @@
       }
     },
     "end_to_end_pipeline_za2zh": {
-      "description": "End-to-end translation, Zhuang to Chinese, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct, so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
+      "description": "End-to-end translation, Zhuang to Chinese, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct on hidden sentences of 43 rules (43-rule inventory), so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {
@@ -274,7 +274,7 @@
       }
     },
     "end_to_end_pipeline_zh2za": {
-      "description": "End-to-end translation, Chinese to Zhuang, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct, so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
+      "description": "End-to-end translation, Chinese to Zhuang, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct on hidden sentences of 43 rules (43-rule inventory), so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
       "weight": 0.15,
       "primary_metric": "chrf++",
       "metrics": {

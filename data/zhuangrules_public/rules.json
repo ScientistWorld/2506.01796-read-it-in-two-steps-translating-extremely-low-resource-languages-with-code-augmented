@@ -101,7 +101,7 @@
  },
  {
   "rule_id": "rule-11794",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语中指代人的名词或代词在表示复数时，需通过在单数词前添加集体量词“gyoengq”（群）以构成对应的复数形式。",
   "keywords": [
    "名词",
@@ -122,7 +122,7 @@
  },
  {
   "rule_id": "rule-28ef2",
-  "split": "test",
+  "split": "test_application",
   "description": "壮文中存在复合词，例如“名词＋指示代词”组成的词，此类复合词之间不能加空格，需要连写。",
   "keywords": [
    "名词",
@@ -140,7 +140,7 @@
  },
  {
   "rule_id": "rule-3f6fd",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语的单音节量词能够重叠，额外表示“每一”的含义。",
   "keywords": [
    "单音节量词"
@@ -157,7 +157,7 @@
  },
  {
   "rule_id": "rule-4c5a3",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "在壮语中，当需要强调数量为“一”时，使用单词“ndeu”，并且要将“ndeu”置于“量词＋名词”结构之后。",
   "keywords": [
    "量词",
@@ -176,7 +176,7 @@
  },
  {
   "rule_id": "rule-5877a",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语时间名词的表达具有一定规律性，通过加入特定后缀可以表示特定某天的时间。后缀 -bonz、-lwenz、-neix、-cog、-rawz 分别表示“前天”、“昨天”、“今天”、“明天”和“后天”的时间。",
   "keywords": [
    "时间名词",
@@ -195,7 +195,7 @@
  },
  {
   "rule_id": "rule-64053",
-  "split": "test",
+  "split": "test_application",
   "description": "“yaep ndeu” 意为“一会儿，一下”，在口语中使用频率较高，用来表示时间的短暂性，需要放在句尾。",
   "keywords": [
    "时间"
@@ -269,7 +269,7 @@
  },
  {
   "rule_id": "rule-85c31",
-  "split": "train",
+  "split": "test_application",
   "description": "“nw”用在叙述句末尾，起到强调自己所说内容的作用，用以征求对方的允许或提醒对方注意，类似于汉语中的“……啊”。",
   "keywords": [
    "叙述句"
@@ -282,43 +282,7 @@
    "book": "zhuangyu_jichu_jiaocheng",
    "page": 81
   },
-  "examples": [
-   {
-    "id": "zr172aaaa94f29",
-    "za": "Hawj de naengh gonq nw.",
-    "zh": "先让他坐下啊。",
-    "related_words": {
-     "de": "他",
-     "gonq": "先",
-     "hawj": "让",
-     "naengh": "坐"
-    }
-   },
-   {
-    "id": "zr1cd04e3c33e1",
-    "za": "Gou laeng de ciq bonjsaw ndeu nw.",
-    "zh": "我向他借了本书啊。",
-    "related_words": {
-     "ndeu": "一",
-     "de": "他",
-     "ciq": "借",
-     "gou": "我",
-     "laeng": "向",
-     "bonjsaw": "本书"
-    }
-   },
-   {
-    "id": "zr8c199e41493d",
-    "za": "Gou ma ranz lo nw.",
-    "zh": "我回家了啊。",
-    "related_words": {
-     "gou": "我",
-     "ma": "回来",
-     "lo": "了",
-     "ranz": "家"
-    }
-   }
-  ]
+  "examples": []
  },
  {
   "rule_id": "rule-93d37",
@@ -412,7 +376,7 @@
  },
  {
   "rule_id": "rule-109b97",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "当名词的数量为“一”时，壮语中的量词可以单独作为主语或宾语使用，且不需要与表示“一”的数词 it 或 ndeu 搭配。联系上下文，两个量词之间的动词可以省略。",
   "keywords": [
    "量词",
@@ -432,7 +396,7 @@
  },
  {
   "rule_id": "rule-11ffc2",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语形容词本身可以重叠形成一个新词（即“AA式重叠”），且在其后加上另一个词“bae”以表示语义的加重，进一步增强形容效果。",
   "keywords": [
    "形容词",
@@ -451,7 +415,7 @@
  },
  {
   "rule_id": "rule-12aa44",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语形容词通过在词尾添加叠音音节（即重复形容词的最后一个音节）形成 ABB 式结构，以表示程度的加深。",
   "keywords": [
    "形容词",
@@ -471,7 +435,7 @@
  },
  {
   "rule_id": "rule-135a62",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语词汇“dwk”作为方式助词，相当于“着”，表示动作在进行或状态在持续。“dwk”之前的词或短语往往是动词性的。",
   "keywords": [
    "动词"
@@ -534,7 +498,7 @@
  },
  {
   "rule_id": "rule-15cee2",
-  "split": "train",
+  "split": "test_application",
   "description": "壮语的单纯方位词有AA式的重叠形式，表示动作发展的最高程度。",
   "keywords": [
    "单纯方位词",
@@ -548,32 +512,11 @@
    "book": "zhuangyu_jichu_jiaocheng",
    "page": 49
   },
-  "examples": [
-   {
-    "id": "zr9c6a36573b82",
-    "za": "Hwnj gwnzgwnz bae.",
-    "zh": "到最高一层去。",
-    "related_words": {
-     "gwnz": "上",
-     "bae": "去",
-     "hwnj": "上"
-    }
-   },
-   {
-    "id": "zra8dc687de629",
-    "za": "Haeuj ndawndaw bae.",
-    "zh": "进最里头去。",
-    "related_words": {
-     "haeuj": "进",
-     "ndaw": "里头",
-     "bae": "去"
-    }
-   }
-  ]
+  "examples": []
  },
  {
   "rule_id": "rule-1643c6",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语的单纯方位词有AABB式的重叠形式，表示遍及各处的含义。",
   "keywords": [
    "单纯方位词",
@@ -591,7 +534,7 @@
  },
  {
   "rule_id": "rule-171d1a",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "在壮语中，baih是表示方位的前缀，可以跟一些名词组合，表示方位。",
   "keywords": [
    "前缀"
@@ -661,7 +604,7 @@
  },
  {
   "rule_id": "rule-19c213",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "gonq“先，前”是个副词，表示对动作行为先后的选择。从语法结构上讲，gonq都必须远离主要动词，放到句子末尾。",
   "keywords": [
    "副词",
@@ -679,7 +622,7 @@
  },
  {
   "rule_id": "rule-20b9a1",
-  "split": "train",
+  "split": "test_application",
   "description": "naengz本身无实际意义，但附加在一些时间名词或动量词之后，便含有“每”“全部”“往常”的意思。",
   "keywords": [
    "时间名词",
@@ -693,68 +636,11 @@
    "book": "zhuangyu_jichu_jiaocheng",
    "page": 88
   },
-  "examples": [
-   {
-    "id": "zr0fbabd1cc0d5",
-    "za": "ngoenznaengz",
-    "zh": "每天",
-    "related_words": {
-     "ngoenz": "天"
-    }
-   },
-   {
-    "id": "zr963607c4ed83",
-    "za": "baeznaengz",
-    "zh": "每次",
-    "related_words": {
-     "baez": "次"
-    }
-   },
-   {
-    "id": "zrb0062f96d85b",
-    "za": "donqnaengz",
-    "zh": "每餐",
-    "related_words": {
-     "donq": "餐"
-    }
-   },
-   {
-    "id": "zrb91eac221215",
-    "za": "haemhnaengz",
-    "zh": "每晚",
-    "related_words": {
-     "haemh": "夜晚"
-    }
-   },
-   {
-    "id": "zrbe13f271a16e",
-    "za": "binaengz",
-    "zh": "每年",
-    "related_words": {
-     "bi": "年"
-    }
-   },
-   {
-    "id": "zrcc5c800b4742",
-    "za": "ndwennaengz",
-    "zh": "每月",
-    "related_words": {
-     "ndwen": "月"
-    }
-   },
-   {
-    "id": "zrf76d10e4c6d1",
-    "za": "haetnaengz",
-    "zh": "每早",
-    "related_words": {
-     "haet": "早晨"
-    }
-   }
-  ]
+  "examples": []
  },
  {
   "rule_id": "rule-219b0d",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "ndaek常常被放在相关量词前面，对所描述的对象表达夸张、赞美、惊讶等褒义的语气。",
   "keywords": [
    "量词"
@@ -772,7 +658,7 @@
  },
  {
   "rule_id": "rule-22cd19",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "gij放在名词、指示代词之前，是一个不定量词，相当于“一些，一部分”的意思，表示对一类事物的多数集合体的概括",
   "keywords": [
    "名词",
@@ -791,7 +677,7 @@
  },
  {
   "rule_id": "rule-23c7ea",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "gij放在动词前，起到将该动词名物化的作用，即动词被弱化成为泛化名词，可以充当主语和宾语成分，相当千汉语的“的”字结构。",
   "keywords": [
    "动词",
@@ -810,7 +696,7 @@
  },
  {
   "rule_id": "rule-246bf4",
-  "split": "test",
+  "split": "test_application",
   "description": "gij放在人称代词前，表示领属关系。",
   "keywords": [
    "人称代词",
@@ -888,7 +774,7 @@
  },
  {
   "rule_id": "rule-26442b",
-  "split": "test",
+  "split": "test_application",
   "description": "mbangj的意思是“些，部分”。在疑问句里，mbangj的意义比较模糊，常放在句子未端，主要是表达一种委婉语气。",
   "keywords": [
    "疑问句"
@@ -955,7 +841,7 @@
  },
  {
   "rule_id": "rule-286e4d",
-  "split": "test",
+  "split": "test_application",
   "description": "bae 的本义是动词“去”，bae可以用于句末，作为一个语法化了语气词，是对所要陈述事项的形容性的进一步强调。",
   "keywords": [
    "语气词",
@@ -973,7 +859,7 @@
  },
  {
   "rule_id": "rule-2995f4",
-  "split": "test",
+  "split": "test_application",
   "description": "“……mbouj dwg ha?”的意思是“……不是吗？”。反问疑问句的语气词要用ha。",
   "keywords": [
    "反问疑问句"
@@ -990,7 +876,7 @@
  },
  {
   "rule_id": "rule-30bb10",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "“…… bae …… ma”表示某一动作行为的反复性，在词序上跟汉语的＂……来……去“正好相反。",
   "keywords": [],
   "difficulty": "easy",
@@ -1005,7 +891,7 @@
  },
  {
   "rule_id": "rule-31cd57",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "“baez …… couh ……”表示“一……就……”。",
   "keywords": [],
   "difficulty": "medium",
@@ -1020,7 +906,7 @@
  },
  {
   "rule_id": "rule-32b471",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "购物询价或类似情况时，壮语量词可以单独放在句末，相当于“每”“一”。",
   "keywords": [
    "量词"
@@ -1038,7 +924,7 @@
  },
  {
   "rule_id": "rule-33b87f",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语中表达“先做某事”用“…… gonq”，壮语中也有汉语借词sien“先”，可以两者结合表达一个共同的意思。",
   "keywords": [],
   "difficulty": "medium",
@@ -1054,7 +940,7 @@
  },
  {
   "rule_id": "rule-3411dc",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "dwk是结构助词，补语标记词，相当于汉语的“得”，后边跟着一个补语。",
   "keywords": [
    "结构助词",
@@ -1237,7 +1123,7 @@
  },
  {
   "rule_id": "rule-36b099",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "saek后往往要接一个数量短语，表示仅仅是一个概数或是一个概略的时间，且数最极少。当后面的数目为“一”时，那么这个“一”也可以省略。也常与song（二）结合表示概数，与汉语的“一二”相当。",
   "keywords": [
    "数量短语",
@@ -1258,7 +1144,7 @@
  },
  {
   "rule_id": "rule-37c954",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "“…… bae di”的意思是“……了一点儿”，常用放在形容词之后，表示与预期的目标效果相比，超过了或尚未达到适当的程度。",
   "keywords": [
    "形容词"
@@ -1341,7 +1227,7 @@
  },
  {
   "rule_id": "rule-39553d",
-  "split": "test",
+  "split": "test_application",
   "description": "baenz 后往往接一个集体量词或数量词组的，表示这个集体量词或数最词组所代表的人或事物都怎么样怎么样了，与汉语的“全部、整个、整整、好”相当。",
   "keywords": [
    "集体量词",
@@ -1360,7 +1246,7 @@
  },
  {
   "rule_id": "rule-40e429",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "baenz可以当动词“成为，生成”。对于得了什么疾病，一般都用baenz来表示。",
   "keywords": [
    "动词"
@@ -1377,7 +1263,7 @@
  },
  {
   "rule_id": "rule-411f71",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "“dwk”可以用作表示动作或状态持续的意思，相当于汉语中的“着”。",
   "keywords": [
    "动作持续",
@@ -1395,7 +1281,7 @@
  },
  {
   "rule_id": "rule-423a6c",
-  "split": "test",
+  "split": "test_application",
   "description": "“yied …… yied ……”表示随着时间的推移或事物的发展，数量或程度逐渐增加或减少，类似于汉语中的“越来越……”。",
   "keywords": [],
   "difficulty": "easy",
@@ -1410,7 +1296,7 @@
  },
  {
   "rule_id": "rule-43735a",
-  "split": "test",
+  "split": "test_application",
   "description": "“aeu”一般用于主要动词短语之后，是对某一动作行为方式的选择，表”采取……方式”的意思。",
   "keywords": [
    "动词短语"
@@ -1427,7 +1313,7 @@
  },
  {
   "rule_id": "rule-44de0c",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "“gvaq”是壮语中用来表示比较的介词，类似于汉语中的“比”，用于表达比较性状和程度的句子结构。其句式为“A + 形容词及其短语 + gvaq + B”。",
   "keywords": [
    "比较",
@@ -1445,7 +1331,7 @@
  },
  {
   "rule_id": "rule-45d1c0",
-  "split": "test",
+  "split": "test_application",
   "description": "naj可以放在时间名词后面，要表达下一个同等时间的概念时。",
   "keywords": [
    "时间名词"
@@ -1462,7 +1348,7 @@
  },
  {
   "rule_id": "rule-460832",
-  "split": "train",
+  "split": "test_application",
   "description": "baenz表示掌握（会）某种技能，放在动词短语之后。与baenz相对的、更高一级的是ak，表示具有很高的技能。",
   "keywords": [],
   "difficulty": "hard",
@@ -1474,66 +1360,11 @@
    "book": "zhuangyu_jichu_jiaocheng",
    "page": 169
   },
-  "examples": [
-   {
-    "id": "zr2bfe152343b6",
-    "za": "De youzyungj baenz.",
-    "zh": "他会游泳。",
-    "related_words": {
-     "de": "他",
-     "youzyungj": "游泳"
-    }
-   },
-   {
-    "id": "zr5f2ec48f5605",
-    "za": "De danz gimz baenz.",
-    "zh": "她会弹钢琴。",
-    "related_words": {
-     "de": "她",
-     "danz": "弹",
-     "gimz": "钢琴"
-    }
-   },
-   {
-    "id": "zr6b49263d8ca0",
-    "za": "Aenban raeuz de dwk lamzgiuz ak.",
-    "zh": "在我们班他最会打篮球。",
-    "related_words": {
-     "dwk": "打",
-     "raeuz": "我们",
-     "de": "他",
-     "lamzgiuz": "篮球",
-     "aenban": "班"
-    }
-   },
-   {
-    "id": "zra9caf0b57089",
-    "za": "De daj iq couh doeg saw ak.",
-    "zh": "他从小就学习好。",
-    "related_words": {
-     "couh": "就",
-     "daj": "从",
-     "doeg": "读",
-     "iq": "小",
-     "saw": "书",
-     "de": "他"
-    }
-   },
-   {
-    "id": "zre09d31cd251d",
-    "za": "Gou gangj Vahcuengh baenz.",
-    "zh": "我会说壮语。",
-    "related_words": {
-     "gou": "我",
-     "vahcuengh": "壮语",
-     "gangj": "说"
-    }
-   }
-  ]
+  "examples": []
  },
  {
   "rule_id": "rule-479b9a",
-  "split": "test",
+  "split": "test_application",
   "description": "“gonq ……”意思是“……之前”，“laeng ……”意思是“……之后”，用于表示动作行为的先后。",
   "keywords": [],
   "difficulty": "medium",
@@ -1548,7 +1379,7 @@
  },
  {
   "rule_id": "rule-487912",
-  "split": "test",
+  "split": "test_application",
   "description": "dox+一般动词，表示动作行为是由甲乙双方相互进行的。",
   "keywords": [
    "动词"
@@ -1615,7 +1446,7 @@
  },
  {
   "rule_id": "rule-508dd7",
-  "split": "test",
+  "split": "test_application",
   "description": "dox＋形容词（心理），表示甲乙双方的心理活动方面的交互状态。但结合后，原来的形容词性词根已基本变为动词性，具有了动词的性质。",
   "keywords": [
    "形容词",
@@ -1720,7 +1551,7 @@
  },
  {
   "rule_id": "rule-52ee4f",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语中，mbiengj(“半”) 可以放在“东、西, 左、右, 上、下” 方位词前，可以说mbiengj的作用与baih(“边” 或“面”)基本相当。",
   "keywords": [
    "方位词"
@@ -1738,7 +1569,7 @@
  },
  {
   "rule_id": "rule-538a08",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语除在特定的语境下， 为表示强调或夸张，也可以重叠量词以外的名词。这样的重叠形式主要有两种，一种是AA式，另一种是AABB式。",
   "keywords": [
    "名词",
@@ -1761,7 +1592,7 @@
  },
  {
   "rule_id": "rule-542dc4",
-  "split": "train",
+  "split": "test_retrieval",
   "description": "壮语中有一种习惯用语AA + guhmaz + A， 若这种重叠形式中的A为名词，则往往表示谦虚的客套话，类似汉语中的“什么A不A的”。",
   "keywords": [
    "名词"
@@ -1775,36 +1606,11 @@
    "book": "zhuangyu_tonglun",
    "page": 172
   },
-  "examples": [
-   {
-    "id": "zr04f3bad0afb1",
-    "za": "nohnoh guhmaz noh",
-    "zh": "什么肉不肉的",
-    "related_words": {
-     "noh": "肉"
-    }
-   },
-   {
-    "id": "zr80a4e1e39cfc",
-    "za": "bitbit guhmaz bit",
-    "zh": "什么笔不笔的",
-    "related_words": {
-     "bit": "笔"
-    }
-   },
-   {
-    "id": "zr9a0499b7de0b",
-    "za": "ngaenzngaenz guhmaz ngaenz",
-    "zh": "什么钱不钱的",
-    "related_words": {
-     "ngaenz": "钱"
-    }
-   }
-  ]
+  "examples": []
  },
  {
   "rule_id": "rule-555234",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语在表示复数时, 通常在该名词前加一个集体量词“gyoengq”。",
   "keywords": [
    "名词",
@@ -1823,7 +1629,7 @@
  },
  {
   "rule_id": "rule-565a76",
-  "split": "test",
+  "split": "test_application",
   "description": "在“mbouj + A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“没有A和B”。",
   "keywords": [
    "副词",
@@ -1841,7 +1647,7 @@
  },
  {
   "rule_id": "rule-578be9",
-  "split": "test",
+  "split": "test_application",
   "description": "在“A + mbouj + B”式结构中，壮语副词的mbouj“不”可以置于属性相近的名词前的，表示否定，意思是“A和B都没有”。",
   "keywords": [
    "副词",
@@ -1859,7 +1665,7 @@
  },
  {
   "rule_id": "rule-584a2b",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "在“mbouj + A + cix + B”式结构中，壮语副词的mbouj“不”和cix“即、就”可以置于属性相近的名词前的，表示选择，意思是“不是A就是B”。",
   "keywords": [
    "副词",
@@ -1877,7 +1683,7 @@
  },
  {
   "rule_id": "rule-59f5ec",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "动词可以通过肯定否定相叠的方式，构成“A mbouj A”的结构，表示疑问。",
   "keywords": [
    "动词",
@@ -1895,7 +1701,7 @@
  },
  {
   "rule_id": "rule-603074",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "动词后边一般能直接加上时态助词dwk“着”、liux“了”， 分别表示正在进行、完成的时态。",
   "keywords": [
    "动词",
@@ -1916,7 +1722,7 @@
  },
  {
   "rule_id": "rule-611ec0",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "动词后边一般能在后面带上时态助词gvaq“过”，表示经历时态。但壮汉语在结构上略有不同, 壮语的gvaq置于述宾词组之后，汉语的“过” 则紧贴着动词之后。",
   "keywords": [
    "动词",
@@ -1937,7 +1743,7 @@
  },
  {
   "rule_id": "rule-628329",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语有一种习惯用语AA + guhmaz + A， 其中A为动词。这种重叠形式往往带有“ 训斥或劝慰” 的意思, 要求对方放弃某种行为，相当于汉语中的“A什么A”。",
   "keywords": [
    "动词"
@@ -2020,7 +1826,7 @@
  },
  {
   "rule_id": "rule-641594",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语中大部分单音的行为动词都能够加上声母相同、韵母为-awq (或-ak、-ag）的词尾音节, 表示“催促、干脆、索性、随便” 等附加的意义。这些词尾音节的声母与前面动词要保持一致。壮语动词的这些AB式结构, 可以通过“A + E + AB” 的方式来表示因时间紧急而催促对方赶快采取某种行动, 不要拖延, 本身具有“催促的、不计后果的”意义, 其中的E是个固定音节, 声母与动词相同, 韵母一般用i。",
   "keywords": [
    "动词",
@@ -2041,7 +1847,7 @@
  },
  {
   "rule_id": "rule-653b62",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语有些单音及物动词前可以加上词头daj- 。这是动词标志的一种, 表示及物动词不仅变成了不及物动词, 而且还扩大其意义范围。",
   "keywords": [
    "动词",
@@ -2061,7 +1867,7 @@
  },
  {
   "rule_id": "rule-664132",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "在“A + 量词 + dawz + 量词”结构中, A 是主要动词, dawz 则是说明在为A 的下一个动作做准备。这种格式都是用于强调某一动作行为的重复性, 在特定语境下, 含有“ 贪婪、霸占” 等贬义。",
   "keywords": [
    "动词",
@@ -2131,7 +1937,7 @@
  },
  {
   "rule_id": "rule-68f249",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语中，将形容词本身重叠，表示语意的加重。一般构成“AA”式结构，并在后边加上bae，以加强其形容性，类似于汉语中的“儿的”。",
   "keywords": [
    "形容词",
@@ -2185,7 +1991,7 @@
  },
  {
   "rule_id": "rule-705ef3",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语几乎所有的单音形容词都可以带后附音节，构成AB式的。形容词还有一种在AB式的基础上嵌入一个音节的格式, 即ACAB式，这里C 就是那个被嵌入的音节。嵌音C的声母要随词根A 音节声母的变化而变化, 保持一致，只有韵母固定为i。",
   "keywords": [
    "形容词",
@@ -2206,7 +2012,7 @@
  },
  {
   "rule_id": "rule-712605",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "修饰语（词或词组）作中心语（词或词组）的修饰或限制时, 壮语中心语在前, 修饰语于后。",
   "keywords": [
    "形容词",
@@ -2224,7 +2030,7 @@
  },
  {
   "rule_id": "rule-7267d7",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语形容词中的嗅觉类和部分视觉类可以活用为动词。",
   "keywords": [
    "形容词",
@@ -2242,7 +2048,7 @@
  },
  {
   "rule_id": "rule-73a702",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语序数词的一种构成方法是在基数词前加词头daih (第)、co (初)。",
   "keywords": [
    "序数词",
@@ -2262,7 +2068,7 @@
  },
  {
   "rule_id": "rule-74357f",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语序数词放在在时间名词、亲属称谓名词或一些量词之后。",
   "keywords": [
    "序数词",
@@ -2282,7 +2088,7 @@
  },
  {
   "rule_id": "rule-75227c",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "分数词是表示单位在整体中所占的比例的词, 其形式为“... faen cih ...”，类似于汉语的“几分之几”。",
   "keywords": [
    "分数词"
@@ -2419,7 +2225,7 @@
  },
  {
   "rule_id": "rule-781297",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语的序数词一般放在量词之后。",
   "keywords": [
    "序数词",
@@ -2438,7 +2244,7 @@
  },
  {
   "rule_id": "rule-794cd0",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语数词bak“百”、cien“千”、fanh“万”、ik“亿”前面的数词为it“一” 时, 能直接与量词结合, 数词it“一”一般省略。",
   "keywords": [
    "数词",
@@ -2457,7 +2263,7 @@
  },
  {
   "rule_id": "rule-8019fb",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语的数词放在某些动词之后, 表示动作行为的次序。",
   "keywords": [
    "数词",
@@ -2475,7 +2281,7 @@
  },
  {
   "rule_id": "rule-81f371",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语中ndeu和it都表示“一”。表示序数或概数时, 用it而不用ndeu。",
   "keywords": [
    "数词",
@@ -2495,7 +2301,7 @@
  },
  {
   "rule_id": "rule-82114a",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语中ndeu和it都表示“一”。bak“百”、cien“千”、fanh“ 万”、ik“ 亿” 等词后边不带零头, 表示整数时, 可用ndeu, 也可用it, 但ndeu 要置后, it 则要置前。",
   "keywords": [
    "数词"
@@ -2513,7 +2319,7 @@
  },
  {
   "rule_id": "rule-8308a7",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语中ndeu和it都表示“一”。与量词结合时, ndeu 常放在后边, it 则放在前。",
   "keywords": [
    "数词",
@@ -2532,7 +2338,7 @@
  },
  {
   "rule_id": "rule-84f479",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语中ndeu和it都表示“一”，ngeih和song都表示“二”。无论是阳历还是阴历, 只能用it和ngeih来表示, 而不能用ndeu和song。",
   "keywords": [
    "数词"
@@ -2733,7 +2539,7 @@
  },
  {
   "rule_id": "rule-87877a",
-  "split": "test",
+  "split": "test_application",
   "description": "在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。计数或表示序数时, 一般用haj和roek，而不用ngux和loeg。但表示亲属排行时, 一般用ngux、loeg 而不用haj、roek。",
   "keywords": [
    "数词",
@@ -2752,7 +2558,7 @@
  },
  {
   "rule_id": "rule-88dc97",
-  "split": "test",
+  "split": "test_application",
   "description": "在壮语中，haj和ngux都表示数字五，roek和loeg都表示数字六。表示日期时, 阳历一般用haj、roek, 而不用ngux、loeg。但阴历的表示法则相反, 一般用ngux、loeg 而不用haj、roek。",
   "keywords": [
    "数词",
@@ -2770,7 +2576,7 @@
  },
  {
   "rule_id": "rule-89b861",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "一些数量词组（数词+量词）也可以重叠使用, 重叠后表示某一动作行为的次序。当数量词组的数词为“一” 时, 一般不用it而被baez“次”取代。",
   "keywords": [
    "数词",
@@ -2791,7 +2597,7 @@
  },
  {
   "rule_id": "rule-905928",
-  "split": "test",
+  "split": "test_application",
   "description": "量词可作为名词的前缀，具有区分类别的作用。boux-这一前缀表示人物。",
   "keywords": [
    "量词",
@@ -2878,7 +2684,7 @@
  },
  {
   "rule_id": "rule-929412",
-  "split": "test",
+  "split": "test_application",
   "description": "量词可作为名词的前缀，能使动词名词化。",
   "keywords": [
    "量词",
@@ -2899,7 +2705,7 @@
  },
  {
   "rule_id": "rule-930b3f",
-  "split": "train",
+  "split": "test_retrieval",
   "description": "量词可作为名词的前缀，用于确定同音词的意义。",
   "keywords": [
    "量词",
@@ -2916,48 +2722,11 @@
    "book": "zhuangyu_tonglun",
    "page": 187
   },
-  "examples": [
-   {
-    "id": "zr0ce3b9a129f0",
-    "za": "duzbit",
-    "zh": "鸭子",
-    "related_words": {
-     "bit": "笔；鸭子",
-     "duz": "只"
-    }
-   },
-   {
-    "id": "zr6acfd3cafab4",
-    "za": "gonjbit",
-    "zh": "笔",
-    "related_words": {
-     "gonj": "支",
-     "bit": "笔；鸭子"
-    }
-   },
-   {
-    "id": "zr7e6b41773816",
-    "za": "cihsaw",
-    "zh": "字",
-    "related_words": {
-     "saw": "书；字",
-     "cih": "个"
-    }
-   },
-   {
-    "id": "zr9b4ac3ce3a67",
-    "za": "bonjsaw",
-    "zh": "书",
-    "related_words": {
-     "saw": "书；字",
-     "bonj": "本"
-    }
-   }
-  ]
+  "examples": []
  },
  {
   "rule_id": "rule-949e52",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语疑问代词与名词结合时, 位置在名词之后。",
   "keywords": [
    "疑问代词",
@@ -2975,7 +2744,7 @@
  },
  {
   "rule_id": "rule-954e4e",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语代词gag“自己” 与第一/第二/第三人称代词结合时, 放在第一/第二/第三代词前或后均可, 但意义各不相同。放在前面的表示“仅、只” 的意思。放在后面的表示“自己” 的意思。",
   "keywords": [
    "代词",
@@ -2996,7 +2765,7 @@
  },
  {
   "rule_id": "rule-964c21",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语指示代词与量词结合时, 位置在量词后，构成“量词 + 名词 + 指示代词”或者“量词 + 指示代词”的结构。",
   "keywords": [
    "指示代词",
@@ -3015,7 +2784,7 @@
  },
  {
   "rule_id": "rule-97f41c",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语疑问代词能修饰量词, 位置在量词之后。",
   "keywords": [
    "疑问代词",
@@ -3033,7 +2802,7 @@
  },
  {
   "rule_id": "rule-98d511",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语中，可以构成“yied + 量词 + yied + 形容词”的结构，表示比较、递进的关系。",
   "keywords": [
    "量词",
@@ -3051,7 +2820,7 @@
  },
  {
   "rule_id": "rule-99de08",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语象声词中模拟自然界或动物声音的词主要是放在动词之后, 用作补语。",
   "keywords": [
    "象声词",
@@ -3327,7 +3096,7 @@
  },
  {
   "rule_id": "rule-1020d91",
-  "split": "test",
+  "split": "test_application",
   "description": "时态助词ndaej放在谓语动词和补语之间。ndaej虽可以和汉语“了”对译, 却附加了“达到、能够或完成”之意, 表示动作行为达到一定的量, 因而其后一般是数量结构的词组。",
   "keywords": [
    "时态助词",
@@ -3491,7 +3260,7 @@
  },
  {
   "rule_id": "rule-1045b84",
-  "split": "test",
+  "split": "test_application",
   "description": "壮语的偏正结构中有一种特殊的现象。量词能受形容词等其它词的修饰、限制, 构成“量词 + 修饰、限制成分”的偏正词组, 语义上相当于汉语的“的”字结构。",
   "keywords": [
    "偏正结构",
@@ -3510,7 +3279,7 @@
  },
  {
   "rule_id": "rule-105af5a",
-  "split": "test",
+  "split": "test_application",
   "description": "述宾词组是由述语和宾语构成的词组。壮语在特定的句式里, 述宾词组中动作行为所支配或涉及的对象还可以由量词来充当。",
   "keywords": [
    "述宾词组",
@@ -3530,7 +3299,7 @@
  },
  {
   "rule_id": "rule-106163d",
-  "split": "test",
+  "split": "test_application",
   "description": "象声补语———一般由象声词充当, 放在动词之后, 以助词dwk来连接的, 并具有描绘的作用。",
   "keywords": [
    "象声补语",
@@ -3550,7 +3319,7 @@
  },
  {
   "rule_id": "rule-1070725",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "原因补语———一般由名词、形容词、动词充当, 放在不及物动词之后, 用于说明动作的原因。",
   "keywords": [
    "原因补语",
@@ -3572,7 +3341,7 @@
  },
  {
   "rule_id": "rule-108cd35",
-  "split": "test",
+  "split": "test_retrieval",
   "description": "壮语的dawz字句与汉语的“把” 字句相当, 都具有将动词所涉及的对象提到动词之前的功能。",
   "keywords": [
    "把字句",

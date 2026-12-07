@@ -1,9 +1,10 @@
 # Evaluation Targets
 
-All targets are scored on hidden sentences of the 81 test rules (about 110
-sentences per experiment, disjoint across experiments) by
-`scripts/evaluate_test.sh`; the same metrics on the 164 visible train sentences
-come from `scripts/evaluate_train.sh`. File names and scoring rules:
+All targets are scored on hidden sentences of the 87 test rules (107–119
+sentences per experiment, disjoint across experiments; application on 44 rules,
+retrieval and end-to-end on the other 43) by `scripts/evaluate_test.sh`; the
+same metrics on the 140 visible train sentences come from
+`scripts/evaluate_train.sh`. File names and scoring rules:
 `briefing/evaluation.md`. Reference model scale: Qwen2.5-7B-Instruct (the
 paper's smallest scale).
 
@@ -23,8 +24,8 @@ file: `retrieval_<dir>_rule_by_rule_code.jsonl`.
 
 - Benefit: `recall` (higher is better).
 - Constraint: `selection_f1` (higher is better) and `avg_retrieved_rules`
-  (lower is better). Selecting the whole inventory gives 100 recall, about 2.4
-  selection F1 and 81 rules.
+  (lower is better). Selecting the whole 43-rule inventory gives 100 recall,
+  4.5 selection F1 and 43 rules.
 - Paper claim reproduced: rule-by-rule judgement with code-form rules beats
   textual rules and BM25 on recall while selecting few rules.
 

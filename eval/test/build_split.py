@@ -9,14 +9,20 @@ Hidden-side script: it reads the full released dataset kept in
 
 Design (see HARDENING.md):
 
-* Rule-level split, stratified by difficulty: about a quarter of the 109 rules
-  are *train rules* whose sentences are all public (with translations). The
+* Rule-level split, stratified by difficulty: a fifth of the 109 rules are
+  *train rules* whose sentences are all public (with translations). The
   remaining *test rules* keep their textual and code descriptions public but
-  publish no example sentence at all.
+  publish no example sentence at all. Test rules are further split (stratified)
+  into *application rules* and *retrieval rules*: the application test inputs
+  name their rule, so no sentence of a retrieval rule may appear there (it
+  would label the retrieval test sentences of that rule).
 * Every sentence of a test rule is a hidden test item. Each item is used in one
   direction of one task only, so the source shown for one task is never the
-  answer of another: four disjoint groups (application za2zh, application
-  zh2za, retrieval/end-to-end za2zh, retrieval/end-to-end zh2za).
+  answer of another: four disjoint groups (application za2zh / zh2za from the
+  application rules, retrieval-and-end-to-end za2zh / zh2za from the retrieval
+  rules).
+* Candidate rules for retrieval: the retrieval rules for test sentences; for
+  train sentences, the train rules plus application rules up to the same size.
 * Items whose Zhuang side or Chinese side duplicates another item, or that
   share a rule and the same lexicon word set (after normalisation), form one
   cluster that is assigned as a unit; a test-rule item clustered with a public
@@ -42,7 +48,7 @@ HIDDEN = ROOT / "eval" / "test" / "hidden"
 RULE_SALT = "zhuangrules-rule-split-v3"
 ITEM_SALT = "zhuangrules-item-groups-v3"
 ID_SECRET = "zr-v3-8f1c2b7d9e604a55b3f0c6e2d41a9b77"
-TRAIN_FRACTION = 0.25
+TRAIN_FRACTION = 0.2
 GROUPS = ("application_za2zh", "application_zh2za", "retrieval_za2zh", "retrieval_zh2za")
 
 
@@ -69,10 +75,21 @@ def main() -> None:
     for r in rules:
         by_level[r["difficulty"]].append(r["rule_id"])
     train_rules: set[str] = set()
+    app_rules: set[str] = set()
+    ret_rules: set[str] = set()
     for level, ids in sorted(by_level.items()):
         ids = sorted(ids, key=lambda rid: h(RULE_SALT, rid))
-        train_rules.update(ids[: round(TRAIN_FRACTION * len(ids))])
-    test_rules = {r["rule_id"] for r in rules} - train_rules
+        n_train = round(TRAIN_FRACTION * len(ids))
+        train_rules.update(ids[:n_train])
+        for k, rid in enumerate(ids[n_train:]):
+            (app_rules if k % 2 == 0 else ret_rules).add(rid)
+    test_rules = app_rules | ret_rules
+    rule_split = {rid: "train" for rid in train_rules}
+    rule_split.update({rid: "test_application" for rid in app_rules})
+    rule_split.update({rid: "test_retrieval" for rid in ret_rules})
+    inv_test = sorted(ret_rules)
+    filler = sorted(app_rules, key=lambda rid: h(RULE_SALT + "-inventory", rid))
+    inv_train = sorted(train_rules | set(filler[: max(0, len(inv_test) - len(train_rules))]))
 
     # ---- duplicate clusters (union-find over normalised za / zh) ---------------------
     parent = list(range(len(items)))
@@ -109,11 +126,14 @@ def main() -> None:
     train_idx: list[int] = []
     for members in clusters.values():
         has_train = any(item_rule[i] in train_rules for i in members)
+        has_app = any(item_rule[i] in app_rules for i in members)
         for i in members:
             if item_rule[i] in train_rules:
                 train_idx.append(i)
             elif has_train:
                 dropped.append(i)  # duplicates a public train sentence
+            elif has_app and item_rule[i] in ret_rules:
+                dropped.append(i)  # duplicates an application test input (which names its rule)
             else:
                 hidden_idx.append(i)
     hidden_set = set(hidden_idx)
@@ -130,7 +150,9 @@ def main() -> None:
             if i in group_of:
                 continue
             members = [m for m in clusters[find(i)] if m in hidden_set]
-            g = min(GROUPS, key=lambda name: (rule_count[name], global_count[name], GROUPS.index(name)))
+            task = "application" if rid in app_rules else "retrieval"
+            allowed = [name for name in GROUPS if name.startswith(task)]
+            g = min(allowed, key=lambda name: (rule_count[name], global_count[name], GROUPS.index(name)))
             for m in members:
                 group_of[m] = g
                 global_count[g] += 1
@@ -168,7 +190,7 @@ def main() -> None:
         public_rules.append(
             {
                 "rule_id": rid,
-                "split": "train" if rid in train_rules else "test",
+                "split": rule_split[rid],
                 "description": r["description"],
                 "keywords": r.get("keywords", []),
                 "difficulty": r["difficulty"],
@@ -202,6 +224,7 @@ def main() -> None:
         dump(PUBLIC / f"code_rules4retrieval_{direction}.json", fixed)
 
     dump(PUBLIC / "train.json", train_items)
+    dump(PUBLIC / "inventories.json", {"train": inv_train, "test": inv_test})
 
     answers: dict[str, dict] = {g: {} for g in GROUPS}
     public_test: dict[str, list[dict]] = {g: [] for g in GROUPS}
@@ -223,7 +246,7 @@ def main() -> None:
     dump(
         HIDDEN / "answers.json",
         {
-            "inventory": sorted(test_rules),
+            "inventory": inv_test,
             "groups": {g: dict(sorted(answers[g].items())) for g in GROUPS},
         },
     )
@@ -255,11 +278,20 @@ def main() -> None:
             row = next(r for r in public_test[g] if r["id"] == oid)
             lex_groups[a["rule_id"] + "#" + "|".join(sorted(norm(w) for w in row["related_words"]))].add(g)
     assert all(len(v) == 1 for v in lex_groups.values()), "same-rule lexicon shared across groups"
+    labelled = {a["rule_id"] for g in GROUPS if g.startswith("application") for a in answers[g].values()}
+    labelled |= {x["rule_id"] for x in train_items}
+    for g in GROUPS:
+        if g.startswith("retrieval"):
+            assert not ({a["rule_id"] for a in answers[g].values()} & labelled), "retrieval rule labelled in public data"
+            assert {a["rule_id"] for a in answers[g].values()} <= set(inv_test)
     cluster_sizes = Counter(len([m for m in clusters[find(i)] if m in hidden_set]) for i in hidden_idx)
 
     print(json.dumps({
         "train_rules": len(train_rules),
         "test_rules": len(test_rules),
+        "application_rules": len(app_rules),
+        "retrieval_rules": len(ret_rules),
+        "inventory_sizes": {"train": len(inv_train), "test": len(inv_test)},
         "train_items": len(train_items),
         "dropped_duplicates": len(dropped),
         "hidden_items": len(hidden_idx),

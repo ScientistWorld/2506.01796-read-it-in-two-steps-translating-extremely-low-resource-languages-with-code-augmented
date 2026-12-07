@@ -30,15 +30,6 @@
   }
  },
  {
-  "id": "zr04f3bad0afb1",
-  "rule_id": "rule-542dc4",
-  "za": "nohnoh guhmaz noh",
-  "zh": "什么肉不肉的",
-  "related_words": {
-   "noh": "肉"
-  }
- },
- {
   "id": "zr08980a6f05a3",
   "rule_id": "rule-04128",
   "za": "De mbouj dwg daxboh gou.",
@@ -50,16 +41,6 @@
   }
  },
  {
-  "id": "zr0ce3b9a129f0",
-  "rule_id": "rule-930b3f",
-  "za": "duzbit",
-  "zh": "鸭子",
-  "related_words": {
-   "bit": "笔；鸭子",
-   "duz": "只"
-  }
- },
- {
   "id": "zr0e986ad5a4d1",
   "rule_id": "rule-85fe4b",
   "za": "bak ngeih",
@@ -68,15 +49,6 @@
    "bak": "百",
    "song": "两",
    "ngeih": "二"
-  }
- },
- {
-  "id": "zr0fbabd1cc0d5",
-  "rule_id": "rule-20b9a1",
-  "za": "ngoenznaengz",
-  "zh": "每天",
-  "related_words": {
-   "ngoenz": "天"
   }
  },
  {
@@ -98,18 +70,6 @@
    "fanh": "万",
    "song": "两",
    "ngeih": "二"
-  }
- },
- {
-  "id": "zr172aaaa94f29",
-  "rule_id": "rule-85c31",
-  "za": "Hawj de naengh gonq nw.",
-  "zh": "先让他坐下啊。",
-  "related_words": {
-   "de": "他",
-   "gonq": "先",
-   "hawj": "让",
-   "naengh": "坐"
   }
  },
  {
@@ -144,20 +104,6 @@
    "aen": "个",
    "boux": "人",
    "song": "两"
-  }
- },
- {
-  "id": "zr1cd04e3c33e1",
-  "rule_id": "rule-85c31",
-  "za": "Gou laeng de ciq bonjsaw ndeu nw.",
-  "zh": "我向他借了本书啊。",
-  "related_words": {
-   "ndeu": "一",
-   "de": "他",
-   "ciq": "借",
-   "gou": "我",
-   "laeng": "向",
-   "bonjsaw": "本书"
   }
  },
  {
@@ -216,16 +162,6 @@
   "related_words": {
    "swix": "左",
    "gvaz": "右"
-  }
- },
- {
-  "id": "zr2bfe152343b6",
-  "rule_id": "rule-460832",
-  "za": "De youzyungj baenz.",
-  "zh": "他会游泳。",
-  "related_words": {
-   "de": "他",
-   "youzyungj": "游泳"
   }
  },
  {
@@ -422,17 +358,6 @@
   }
  },
  {
-  "id": "zr5f2ec48f5605",
-  "rule_id": "rule-460832",
-  "za": "De danz gimz baenz.",
-  "zh": "她会弹钢琴。",
-  "related_words": {
-   "de": "她",
-   "danz": "弹",
-   "gimz": "钢琴"
-  }
- },
- {
   "id": "zr609a1f18e9c5",
   "rule_id": "rule-10072e3",
   "za": "De in dwk raemxda rih.",
@@ -501,29 +426,6 @@
   "related_words": {
    "doeg": "读",
    "rouz": "流利"
-  }
- },
- {
-  "id": "zr6acfd3cafab4",
-  "rule_id": "rule-930b3f",
-  "za": "gonjbit",
-  "zh": "笔",
-  "related_words": {
-   "gonj": "支",
-   "bit": "笔；鸭子"
-  }
- },
- {
-  "id": "zr6b49263d8ca0",
-  "rule_id": "rule-460832",
-  "za": "Aenban raeuz de dwk lamzgiuz ak.",
-  "zh": "在我们班他最会打篮球。",
-  "related_words": {
-   "dwk": "打",
-   "raeuz": "我们",
-   "de": "他",
-   "lamzgiuz": "篮球",
-   "aenban": "班"
   }
  },
  {
@@ -629,25 +531,6 @@
   }
  },
  {
-  "id": "zr7e6b41773816",
-  "rule_id": "rule-930b3f",
-  "za": "cihsaw",
-  "zh": "字",
-  "related_words": {
-   "saw": "书；字",
-   "cih": "个"
-  }
- },
- {
-  "id": "zr80a4e1e39cfc",
-  "rule_id": "rule-542dc4",
-  "za": "bitbit guhmaz bit",
-  "zh": "什么笔不笔的",
-  "related_words": {
-   "bit": "笔"
-  }
- },
- {
   "id": "zr8229c4e9db09",
   "rule_id": "rule-85fe4b",
   "za": "song fanh",
@@ -740,18 +623,6 @@
    "ngeih": "二",
    "ik": "亿",
    "song": "两"
-  }
- },
- {
-  "id": "zr8c199e41493d",
-  "rule_id": "rule-85c31",
-  "za": "Gou ma ranz lo nw.",
-  "zh": "我回家了啊。",
-  "related_words": {
-   "gou": "我",
-   "ma": "回来",
-   "lo": "了",
-   "ranz": "家"
   }
  },
  {
@@ -848,15 +719,6 @@
   }
  },
  {
-  "id": "zr963607c4ed83",
-  "rule_id": "rule-20b9a1",
-  "za": "baeznaengz",
-  "zh": "每次",
-  "related_words": {
-   "baez": "次"
-  }
- },
- {
   "id": "zr982743f1ee1e",
   "rule_id": "rule-3525b8",
   "za": "boux fag",
@@ -879,25 +741,6 @@
   }
  },
  {
-  "id": "zr9a0499b7de0b",
-  "rule_id": "rule-542dc4",
-  "za": "ngaenzngaenz guhmaz ngaenz",
-  "zh": "什么钱不钱的",
-  "related_words": {
-   "ngaenz": "钱"
-  }
- },
- {
-  "id": "zr9b4ac3ce3a67",
-  "rule_id": "rule-930b3f",
-  "za": "bonjsaw",
-  "zh": "书",
-  "related_words": {
-   "saw": "书；字",
-   "bonj": "本"
-  }
- },
- {
   "id": "zr9bd6ae1c16f1",
   "rule_id": "rule-511e1f",
   "za": "Raeuz doxdoengz bae hwnj ban.",
@@ -907,17 +750,6 @@
    "ban": "班",
    "bae": "去",
    "doengz": "与、同",
-   "hwnj": "上"
-  }
- },
- {
-  "id": "zr9c6a36573b82",
-  "rule_id": "rule-15cee2",
-  "za": "Hwnj gwnzgwnz bae.",
-  "zh": "到最高一层去。",
-  "related_words": {
-   "gwnz": "上",
-   "bae": "去",
    "hwnj": "上"
   }
  },
@@ -1027,17 +859,6 @@
   }
  },
  {
-  "id": "zra8dc687de629",
-  "rule_id": "rule-15cee2",
-  "za": "Haeuj ndawndaw bae.",
-  "zh": "进最里头去。",
-  "related_words": {
-   "haeuj": "进",
-   "ndaw": "里头",
-   "bae": "去"
-  }
- },
- {
   "id": "zra964b7410539",
   "rule_id": "rule-10386e0",
   "za": "caet fag cax",
@@ -1056,20 +877,6 @@
   "related_words": {
    "aen": "个",
    "baez": "次"
-  }
- },
- {
-  "id": "zra9caf0b57089",
-  "rule_id": "rule-460832",
-  "za": "De daj iq couh doeg saw ak.",
-  "zh": "他从小就学习好。",
-  "related_words": {
-   "couh": "就",
-   "daj": "从",
-   "doeg": "读",
-   "iq": "小",
-   "saw": "书",
-   "de": "他"
   }
  },
  {
@@ -1137,15 +944,6 @@
   }
  },
  {
-  "id": "zrb0062f96d85b",
-  "rule_id": "rule-20b9a1",
-  "za": "donqnaengz",
-  "zh": "每餐",
-  "related_words": {
-   "donq": "餐"
-  }
- },
- {
   "id": "zrb33445d0e340",
   "rule_id": "rule-04128",
   "za": "De lwg gou.",
@@ -1164,15 +962,6 @@
   "related_words": {
    "cam": "问",
    "-awq": "词尾音节"
-  }
- },
- {
-  "id": "zrb91eac221215",
-  "rule_id": "rule-20b9a1",
-  "za": "haemhnaengz",
-  "zh": "每晚",
-  "related_words": {
-   "haemh": "夜晚"
   }
  },
  {
@@ -1202,15 +991,6 @@
   "related_words": {
    "naengh": "坐",
    "-ag": "词尾音节"
-  }
- },
- {
-  "id": "zrbe13f271a16e",
-  "rule_id": "rule-20b9a1",
-  "za": "binaengz",
-  "zh": "每年",
-  "related_words": {
-   "bi": "年"
   }
  },
  {
@@ -1334,15 +1114,6 @@
   }
  },
  {
-  "id": "zrcc5c800b4742",
-  "rule_id": "rule-20b9a1",
-  "za": "ndwennaengz",
-  "zh": "每月",
-  "related_words": {
-   "ndwen": "月"
-  }
- },
- {
   "id": "zrcd694910c4a9",
   "rule_id": "rule-1018337",
   "za": "son ndaej ndei",
@@ -1446,17 +1217,6 @@
    "ndwen": "月",
    "song": "两",
    "ngeih": "二"
-  }
- },
- {
-  "id": "zre09d31cd251d",
-  "rule_id": "rule-460832",
-  "za": "Gou gangj Vahcuengh baenz.",
-  "zh": "我会说壮语。",
-  "related_words": {
-   "gou": "我",
-   "vahcuengh": "壮语",
-   "gangj": "说"
   }
  },
  {
@@ -1663,15 +1423,6 @@
    "gaen": "跟",
    "bae": "去",
    "hwnj": "上"
-  }
- },
- {
-  "id": "zrf76d10e4c6d1",
-  "rule_id": "rule-20b9a1",
-  "za": "haetnaengz",
-  "zh": "每早",
-  "related_words": {
-   "haet": "早晨"
   }
  },
  {

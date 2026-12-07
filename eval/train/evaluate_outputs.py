@@ -6,7 +6,8 @@ method wrote besides ``id``, ``pred`` and ``retrieved_rule_ids`` is read.
 Train items are the sentences of the train rules in
 ``data/zhuangrules_public/train.json``; every train item is scored in every
 experiment (both directions, all three tasks). The retrieval inventory for
-train sentences is the whole rule book (all rules in ``rules.json``).
+train sentences is ``inventories.json["train"]`` (the train rules plus
+distractor rules, the same size as the test inventory).
 
 Interface (same as the train evaluator): every top-level file in the outputs
 directory named
@@ -214,13 +215,13 @@ def evaluate(outputs_dir: Path, key: dict) -> dict:
 
 def load_key() -> dict:
     train = json.loads((PUBLIC / "train.json").read_text(encoding="utf-8"))
-    rules = json.loads((PUBLIC / "rules.json").read_text(encoding="utf-8"))
+    inventories = json.loads((PUBLIC / "inventories.json").read_text(encoding="utf-8"))
     answers = {it["id"]: {"rule_id": it["rule_id"], "za": it["za"], "zh": it["zh"]} for it in train}
     groups = {}
     for d in DIRECTIONS:
         groups[f"application_{d}"] = answers
         groups[f"retrieval_{d}"] = answers
-    return {"inventory": [r["rule_id"] for r in rules], "groups": groups}
+    return {"inventory": list(inventories["train"]), "groups": groups}
 
 
 def failed_scores(key: dict) -> dict:

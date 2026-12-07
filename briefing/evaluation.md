@@ -47,8 +47,8 @@ own item ids and ignores the others.
 - The ranked row of every experiment is always written; if its file is
   missing or fails, it gets the worst values.
 - Selected rule ids outside the candidate inventory are ignored; duplicates are
-  counted once. Inventory: all 109 rules for train items, the 81 test rules for
-  test items.
+  counted once. Inventories (43 rules each): `data/zhuangrules_public/inventories.json`
+  (`train` for train items, `test` for test items).
 - Translations are normalised (first line; for Zhuang the first Latin-script
   span; trailing period removed) and cut to at most
   `2 * len(reference) + 10` characters before scoring.

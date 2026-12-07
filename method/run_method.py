@@ -102,11 +102,15 @@ def task_items(kind: str, direction: str, data_dir: Path, splits: list[str]) -> 
     return out
 
 
+_INVENTORIES: dict[str, list[str]] = {}
+
+
 def inventory(split: str, rules: list[dict]) -> list[str]:
-    """Candidate rules: every rule for train sentences; the test rules for test sentences."""
-    if split == "train":
-        return [r["rule_id"] for r in rules]
-    return [r["rule_id"] for r in rules if r["split"] == "test"]
+    """Candidate rules of a sentence (data/zhuangrules_public/inventories.json), in book order."""
+    if not _INVENTORIES:
+        _INVENTORIES.update(load_json(DATA / "inventories.json"))
+    allowed = set(_INVENTORIES[split])
+    return [r["rule_id"] for r in rules if r["rule_id"] in allowed]
 
 
 # ----------------------------------------------------------------------------- model
@@ -334,7 +338,7 @@ def main() -> None:
     p.add_argument("--task", action="append", required=True,
                    help="kind:direction:condition:name[:retrieval_name] (see module docstring)")
     p.add_argument("--out-dir", default="outputs")
-    p.add_argument("--data-dir", default=str(DATA))
+    p.add_argument("--data-dir", default=str(DATA))  # inventories are always read from DATA
     p.add_argument("--splits", default="train,test")
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--max-new-tokens", type=int, default=96)

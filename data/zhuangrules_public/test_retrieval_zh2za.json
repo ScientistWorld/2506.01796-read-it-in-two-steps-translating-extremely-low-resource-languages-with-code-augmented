@@ -1,30 +1,62 @@
 [
  {
-  "id": "zr001cd40056bf",
-  "zh": "我先睡一会儿。",
+  "id": "zr00e524386f30",
+  "zh": "这双鞋子大了一点儿。",
   "related_words": {
-   "ninz": "睡",
-   "yaepndeu": "一会儿",
-   "gou": "我"
+   "hung": "大",
+   "haiz": "鞋子",
+   "doiq": "双",
+   "neix": "这"
   }
  },
  {
-  "id": "zr0089ae283362",
-  "zh": "我们站得腿都发麻了。",
+  "id": "zr01125067c135",
+  "zh": "第五",
   "related_words": {
-   "maz": "麻木",
-   "ndwn": "站",
-   "ga": "腿",
-   "lo": "了",
-   "raeuz": "我们"
+   "haj": "五"
   }
  },
  {
-  "id": "zr072fd926b63e",
-  "zh": "厚脸皮",
+  "id": "zr01fa8952a561",
+  "zh": "他比我高。",
   "related_words": {
-   "na": "厚",
-   "naj": "脸"
+   "gou": "我",
+   "de": "他",
+   "sang": "高"
+  }
+ },
+ {
+  "id": "zr049a639c9dc7",
+  "zh": "十一",
+  "related_words": {
+   "cib": "十",
+   "ndeu": "一",
+   "it": "一"
+  }
+ },
+ {
+  "id": "zr04f3bad0afb1",
+  "zh": "什么肉不肉的",
+  "related_words": {
+   "noh": "肉"
+  }
+ },
+ {
+  "id": "zr05bc482cfde6",
+  "zh": "每张",
+  "related_words": {
+   "mbaw": "张"
+  }
+ },
+ {
+  "id": "zr08112e1833eb",
+  "zh": "你一餐吃几碗？",
+  "related_words": {
+   "geijlai": "多少",
+   "vanj": "碗",
+   "donq": "餐，顿",
+   "gwn": "吃",
+   "mwngz": "你"
   }
  },
  {
@@ -35,112 +67,96 @@
   }
  },
  {
-  "id": "zr0b85aa21272c",
-  "zh": "”等我先拿好碗和筷子。",
+  "id": "zr0b9d0f035a4e",
+  "zh": "今天下雨，以至道路很湿滑。",
   "related_words": {
-   "gou": "我",
-   "daengj": "等",
-   "vanj": "碗",
-   "aeu": "拿",
-   "dawh": "筷子"
+   "fwn": "雨",
+   "ngoenzneix": "今天",
+   "doek": "落下",
+   "roen": "道路",
+   "myagmyadmyad": "湿滑"
   }
  },
  {
-  "id": "zr0da4891773db",
-  "zh": "这个房间窄了一点儿。",
+  "id": "zr0cd6a56af2fa",
+  "zh": "有腥味",
   "related_words": {
+   "hau": "臭",
+   "sing": "腥"
+  }
+ },
+ {
+  "id": "zr0ce3b9a129f0",
+  "zh": "鸭子",
+  "related_words": {
+   "bit": "笔；鸭子",
+   "duz": "只"
+  }
+ },
+ {
+  "id": "zr12324ceec947",
+  "zh": "每三袋放在一个箱子里",
+  "related_words": {
+   "daeh": "袋",
+   "ndeu": "一",
+   "loengx": "箱子",
+   "cuengq": "放",
+   "sam": "三"
+  }
+ },
+ {
+  "id": "zr12889b503a6c",
+  "zh": "昨晚天气很闷热，以至睡不着。",
+  "related_words": {
+   "mbwn": "天气",
+   "oem": "闷热",
+   "ninz": "睡",
+   "laep": "着，熟",
+   "mbouj": "不",
+   "haemhlwenz": "昨晚"
+  }
+ },
+ {
+  "id": "zr158b4f934791",
+  "zh": "冷冷儿的",
+  "related_words": {
+   "nit": "冷"
+  }
+ },
+ {
+  "id": "zr1685d067d79e",
+  "zh": "有霉味",
+  "related_words": {
+   "mwt": "霉",
+   "haeu": "臭"
+  }
+ },
+ {
+  "id": "zr1c59b3343f19",
+  "zh": "这些小鸡多少钱一只？",
+  "related_words": {
+   "gaeqlwg": "小鸡",
    "neix": "这",
-   "ranz": "房屋",
-   "gaeb": "窄",
-   "fungh": "间"
+   "duz": "只",
+   "gij": "些",
+   "ngaenz": "钱",
+   "geijlai": "多少"
   }
  },
  {
-  "id": "zr100fe6bc9444",
-  "zh": "每两条捆在一起。",
+  "id": "zr1d9eb3a00346",
+  "zh": "第十五天",
   "related_words": {
-   "doxcug": "捆在一起",
-   "song": "两",
-   "diuz": "条"
+   "ngoenz": "天",
+   "cibhaj": "十五"
   }
  },
  {
-  "id": "zr10686239d1c3",
-  "zh": "吃了饭",
+  "id": "zr206c8991f788",
+  "zh": "什么车",
   "related_words": {
-   "gwn": "吃",
-   "haeux": "饭"
-  }
- },
- {
-  "id": "zr11960c70e93e",
-  "zh": "（阳历）五月十一日",
-  "related_words": {
-   "it": "一",
-   "ndeu": "一",
-   "nyied": "月",
-   "haj": "五",
-   "cib": "十"
-  }
- },
- {
-  "id": "zr1256afc946a5",
-  "zh": "上上下下",
-  "related_words": {
-   "laj": "下",
-   "gwnz": "上"
-  }
- },
- {
-  "id": "zr142923f01edb",
-  "zh": "三分之一",
-  "related_words": {
-   "sam": "三",
-   "it": "一"
-  }
- },
- {
-  "id": "zr143437b136d5",
-  "zh": "第一个",
-  "related_words": {
-   "boux": "个",
-   "it": "一",
-   "ndeu": "一",
-   "daih": "第"
-  }
- },
- {
-  "id": "zr1602e7d59b7c",
-  "zh": "做了两个凳子",
-  "related_words": {
-   "guh": "做",
-   "song": "两",
-   "aen": "个",
-   "daenq": "凳子"
-  }
- },
- {
-  "id": "zr17fa03611341",
-  "zh": "我买了一本书。",
-  "related_words": {
-   "cawx": "买",
-   "saw": "书",
-   "bonj": "本",
-   "gou": "我"
-  }
- },
- {
-  "id": "zr18c54a3718f8",
-  "zh": "同学们",
-  "related_words": {
-   "doengzhag": "同学"
-  }
- },
- {
-  "id": "zr1a7c003d3baa",
-  "zh": "南边",
-  "related_words": {
-   "namz": "南"
+   "ci": "车",
+   "maz": "什么"
   }
  },
  {
@@ -152,10 +168,11 @@
   }
  },
  {
-  "id": "zr269c0e924382",
-  "zh": "前天",
+  "id": "zr263ac8743afc",
+  "zh": "我自己做。",
   "related_words": {
-   "ngoenz": "天"
+   "gou": "我",
+   "guh": "做"
   }
  },
  {
@@ -167,39 +184,32 @@
   }
  },
  {
-  "id": "zr2c1f3408c749",
-  "zh": "挑担",
+  "id": "zr27c49dba8719",
+  "zh": "一人一个。",
   "related_words": {
-   "rap": "挑"
+   "aen": "个（形容物品的量词）",
+   "boux": "个（形容人的量词）"
   }
  },
  {
-  "id": "zr2ea170a3cdfd",
-  "zh": "你想坐着还是站着?",
+  "id": "zr2879976ab9a3",
+  "zh": "睡不睡",
   "related_words": {
-   "ndwn": "站",
-   "roxnaeuz": "还是",
-   "mwngz": "你",
-   "naengh": "坐"
+   "ninz": "睡"
   }
  },
  {
-  "id": "zr2ed3c2d4e4a5",
-  "zh": "哪里人",
+  "id": "zr2a3d072a8b20",
+  "zh": "初二",
   "related_words": {
-   "gizlawz": "哪里",
-   "vunz": "人"
+   "ngeih": "二"
   }
  },
  {
-  "id": "zr2f6e5617f907",
-  "zh": "这只小鸡死于被蚊子叮咬。",
+  "id": "zr30289f12d635",
+  "zh": "亮亮儿的",
   "related_words": {
-   "dai": "死",
-   "gaeqlwg": "小鸡",
-   "nyungz": "蚊子",
-   "duz": "只",
-   "neix": "这"
+   "rongh": "亮"
   }
  },
  {
@@ -210,41 +220,26 @@
   }
  },
  {
-  "id": "zr362d7f3c1dc1",
-  "zh": "水牛黄牛都没有。",
+  "id": "zr34d7b1b9bae2",
+  "zh": "发冷",
   "related_words": {
-   "vaiz": "水牛",
-   "cwz": "黄牛"
+   "nit": "冷"
   }
  },
  {
-  "id": "zr37e820b9edfb",
-  "zh": "上到最高的一层。",
+  "id": "zr35e36d14da1c",
+  "zh": "一只",
   "related_words": {
-   "hwnj": "上",
-   "gwnz": "高",
-   "bae": "去",
-   "caengz": "层"
-  }
- },
- {
-  "id": "zr3953e5b7305b",
-  "zh": "这些书多少钱一本？",
-  "related_words": {
-   "bonj": "本",
-   "ngaenz": "钱",
-   "gij": "些",
-   "geijlai": "多少",
-   "neix": "这",
-   "saw": "书"
-  }
- },
- {
-  "id": "zr3a4c83ec6299",
-  "zh": "第一担",
-  "related_words": {
+   "duz": "只",
    "it": "一",
-   "rap": "担"
+   "ndeu": "一"
+  }
+ },
+ {
+  "id": "zr3a24bd30614a",
+  "zh": "这些笔",
+  "related_words": {
+   "bit": "笔"
   }
  },
  {
@@ -257,71 +252,62 @@
   }
  },
  {
-  "id": "zr3baa87d5ab78",
-  "zh": "明天",
+  "id": "zr3f597a71397a",
+  "zh": "一两瓶墨水",
   "related_words": {
-   "ngoenz": "天"
+   "raemxmaeg": "墨水",
+   "bingz": "瓶",
+   "song": "两"
   }
  },
  {
-  "id": "zr3c12d7ccbad2",
-  "zh": "同学们",
+  "id": "zr40744c2607c1",
+  "zh": "画了一张又一张",
   "related_words": {
-   "doengzhag": "同学"
+   "veh": "画",
+   "mbaw": "张"
   }
  },
  {
-  "id": "zr3e1df4f04c54",
-  "zh": "讲第二遍",
+  "id": "zr444ef28ffa9f",
+  "zh": "七分之四",
   "related_words": {
-   "ngeih": "二",
-   "gangj": "讲"
+   "caet": "七",
+   "seiq": "四"
   }
  },
  {
-  "id": "zr43b7fc290a4b",
-  "zh": "是谁拿走了我的书？",
+  "id": "zr47d999bd7927",
+  "zh": "一个",
   "related_words": {
-   "lo": "了",
-   "saw": "书",
-   "aeu": "拿",
-   "bae": "去",
-   "bouxlawz": "谁",
-   "gou": "我"
+   "ndeu": "一",
+   "boux": "个",
+   "it": "一"
   }
  },
  {
-  "id": "zr45ee11245c37",
-  "zh": "今天",
+  "id": "zr4ef10f08c295",
+  "zh": "五月份",
   "related_words": {
-   "neix": "这",
-   "ngoenz": "日"
+   "ndwen": "月",
+   "ngux": "五"
   }
  },
  {
-  "id": "zr461f246d6aa0",
-  "zh": "家里来些什么人？",
+  "id": "zr5184723bf927",
+  "zh": "把蚊帐洗干净了。",
   "related_words": {
-   "ndaw": "里",
-   "ranz": "家",
-   "daeuj": "来",
-   "bouxlawz": "谁"
+   "seuq": "干净",
+   "bae": "了",
+   "aenriep": "蚊帐",
+   "saeg": "洗"
   }
  },
  {
-  "id": "zr4c00977174d4",
-  "zh": "锋利的(那把)",
+  "id": "zr51dd821c7624",
+  "zh": "下边",
   "related_words": {
-   "fag": "把",
-   "raeh": "锋利"
-  }
- },
- {
-  "id": "zr5322c757bfb9",
-  "zh": "一棵比一棵(长得) 高",
-  "related_words": {
-   "go": "棵",
-   "sang": "高"
+   "laj": "下"
   }
  },
  {
@@ -332,24 +318,32 @@
   }
  },
  {
-  "id": "zr55802f0c21ad",
-  "zh": "种植",
+  "id": "zr53428bef8f9c",
+  "zh": "亮亮的",
   "related_words": {
-   "ndaem": "种"
+   "rongh": "亮"
   }
  },
  {
-  "id": "zr5639b63ad5c9",
-  "zh": "今天",
+  "id": "zr560c937ccff4",
+  "zh": "每人",
   "related_words": {
-   "ngoenz": "天"
+   "boux": "人"
   }
  },
  {
-  "id": "zr5b18a68a87f3",
-  "zh": "相爱",
+  "id": "zr5a92fa09592f",
+  "zh": "尖尖的",
   "related_words": {
-   "gyaez": "喜爱"
+   "soemset": "很尖",
+   "soem": "尖"
+  }
+ },
+ {
+  "id": "zr5abfdd0e5824",
+  "zh": "第二",
+  "related_words": {
+   "ngeih": "二"
   }
  },
  {
@@ -361,19 +355,35 @@
   }
  },
  {
-  "id": "zr5cd039161aab",
-  "zh": "挑一担",
+  "id": "zr5ee6eb644782",
+  "zh": "有腥味",
   "related_words": {
-   "rap": "挑；担"
+   "bya": "鱼",
+   "rang": "香"
   }
  },
  {
-  "id": "zr5ea552d0cd3c",
-  "zh": "一棵",
+  "id": "zr5f1252a2e7f7",
+  "zh": "一只",
   "related_words": {
+   "duz": "只",
    "ndeu": "一",
-   "go": "棵",
    "it": "一"
+  }
+ },
+ {
+  "id": "zr609d3c768e9f",
+  "zh": "一斤左右",
+  "related_words": {
+   "gaen": "斤"
+  }
+ },
+ {
+  "id": "zr61c2d94c2731",
+  "zh": "拿了一个又一个",
+  "related_words": {
+   "gaiq": "个",
+   "aeu": "拿"
   }
  },
  {
@@ -392,137 +402,150 @@
   }
  },
  {
-  "id": "zr657db6d1caec",
-  "zh": "相遇",
+  "id": "zr67b45f9be73b",
+  "zh": "个把支笔",
   "related_words": {
-   "roeb": "遇到"
+   "gonj": "支"
   }
  },
  {
-  "id": "zr6a614161400e",
-  "zh": "右边",
+  "id": "zr6c0e6b5b1327",
+  "zh": "一个",
   "related_words": {
-   "gvaz": "右"
+   "ndeu": "一",
+   "boux": "个",
+   "it": "一"
   }
  },
  {
-  "id": "zr6b18b95f6bb6",
-  "zh": "甜的(那个)",
+  "id": "zr6c5a8c6f05bd",
+  "zh": "叫不叫",
   "related_words": {
-   "diemz": "甜",
-   "aen": "个"
+   "heuh": "叫"
   }
  },
  {
-  "id": "zr6b630f850d22",
-  "zh": "那个(人)",
+  "id": "zr6c87d0791615",
+  "zh": "他的影子好长好长。",
   "related_words": {
-   "haenx": "那",
-   "boux": "个"
-  }
- },
- {
-  "id": "zr6c229f84e623",
-  "zh": "演出之前，我们要打扮一下。",
-  "related_words": {
-   "yaek": "将要",
-   "yenjcuz": "演出",
-   "saekyaep": "一下",
-   "raeuz": "我们",
-   "cangndang": "打扮"
-  }
- },
- {
-  "id": "zr7768a5160cc3",
-  "zh": "个把人",
-  "related_words": {
-   "boux": "人"
-  }
- },
- {
-  "id": "zr783d9bfea757",
-  "zh": "右边",
-  "related_words": {
-   "baihgvaz": "右边"
-  }
- },
- {
-  "id": "zr78e89c0674a8",
-  "zh": "快点吃掉吧",
-  "related_words": {
-   "gwn": "吃",
-   "-ak": "词尾音节"
-  }
- },
- {
-  "id": "zr7a8c6207fa9e",
-  "zh": "互相打架",
-  "related_words": {
-   "daj": "打"
-  }
- },
- {
-  "id": "zr7ad22a685a07",
-  "zh": "无论风雨我都去。",
-  "related_words": {
-   "fwn": "雨",
-   "rumz": "风",
-   "gou": "我",
-   "cungj": "都",
-   "bae": "去"
-  }
- },
- {
-  "id": "zr7b63454023b9",
-  "zh": "胖人",
-  "related_words": {
-   "biz": "胖"
-  }
- },
- {
-  "id": "zr7db9fddb71a5",
-  "zh": "昨天",
-  "related_words": {
-   "ngoenz": "天"
-  }
- },
- {
-  "id": "zr82d9cd489fd0",
-  "zh": "他在我家住了好几个月了。",
-  "related_words": {
-   "geij": "几",
-   "de": "他",
-   "lo": "了",
-   "gou": "我",
-   "laeng": "家",
-   "ndwen": "月",
-   "youq": "在"
-  }
- },
- {
-  "id": "zr83a01ec2d639",
-  "zh": "他头疼着呢。",
-  "related_words": {
-   "dot": "疼",
-   "gyaeuj": "头",
+   "raez": "长",
+   "raixcaix": "非常",
+   "duzngaeuz": "影子",
    "de": "他"
   }
  },
  {
-  "id": "zr842c69245d40",
-  "zh": "让她先讲一讲。",
+  "id": "zr6d56be0ea626",
+  "zh": "一百",
   "related_words": {
-   "gangj": "讲",
-   "hawj": "让",
-   "de": "她"
+   "it": "一",
+   "bak": "百"
   }
  },
  {
-  "id": "zr87c1ab0db50b",
-  "zh": "没有箩筐和泥箕",
+  "id": "zr7055192d1162",
+  "zh": "我对他的帮助少了一点儿。",
   "related_words": {
-   "loz": "箩筐",
-   "gyoi": "泥箕"
+   "noix": "少",
+   "coengh": "帮助",
+   "gou": "我",
+   "de": "他"
+  }
+ },
+ {
+  "id": "zr737b3647e269",
+  "zh": "你一叫，我就知道是你了。",
+  "related_words": {
+   "gou": "我",
+   "heuh": "叫",
+   "mwngz": "你",
+   "rox": "知道",
+   "dwg": "是"
+  }
+ },
+ {
+  "id": "zr73e53f6dc44a",
+  "zh": "生疮",
+  "related_words": {
+   "baez": "疮"
+  }
+ },
+ {
+  "id": "zr771eefff5772",
+  "zh": "一百",
+  "related_words": {
+   "ndeu": "一",
+   "bak": "百"
+  }
+ },
+ {
+  "id": "zr7a716d5383f2",
+  "zh": "放在桌子上的东西。",
+  "related_words": {
+   "gwnz": "上",
+   "daiz": "桌子",
+   "youq": "在",
+   "doxgaiq": "东西",
+   "cuengq": "放"
+  }
+ },
+ {
+  "id": "zr7b7f0eb3f7d2",
+  "zh": "他躺着看书。",
+  "related_words": {
+   "de": "他",
+   "ninz": "躺",
+   "yawj": "看",
+   "saw": "书"
+  }
+ },
+ {
+  "id": "zr80a4e1e39cfc",
+  "zh": "什么笔不笔的",
+  "related_words": {
+   "bit": "笔"
+  }
+ },
+ {
+  "id": "zr8406fea17ec5",
+  "zh": "七月份",
+  "related_words": {
+   "ndwen": "月",
+   "caet": "七"
+  }
+ },
+ {
+  "id": "zr84a3ff0df207",
+  "zh": "他摸着了一条大鱼。",
+  "related_words": {
+   "duz": "条 [动物的量词]",
+   "ndeu": "一",
+   "ndaej": "得到",
+   "de": "他",
+   "laemh": "摸",
+   "bya": "鱼"
+  }
+ },
+ {
+  "id": "zr853e707004f8",
+  "zh": "黑伞",
+  "related_words": {
+   "ndaem": "黑",
+   "liengj": "伞"
+  }
+ },
+ {
+  "id": "zr8adfabc80036",
+  "zh": "初五",
+  "related_words": {
+   "ngux": "五"
+  }
+ },
+ {
+  "id": "zr8baf48f1ff5a",
+  "zh": "每只",
+  "related_words": {
+   "duz": "只"
   }
  },
  {
@@ -541,121 +564,97 @@
   }
  },
  {
-  "id": "zr92b7ce40f960",
-  "zh": "有墨污",
+  "id": "zr934e5dde74b1",
+  "zh": "不是柜子就是箱子。",
   "related_words": {
-   "maeg": "墨",
-   "gyuek": "脏"
+   "gvih": "柜子",
+   "loengx": "箱子"
   }
  },
  {
-  "id": "zr93282b00060d",
-  "zh": "黑乎乎的",
+  "id": "zr94ce015dfec4",
+  "zh": "大人",
   "related_words": {
-   "ndaem": "黑",
-   "ndaemndat": "很黑"
-  }
- },
- {
-  "id": "zr93d37182f6d8",
-  "zh": "只有你没来。",
-  "related_words": {
-   "mbouj": "没",
-   "mwngz": "你",
-   "daeuj": "来"
-  }
- },
- {
-  "id": "zr981f0dd3f717",
-  "zh": "我们",
-  "related_words": {
-   "gou": "我"
-  }
- },
- {
-  "id": "zr9b08dacefe8c",
-  "zh": "他“乓” 地一声关上门。",
-  "related_words": {
-   "hup": "关",
-   "aendou": "门",
-   "gumx": "[拟声词]乓",
-   "de": "他"
-  }
- },
- {
-  "id": "zr9c149daa548e",
-  "zh": "六叔",
-  "related_words": {
-   "roek": "六",
-   "loeg": "六",
-   "au": "叔"
-  }
- },
- {
-  "id": "zr9df1c8ae2518",
-  "zh": "一棵一棵地拔掉",
-  "related_words": {
-   "baez": "次",
-   "ciemz": "拔掉",
-   "it": "一",
-   "go": "棵"
-  }
- },
- {
-  "id": "zr9e9a953d3ef1",
-  "zh": "去不去",
-  "related_words": {
-   "bae": "去"
-  }
- },
- {
-  "id": "zra163ed5c3bcd",
-  "zh": "第四",
-  "related_words": {
-   "seiq": "四"
-  }
- },
- {
-  "id": "zra36620b3cddf",
-  "zh": "这头牛高高大大的。",
-  "related_words": {
-   "neix": "这",
    "hung": "大",
-   "dangqmaz": "非常",
-   "duz": "头 [量词]",
-   "vaiz": "牛"
+   "vunz": "人"
   }
  },
  {
-  "id": "zra38f1053e83f",
-  "zh": "每碗",
+  "id": "zr95a2a11c81c3",
+  "zh": "我们坐着说故事。",
   "related_words": {
-   "vanj": "碗"
+   "raeuz": "我们",
+   "naengh": "坐",
+   "gangj": "说",
+   "goj": "故事"
   }
  },
  {
-  "id": "zra5a3ee513c7e",
-  "zh": "互助",
+  "id": "zr97f95f7611e3",
+  "zh": "北边",
   "related_words": {
-   "bang": "帮"
+   "baek": "北"
   }
  },
  {
-  "id": "zra658c1e82c6e",
-  "zh": "一千个人",
+  "id": "zr9b4ac3ce3a67",
+  "zh": "书",
   "related_words": {
-   "cien": "千",
+   "saw": "书；字",
+   "bonj": "本"
+  }
+ },
+ {
+  "id": "zr9c5d523522f3",
+  "zh": "今天比昨天热。",
+  "related_words": {
+   "hwngq": "热",
+   "ngoenzneix": "今天",
+   "ngoenzlwenz": "昨天"
+  }
+ },
+ {
+  "id": "zr9dbe0578691a",
+  "zh": "一口一口地喂",
+  "related_words": {
+   "gaemz": "口",
+   "baez": "次",
    "it": "一",
-   "boux": "个"
+   "bwnq": "喂"
   }
  },
  {
-  "id": "zra977bad78db1",
-  "zh": "好壮的一头牛。",
+  "id": "zra2ba0eca82b7",
+  "zh": "我们一说话，他就让我们站起来。",
   "related_words": {
+   "hawj": "让",
+   "daeuj": "来",
+   "ndwn": "站",
+   "gangjvah": "说话",
+   "raeuz": "我们",
+   "de": "他",
+   "hwnj": "起来"
+  }
+ },
+ {
+  "id": "zra2caba9a1724",
+  "zh": "吃了一碗稀饭。",
+  "related_words": {
+   "haeuxcuk": "稀饭",
    "ndeu": "一",
-   "vaiz": "牛",
-   "duz": "头 [动物的量词]"
+   "vanj": "碗",
+   "gwn": "吃"
+  }
+ },
+ {
+  "id": "zra829d7eb8d15",
+  "zh": "（农历）正月初一",
+  "related_words": {
+   "cieng": "正",
+   "ndeu": "一",
+   "co": "初",
+   "it": "一",
+   "nyied": "月"
   }
  },
  {
@@ -680,28 +679,57 @@
   }
  },
  {
-  "id": "zrb34530fc83b5",
-  "zh": "越开越宽",
+  "id": "zracc48d995814",
+  "zh": "矮矮的",
   "related_words": {
-   "hai": "开",
-   "gvangq": "宽"
+   "daemqdet": "很矮",
+   "daemq": "矮"
   }
  },
  {
-  "id": "zrb3bb1b5d9b2e",
-  "zh": "那把刀子",
+  "id": "zrace93339041d",
+  "zh": "走来走去",
   "related_words": {
-   "haenx": "那",
-   "fag": "把",
-   "cax": "刀"
+   "byaij": "走"
   }
  },
  {
-  "id": "zrb458ab7c9dd1",
-  "zh": "四女儿",
+  "id": "zrae54ae8e7bf5",
+  "zh": "我去过他家。",
   "related_words": {
-   "dah": "女儿",
-   "seiq": "四"
+   "laeng": "家",
+   "gou": "我",
+   "de": "他",
+   "bae": "去"
+  }
+ },
+ {
+  "id": "zraee5a22e483d",
+  "zh": "生病",
+  "related_words": {
+   "bingh": "病"
+  }
+ },
+ {
+  "id": "zraef808321a10",
+  "zh": "小张吹笛子比我吹得更好。",
+  "related_words": {
+   "dig": "笛子",
+   "siujcangh": "小张",
+   "gou": "我",
+   "boq": "吹",
+   "ak": "强"
+  }
+ },
+ {
+  "id": "zrb34771275389",
+  "zh": "我们今早有一堂课。",
+  "related_words": {
+   "miz": "有",
+   "haetneix": "今早",
+   "raeuz": "我们",
+   "dangz": "堂",
+   "go": "课"
   }
  },
  {
@@ -713,99 +741,135 @@
   }
  },
  {
-  "id": "zrb60df4e8ff86",
-  "zh": "（家里）不是父亲就是母亲。",
+  "id": "zrb6e5fa40aea5",
+  "zh": "那些墨水",
   "related_words": {
-   "boh": "父亲",
-   "meh": "母亲"
+   "maeg": "墨水"
   }
  },
  {
-  "id": "zrb7c7bd8b266f",
-  "zh": "我看一会儿这本书。",
+  "id": "zrb71af112cf61",
+  "zh": "这棵小树是死于阳光太强。",
   "related_words": {
-   "yawj": "看",
-   "saw": "书",
-   "gou": "我",
    "neix": "这",
-   "bonj": "本"
-  }
- },
- {
-  "id": "zrb9877e719c63",
-  "zh": "我们坐着等候你。",
-  "related_words": {
-   "naengh": "坐",
-   "mwngz": "你",
-   "raeuz": "我们",
-   "caj": "等候"
-  }
- },
- {
-  "id": "zrbc3b95e05735",
-  "zh": "你昨晚来我家喝酒了不是吗？",
-  "related_words": {
-   "gou": "我",
-   "daeuj": "来",
-   "mwngz": "你",
-   "laeuj": "酒",
-   "gwn": "喝",
-   "laeng": "家",
-   "haemhlwenz": "昨晚"
-  }
- },
- {
-  "id": "zrc07aa453b7d7",
-  "zh": "每家",
-  "related_words": {
-   "ranz": "家"
-  }
- },
- {
-  "id": "zrc178ec574d96",
-  "zh": "你的东西",
-  "related_words": {
-   "mwngz": "你"
-  }
- },
- {
-  "id": "zrc181ecea04b5",
-  "zh": "一坑一棵。",
-  "related_words": {
-   "gumz": "坑",
+   "dai": "死",
+   "ndit": "阳光",
+   "faexlwg": "小树",
    "go": "棵"
   }
  },
  {
-  "id": "zrcc47ee7da40e",
-  "zh": "这间比那间大。",
+  "id": "zrb7d0cd08c0ae",
+  "zh": "你坐着。",
   "related_words": {
-   "hung": "大",
+   "mwngz": "你",
+   "naengh": "坐"
+  }
+ },
+ {
+  "id": "zrba71349ac633",
+  "zh": "（阳历）一月一日",
+  "related_words": {
+   "ndeu": "一",
+   "it": "一",
+   "hauh": "日",
+   "nyied": "月"
+  }
+ },
+ {
+  "id": "zrbaf270b7bcbf",
+  "zh": "辣辣儿的",
+  "related_words": {
+   "byangj": "辣"
+  }
+ },
+ {
+  "id": "zrbbfa225aeaa2",
+  "zh": "每六个做一簇",
+  "related_words": {
+   "aen": "个",
+   "boek": "做",
+   "roek": "六",
+   "guh": "簇"
+  }
+ },
+ {
+  "id": "zrbd40dfb60c67",
+  "zh": "五儿子",
+  "related_words": {
+   "daeg": "儿子",
+   "ngux": "五"
+  }
+ },
+ {
+  "id": "zrbd6206efc7fc",
+  "zh": "一个比一个(长得) 漂亮",
+  "related_words": {
+   "boux": "个",
+   "gyaeu": "漂亮"
+  }
+ },
+ {
+  "id": "zrbde83c03894d",
+  "zh": "洗来洗去",
+  "related_words": {
+   "swiq": "洗"
+  }
+ },
+ {
+  "id": "zrbe54a8267b4a",
+  "zh": "那辆车陷于泥潭。",
+  "related_words": {
+   "boengz": "泥潭",
+   "de": "那",
+   "loemq": "陷",
+   "ci": "车",
+   "aen": "辆"
+  }
+ },
+ {
+  "id": "zrc028e15b7432",
+  "zh": "以前这头牛掉下过悬崖。",
+  "related_words": {
+   "duz": "头",
+   "roengz": "下",
    "neix": "这",
-   "fungh": "间",
-   "haenx": "那"
+   "gaxgonq": "以前",
+   "doek": "掉",
+   "dat": "悬崖",
+   "vaiz": "牛"
   }
  },
  {
-  "id": "zrcf30a8bdbd1b",
-  "zh": "这大米是煮着好还是蒸着好？",
+  "id": "zrc1b1aa7661a4",
+  "zh": "他昨晚自己睡的。",
   "related_words": {
-   "haeux": "大米",
-   "gij": "些",
-   "naengj": "蒸",
-   "cawj": "煮",
-   "roxnaeuz": "还是",
-   "neix": "这"
+   "de": "他",
+   "haemhlwenz": "昨晚",
+   "nin": "睡"
   }
  },
  {
-  "id": "zrcf92f3f1ba06",
-  "zh": "第五只",
+  "id": "zrc3d21a2180b0",
+  "zh": "哭的样子",
   "related_words": {
-   "daih": "第",
-   "haj": "五",
-   "ngux": "五",
-   "duz": "只"
+   "daej": "哭"
+  }
+ },
+ {
+  "id": "zrc51b5b029d60",
+  "zh": "老师站着说道。",
+  "related_words": {
+   "lauxsae": "老师",
+   "ndwn": "站",
+   "gangj naeuz": "说道"
+  }
+ },
+ {
+  "id": "zrcb9380cbd0fa",
+  "zh": "他们/她们/它们",
+  "related_words": {
+   "de": "他/她/它"
   }
  },
  {
@@ -816,34 +880,38 @@
   }
  },
  {
-  "id": "zrd4c76e5a9ab6",
-  "zh": "绿绿儿的",
+  "id": "zrd49c09f32fed",
+  "zh": "我先去教室。",
   "related_words": {
-   "heu": "绿"
+   "gou": "我",
+   "bae": "去",
+   "gyausiz": "教室"
   }
  },
  {
-  "id": "zrd72dddb58eb0",
-  "zh": "(阳历)五月五日",
+  "id": "zrda7437c3dcba",
+  "zh": "一天比一天 (过得) 好",
   "related_words": {
-   "hauh": "日",
-   "ngux": "五",
-   "nyied": "月",
-   "haj": "五"
-  }
- },
- {
-  "id": "zrdb5ff1e241e0",
-  "zh": "后天",
-  "related_words": {
+   "ndei": "好",
    "ngoenz": "天"
   }
  },
  {
-  "id": "zrdf2a47168770",
-  "zh": "绿绿的",
+  "id": "zrdcba2dfa0bb6",
+  "zh": "他先来我家玩。",
   "related_words": {
-   "heu": "绿"
+   "guhcaemz": "玩",
+   "laeng gou": "我家",
+   "daeuj": "来",
+   "de": "他"
+  }
+ },
+ {
+  "id": "zrdf99d59448d5",
+  "zh": "（笼子里）不是鸡就是鸭。",
+  "related_words": {
+   "bit": "鸭",
+   "gaeq": "鸡"
   }
  },
  {
@@ -855,31 +923,82 @@
   }
  },
  {
-  "id": "zre881bb3d60d2",
-  "zh": "他一进教室，同学们就笑了。",
+  "id": "zre2ef1ca4cbe5",
+  "zh": "只有他在。",
   "related_words": {
-   "gyausiz": "教室",
-   "haeuj": "进",
-   "gyoengq": "群",
-   "doengzhag": "同学",
    "de": "他",
+   "youq": "在"
+  }
+ },
+ {
+  "id": "zre52103ba3159",
+  "zh": "哪里的菜",
+  "related_words": {
+   "gizlawz": "哪里",
+   "byaek": "菜"
+  }
+ },
+ {
+  "id": "zrea23bdc43af4",
+  "zh": "他比我强。",
+  "related_words": {
+   "de": "他",
+   "gou": "我",
+   "ak": "强"
+  }
+ },
+ {
+  "id": "zrec225520f3b8",
+  "zh": "她笑着看我。",
+  "related_words": {
+   "yawj": "看",
    "riu": "笑",
+   "de": "她",
+   "gou": "我"
+  }
+ },
+ {
+  "id": "zredcd211ec5cb",
+  "zh": "把那件衣服穿了。",
+  "related_words": {
+   "de": "那",
+   "buh": "衣服",
+   "diuz": "件",
+   "daenj": "穿",
    "lo": "了"
   }
  },
  {
-  "id": "zre983729e66dc",
-  "zh": "上了车",
+  "id": "zrf02b681a8d50",
+  "zh": "每人",
   "related_words": {
-   "ci": "车",
-   "hwnj": "上"
+   "vunz": "人"
   }
  },
  {
-  "id": "zrf34b71d33b83",
-  "zh": "明年",
+  "id": "zrf177653aa338",
+  "zh": "十分之三",
   "related_words": {
-   "bi": "年"
+   "sam": "三",
+   "cib": "十"
+  }
+ },
+ {
+  "id": "zrf2f77f608ef8",
+  "zh": "种了田",
+  "related_words": {
+   "ndaem": "种",
+   "naz": "田"
+  }
+ },
+ {
+  "id": "zrf3b4f83a54af",
+  "zh": "一只（有）二两重。",
+  "related_words": {
+   "naek": "重",
+   "liengx": "两",
+   "song": "二",
+   "duz": "只"
   }
  },
  {
@@ -891,27 +1010,11 @@
   }
  },
  {
-  "id": "zrf8f73c5ef7b1",
-  "zh": "黄头发",
+  "id": "zrfc7ad482c8d3",
+  "zh": "睡了觉",
   "related_words": {
-   "byoem": "头发",
-   "henj": "黄"
-  }
- },
- {
-  "id": "zrfc9aa2d55b64",
-  "zh": "什么植物",
-  "related_words": {
-   "maz": "什么",
-   "go": "棵"
-  }
- },
- {
-  "id": "zrfcd8e6258176",
-  "zh": "二女儿",
-  "related_words": {
-   "dah": "女儿",
-   "ngeih": "二"
+   "haeuj": "睡",
+   "ranz": "觉"
   }
  }
 ]

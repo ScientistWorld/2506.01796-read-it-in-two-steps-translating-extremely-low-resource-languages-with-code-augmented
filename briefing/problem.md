@@ -15,9 +15,10 @@ which rule a sentence needs, and applying it.
 
 Everything under `data/zhuangrules_public/` (see `data/README.md`):
 
-- all 109 rules; 28 *train rules* come with all their example sentences and
-  translations (`train.json`, 164 sentences); the other 81 *test rules* publish
-  no example sentence at all;
+- all 109 rules; 22 *train rules* come with all their example sentences and
+  translations (`train.json`, 140 sentences); the other 87 *test rules* publish
+  no example sentence at all (44 of them are used for the application test
+  inputs, 43 for the retrieval test inputs, see `split` in `rules.json`);
 - test inputs, each a source sentence plus its lexicon, under opaque ids:
   - `test_application_<dir>.json`: the required rule is given (`rule_id`);
   - `test_retrieval_<dir>.json`: the rule is not given. These sentences are
@@ -25,9 +26,11 @@ Everything under `data/zhuangrules_public/` (see `data/README.md`):
 
 `<dir>` is `za2zh` (Zhuang to Chinese) or `zh2za` (Chinese to Zhuang). Every
 test sentence belongs to a test rule, appears in exactly one test file, and its
-translation (and, for the retrieval files, its rule) is hidden. For a test
-sentence the candidate rules are the 81 test rules; for a train sentence they
-are all 109 rules.
+translation (and, for the retrieval files, its rule) is hidden. No sentence of a
+retrieval rule is labelled with its rule anywhere. The candidate rules of a
+sentence are listed in `inventories.json`: the 43 retrieval rules for test
+sentences; for train sentences, the 22 train rules plus 21 application rules as
+distractors (same size).
 
 ## Research question
 

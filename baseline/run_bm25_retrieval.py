@@ -3,8 +3,8 @@
 
 The sentence to translate is the query; the textual rule descriptions of the
 candidate inventory are the documents; the top-k rules are returned. Candidate
-inventory: every rule for train sentences, the test rules for test sentences
-(the same inventory the evaluator uses).
+inventories (train / test sentences) come from data/zhuangrules_public/inventories.json,
+the same inventories the evaluators use.
 """
 
 from __future__ import annotations
@@ -49,10 +49,8 @@ def main() -> None:
     def ranker(subset: list[dict]):
         return [r["rule_id"] for r in subset], BM25Okapi([tokenize(r["description"]) for r in subset])
 
-    inventories = {
-        "train": ranker(rules),
-        "test": ranker([r for r in rules if r["split"] == "test"]),
-    }
+    inv = json.loads((data / "inventories.json").read_text(encoding="utf-8"))
+    inventories = {split: ranker([r for r in rules if r["rule_id"] in set(ids)]) for split, ids in inv.items()}
     out = Path(args.output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as f:

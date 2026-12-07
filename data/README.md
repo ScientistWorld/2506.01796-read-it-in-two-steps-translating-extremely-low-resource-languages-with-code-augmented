@@ -8,12 +8,13 @@ sentences.
 
 | file | content |
 |---|---|
-| `rules.json` | all 109 grammar rules (textual description, keywords, difficulty, operations, `split`). Rules with `split: "train"` list their example sentences (with translations and lexicons); rules with `split: "test"` publish no example sentence. |
+| `rules.json` | all 109 grammar rules (textual description, keywords, difficulty, operations, `split`). The 22 rules with `split: "train"` list their example sentences (with translations and lexicons); the 44 `test_application` and 43 `test_retrieval` rules publish no example sentence. |
+| `inventories.json` | candidate rules for rule selection: `test` (the 43 retrieval rules) for test sentences, `train` (the 22 train rules plus 21 application rules, same size) for train sentences |
 | `code_rules_za2zh.json`, `code_rules_zh2za.json` | the authors' code-format rules for translation, one per rule |
 | `code_rules4retrieval_za2zh.json`, `code_rules4retrieval_zh2za.json` | the authors' code-format rules for retrieval, one per rule (the release's worked-example traces are omitted because they quote example sentences; one duplicated id in the za2zh release file is corrected) |
-| `train.json` | the 164 sentences of the 28 train rules: `id`, `rule_id`, `za`, `zh`, `related_words` (sentence lexicon) |
-| `test_application_za2zh.json` / `test_application_zh2za.json` | hidden-answer translation inputs given the required rule: `id`, `rule_id`, source sentence, `related_words` |
-| `test_retrieval_za2zh.json` / `test_retrieval_zh2za.json` | hidden-answer inputs without the rule: `id`, source sentence, `related_words`. Used for rule retrieval and for end-to-end translation. |
+| `train.json` | the 140 sentences of the 22 train rules: `id`, `rule_id`, `za`, `zh`, `related_words` (sentence lexicon) |
+| `test_application_za2zh.json` / `test_application_zh2za.json` | hidden-answer translation inputs given the required rule (sentences of the application rules): `id`, `rule_id`, source sentence, `related_words` |
+| `test_retrieval_za2zh.json` / `test_retrieval_zh2za.json` | hidden-answer inputs without the rule (sentences of the retrieval rules): `id`, source sentence, `related_words`. Used for rule retrieval and for end-to-end translation. |
 
 Every test sentence belongs to a test rule, appears in exactly one of the four
 test files, and has an opaque id. Its translation and its rule (for the

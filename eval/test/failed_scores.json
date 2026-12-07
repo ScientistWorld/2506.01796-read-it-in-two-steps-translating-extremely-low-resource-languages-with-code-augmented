@@ -15,7 +15,7 @@
         "rule_by_rule_code": {
           "recall": 0.0,
           "selection_f1": 0.0,
-          "avg_retrieved_rules": 81.0
+          "avg_retrieved_rules": 43.0
         }
       }
     },
@@ -42,7 +42,7 @@
         "rule_by_rule_code": {
           "recall": 0.0,
           "selection_f1": 0.0,
-          "avg_retrieved_rules": 81.0
+          "avg_retrieved_rules": 43.0
         }
       }
     },

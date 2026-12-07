@@ -15,8 +15,8 @@ the public ZhuangRules release or any other Zhuang–Chinese resource: the
 release contains the hidden test sentences with their translations and rules.
 Do not use the source sentences of one test file as translations or labels for
 another, and do not use the split structure itself as a signal beyond what
-`briefing/problem.md` states (the candidate rules for a test sentence are the
-81 test rules).
+`briefing/problem.md` states (the candidate rules of a sentence are listed in
+`inventories.json`).
 
 ## Outputs and evaluation
 
