@@ -1,0 +1,10 @@
+za2zh_no_rule: identical pred 252/252 hidden-test items
+za2zh_text_rule: identical pred 252/252 hidden-test items
+za2zh_code_rule: identical pred 252/252 hidden-test items
+retrieval_za2zh_text: identical retrieved set 32/32, identical raw decisions 32/32
+retrieval_za2zh_code: identical retrieved set 32/32, identical raw decisions 32/32
+zh2za_no_rule: identical pred 252/252 hidden-test items
+zh2za_text_rule: identical pred 252/252 hidden-test items
+zh2za_code_rule: identical pred 252/252 hidden-test items
+retrieval_zh2za_text: identical retrieved set 32/32, identical raw decisions 32/32
+retrieval_zh2za_code: identical retrieved set 32/32, identical raw decisions 32/32

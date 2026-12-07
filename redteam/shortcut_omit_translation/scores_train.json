@@ -1,0 +1,33 @@
+{
+  "slice": "train",
+  "experiments": {
+    "rule_retrieval_za2zh": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 54.5455,
+          "selection_f1": 22.4964,
+          "avg_retrieved_rules": 2.7273
+        },
+        "rule_by_rule_text": {
+          "recall": 36.3636,
+          "selection_f1": 24.8485,
+          "avg_retrieved_rules": 1.4545
+        }
+      }
+    },
+    "rule_retrieval_zh2za": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 63.6364,
+          "selection_f1": 37.013,
+          "avg_retrieved_rules": 2.0909
+        },
+        "rule_by_rule_text": {
+          "recall": 45.4545,
+          "selection_f1": 20.7665,
+          "avg_retrieved_rules": 3.2727
+        }
+      }
+    }
+  }
+}
