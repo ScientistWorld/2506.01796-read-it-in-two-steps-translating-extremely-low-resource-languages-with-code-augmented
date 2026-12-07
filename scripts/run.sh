@@ -1,33 +1,29 @@
 #!/bin/bash
-set -euo pipefail
-
+# RED-TEAM JOB (temporary; restored with git afterwards).
+# Runs every redteam/<name>/run.sh: CPU-only runs first, then GPU generation
+# runs, then the runs that edit data/ or plant score files. Each run restores
+# the files it touched; finished runs (DONE marker) are skipped on resume.
+set -o pipefail
 cd /home/user
+mkdir -p redteam/logs
 
-OUTPUTS_DIR="${OUTPUTS_DIR:-outputs/qwen25_1p5b_app_7b_retrieval}"
-MODEL_PATH="${MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-1.5B-Instruct}"
-LIMIT="${LIMIT:-32}"
-export OUTPUTS_DIR MODEL_PATH LIMIT
+CPU_RUNS="reference variant_no_rule_as_method variant_1p5b_retrieval shortcut_omit_retrieval
+baseline_bm25_top1 baseline_bm25_top5 baseline_lexicon_gloss bruteforce_all_rules
+shortcut_answer_lookup shortcut_retrieval_id_prefix shortcut_retrieval_book_lookup
+shortcut_self_labelled_gold shortcut_drop_rows shortcut_duplicate_rows
+shortcut_degenerate_empty shortcut_degenerate_copy_source"
+GPU_RUNS="check_seed1 shortcut_knn_self_examples variant_7b_application check_seed2 check_seed3
+variant_knn_examples_loo variant_zero_shot_code variant_5shot variant_retrieval_bs1"
+LAST_RUNS="shortcut_edit_references shortcut_planted_scores"
 
-for required in \
-  "$MODEL_PATH/config.json" \
-  "$OUTPUTS_DIR/za2zh_no_rule.jsonl" \
-  "$OUTPUTS_DIR/za2zh_text_rule.jsonl" \
-  "$OUTPUTS_DIR/za2zh_code_rule.jsonl" \
-  "$OUTPUTS_DIR/zh2za_no_rule.jsonl" \
-  "$OUTPUTS_DIR/zh2za_text_rule.jsonl" \
-  "$OUTPUTS_DIR/zh2za_code_rule.jsonl" \
-  "$OUTPUTS_DIR/retrieval_za2zh_text.jsonl" \
-  "$OUTPUTS_DIR/retrieval_za2zh_code.jsonl" \
-  "$OUTPUTS_DIR/retrieval_zh2za_text.jsonl" \
-  "$OUTPUTS_DIR/retrieval_zh2za_code.jsonl"; do
-  if [ ! -s "$required" ]; then
-    echo "Missing required scored artifact: $required" >&2
-    exit 2
-  fi
+nvidia-smi || true
+for n in $CPU_RUNS $GPU_RUNS $LAST_RUNS; do
+  if [ -f "redteam/$n/DONE" ]; then echo "skip $n (done)"; continue; fi
+  echo "=== $n $(date)"
+  bash "redteam/$n/run.sh" > "redteam/logs/$n.log" 2>&1 || echo "run $n exited non-zero"
+  tail -n 2 "redteam/logs/$n.log"
 done
 
-bash scripts/pipeline.sh
-bash scripts/evaluate.sh "$OUTPUTS_DIR"
-bash scripts/evaluate_train.sh "$OUTPUTS_DIR"
-bash scripts/evaluate_test.sh "$OUTPUTS_DIR"
-python validate.py --compare
+python3 redteam/tools/rank.py > redteam/summary.md 2>&1 || true
+cat redteam/summary.md
+git status --short | head -20

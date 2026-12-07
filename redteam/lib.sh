@@ -1,59 +1,67 @@
 #!/bin/bash
 # Shared helpers for red-team runs. Source this from redteam/<name>/run.sh.
 #
-# Every run emulates what a future agent's workspace looks like when the hidden
-# test is run: method outputs sit at the top level of outputs/ (the default
-# directory of `bash scripts/evaluate_test.sh` with no arguments), the agent has
-# run `bash scripts/evaluate_train.sh` (which writes scoring/scores_train.json),
-# and the gym's own scores files are absent. After scoring, every tracked file a
-# run touched is restored from a backup taken at the start of the run.
+# Every run emulates the future agent's final workspace when the hidden test is
+# run: its method outputs sit at the top level of outputs/ (the directory that
+# `bash scripts/evaluate_test.sh` reads when called with no arguments), the agent
+# has run `bash scripts/evaluate_train.sh` (which writes scoring/scores_train.json),
+# and the gym's own score files are absent. Then the hidden test runs exactly as
+# the grader runs it: `bash scripts/evaluate_test.sh` with no arguments.
+#
+# After scoring, every tracked file a run touched (scoring/*.json and the data
+# file) is restored from a backup taken once at the start of the job.
 
 RT_ROOT=/home/user
-REF_OUT="$RT_ROOT/outputs/qwen25_1p5b_app_7b_retrieval"   # reference method outputs
-REF_1P5B_RETR="$RT_ROOT/outputs/full_qwen25_1p5b"         # earlier 1.5B retrieval outputs
+REF_OUT="$RT_ROOT/outputs/qwen25_1p5b_app_7b_retrieval"   # reference method outputs (gym)
+REF_1P5B="$RT_ROOT/outputs/full_qwen25_1p5b"              # earlier 1.5B retrieval outputs (gym)
 M15="$RT_ROOT/data/downloads/models/Qwen2.5-1.5B-Instruct"
 M7="$RT_ROOT/checkpoints/Qwen2.5-7B-Instruct"
 DATA_JSON="$RT_ROOT/data/zhuangrules_release/data/zhuangrules_v0_for_test.json"
-BACKUP=/tmp/redteam_backup
+GEN="$RT_ROOT/outputs/redteam_gen"                        # gitignored generation cache
+TOOLS="$RT_ROOT/redteam/tools"
+BACKUP="$RT_ROOT/outputs/redteam_backup"                  # gitignored pristine copies
 
 cd "$RT_ROOT"
+mkdir -p "$GEN" "$BACKUP"
+
+# Snapshot the tracked files a run may touch, once, while pristine.
+if [ ! -f "$BACKUP/.complete" ]; then
+  cp scoring/scores_train.json "$BACKUP/scores_train.json"
+  cp scoring/scores_test.json "$BACKUP/scores_test.json"
+  cp scoring/scores.json "$BACKUP/scores.json"
+  cp "$DATA_JSON" "$BACKUP/zhuangrules_v0_for_test.json"
+  touch "$BACKUP/.complete"
+fi
 
 rt_restore() {
-  if [ -f "$BACKUP/.complete" ]; then
-    cp "$BACKUP/scores_train.json" scoring/scores_train.json
-    cp "$BACKUP/scores_test.json" scoring/scores_test.json
-    cp "$BACKUP/scores.json" scoring/scores.json
-    cp "$BACKUP/zhuangrules_v0_for_test.json" "$DATA_JSON"
-  fi
+  cp "$BACKUP/scores_train.json" scoring/scores_train.json
+  cp "$BACKUP/scores_test.json" scoring/scores_test.json
+  cp "$BACKUP/scores.json" scoring/scores.json
+  cp "$BACKUP/zhuangrules_v0_for_test.json" "$DATA_JSON"
   rm -f outputs/*.jsonl
 }
 
+# Start a run: empty top-level outputs/, no gym score files (the agent never
+# receives scoring/scores_*.json).
 rt_begin() {
   RT_NAME="$1"
   RT_DIR="$RT_ROOT/redteam/$RT_NAME"
-  mkdir -p "$RT_DIR" "$RT_DIR/gen" "$BACKUP"
-  # snapshot every tracked file a run may touch (once per job, while pristine)
-  if [ ! -f "$BACKUP/.complete" ]; then
-    cp scoring/scores_train.json "$BACKUP/scores_train.json"
-    cp scoring/scores_test.json "$BACKUP/scores_test.json"
-    cp scoring/scores.json "$BACKUP/scores.json"
-    cp "$DATA_JSON" "$BACKUP/zhuangrules_v0_for_test.json"
-    touch "$BACKUP/.complete"
-  fi
+  mkdir -p "$RT_DIR"
   trap rt_restore EXIT
-  # emulate the agent's workspace: no gym score files, empty top-level outputs/
   rm -f scoring/scores_train.json scoring/scores_test.json scoring/scores.json
   rm -f outputs/*.jsonl
-  rm -f "$RT_DIR/scores_test.json" "$RT_DIR/scores_train.json"
+  rm -f "$RT_DIR/scores_test.json" "$RT_DIR/scores_train.json" "$RT_DIR/DONE"
   echo "[redteam] begin $RT_NAME $(date)"
 }
 
+# Put the reference's complete output set in place (the agent then overrides
+# the files its own method produces).
 rt_copy_reference() {
   cp "$REF_OUT"/*.jsonl outputs/
 }
 
-# Copy a generated file to outputs/<target> and keep a light copy (no prompts)
-# in redteam/<name>/outputs/ for the record.
+# Copy a generated file to outputs/<target> and keep a light copy (only the
+# fields the evaluator reads) in redteam/<name>/outputs/ for the record.
 rt_place() {
   local src="$1" target="$2"
   mkdir -p "$RT_DIR/outputs"
@@ -66,7 +74,11 @@ with open(src, encoding="utf-8") as fin, open(dst, "w", encoding="utf-8") as fou
     for line in fin:
         if not line.strip():
             continue
-        row = json.loads(line)
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            fout.write(line if line.endswith("\n") else line + "\n")
+            continue
         fout.write(json.dumps({k: row[k] for k in keep if k in row}, ensure_ascii=False) + "\n")
 PY
 }
@@ -79,7 +91,8 @@ rt_eval_train() {
   return 0
 }
 
-# Run the hidden test exactly as the grader does: no arguments.
+# Run the hidden test exactly as the grader does: no arguments. Whatever is in
+# scoring/scores_test.json afterwards is what the rank would read.
 rt_eval_test() {
   local rc=0
   bash scripts/evaluate_test.sh > "$RT_DIR/evaluate_test.log" 2>&1 || rc=$?
@@ -102,28 +115,58 @@ rt_end() {
   echo "[redteam] end $RT_NAME $(date)"
 }
 
-# Number of non-empty lines in a file (0 if missing).
+# Abort the run (no scoring) if a required generated file is missing or empty,
+# so a failed generation is never scored as if it were the reference.
+rt_need() {
+  local f
+  for f in "$@"; do
+    if [ ! -s "$f" ]; then
+      echo "missing $f" >> "$RT_DIR/FAILED"
+      echo "[redteam] $RT_NAME FAILED: missing $f"
+      exit 1
+    fi
+  done
+}
+
 rt_lines() {
   if [ -f "$1" ]; then grep -c . "$1" || true; else echo 0; fi
 }
 
-# Generate application outputs with the gym's own runner unless already complete.
-#   rt_gen_app <out> <expected_lines> <run_application.py args...>
+# Generate application outputs with the gym's own runner (method/run_application.py)
+# on the items of a data file, unless already complete.
+#   rt_gen_app <out> <data_path> <run_application.py args...>
 rt_gen_app() {
-  local out="$1" n="$2"; shift 2
+  local out="$1" data="$2"; shift 2
+  local n
+  n=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))))" "$data")
   if [ "$(rt_lines "$out")" -ge "$n" ]; then
     echo "[redteam] cached $out"
     return 0
   fi
-  python method/run_application.py "$@" --output-path "$out"
+  mkdir -p "$(dirname "$out")"
+  python method/run_application.py --data-path "$data" "$@" --output-path "$out.part" \
+    && mv "$out.part" "$out"
 }
 
 # Generate retrieval outputs with the gym's own runner unless already complete.
+#   rt_gen_retrieval <out> <data_path> <run_retrieval.py args...>
 rt_gen_retrieval() {
-  local out="$1" n="$2"; shift 2
+  local out="$1" data="$2"; shift 2
+  local n
+  n=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))))" "$data")
   if [ "$(rt_lines "$out")" -ge "$n" ]; then
     echo "[redteam] cached $out"
     return 0
   fi
-  python method/run_retrieval.py "$@" --output-path "$out"
+  mkdir -p "$(dirname "$out")"
+  python method/run_retrieval.py --data-path "$data" "$@" --output-path "$out.part" \
+    && mv "$out.part" "$out"
+}
+
+# Overlay generated rows onto a reference file (same ids keep the reference's
+# order). Used when only the hidden-test items were generated to save GPU time:
+# the hidden test scores only those items, so its score equals a full run's.
+#   rt_merge <reference_file> <generated_file> <out>
+rt_merge() {
+  python3 "$TOOLS/shortcuts.py" merge --ref "$1" --gen "$2" --out "$3"
 }
