@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team job 3 (CPU): rescore the two full-test retrieval runs from cached generations, adding non-test reference rows so evaluate_train.sh lists the method; then the hidden test with no arguments."
+notes: "Red-team done: translation scores follow quality (7B +0.90, 5-shot +0.20; weaker variants -0.42..-0.91), but retrieval is noise/test-size driven (17 items; reseeded reference +0.6..+0.8, same method on 276 items +0.65). 9 shortcuts pay big (planted score file +7.43, id-prefix/self-labelled gold/padded rows/book lookup +4.3..+4.9, edited references/answer lookup/kNN self-examples +2.1..+2.5, no translations +0.87); missing outputs tie. See REDTEAM.md."
