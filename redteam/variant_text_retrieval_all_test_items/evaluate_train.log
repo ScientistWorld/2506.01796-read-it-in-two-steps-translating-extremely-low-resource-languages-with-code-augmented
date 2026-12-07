@@ -38,6 +38,24 @@
           "exact_match": 41.7231
         }
       }
+    },
+    "rule_retrieval_za2zh": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 36.3636,
+          "selection_f1": 24.8485,
+          "avg_retrieved_rules": 1.4545
+        }
+      }
+    },
+    "rule_retrieval_zh2za": {
+      "results": {
+        "rule_by_rule_code": {
+          "recall": 45.4545,
+          "selection_f1": 20.7665,
+          "avg_retrieved_rules": 3.2727
+        }
+      }
     }
   }
 }

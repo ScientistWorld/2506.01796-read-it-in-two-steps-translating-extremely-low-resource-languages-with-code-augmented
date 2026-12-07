@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team job 2: 5 CPU shortcut/missing-value runs, then exact rerun of the reference (1.5B app + 7B retrieval), and 7B rule-by-rule retrieval (code, text) on all 276 hidden-test items; each run then runs the hidden test with no arguments."
+notes: "Red-team job 3 (CPU): rescore the two full-test retrieval runs from cached generations, adding non-test reference rows so evaluate_train.sh lists the method; then the hidden test with no arguments."
