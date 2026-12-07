@@ -3,8 +3,7 @@
 All six experiments are scored on sentences of grammar rules whose example
 sentences are not published, so a method cannot have seen a worked example of
 the rule it is tested on. Each test sentence is used in one experiment and one
-direction only, and a rule that is named in the gold-rule experiments is tested
-in one direction only.
+direction only, and each test rule is tested in one direction only.
 
 ## rule_application_za2zh
 

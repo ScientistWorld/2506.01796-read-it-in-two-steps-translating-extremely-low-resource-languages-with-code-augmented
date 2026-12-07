@@ -79,7 +79,7 @@ def score(case: str, outdir: Path, env: dict | None = None) -> dict:
 def honest_cases() -> dict[str, Path]:
     cases: dict[str, Path] = {}
     cases["reference"] = fresh("reference")
-    for v in ("qwen14b", "qwen1p5b", "rerun7b", "ensemble"):
+    for v in ("qwen14b", "qwen1p5b", "rerun7b", "ensemble", "argmax_fallback"):
         vd = VAR / v
         if not vd.is_dir():
             continue

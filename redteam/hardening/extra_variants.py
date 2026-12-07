@@ -10,18 +10,24 @@
    new split no application rule appears in both directions, so the trick has no
    example to use (checked here and asserted by eval/test/build_split.py).
 
-2. ``transductive``: the same idea for the end-to-end task on the new split
-   (left open, measured): retrieval rules are not named, so a method first selects
-   rules for every test sentence of both directions and then uses other-direction
-   test sentences that share a selected rule, with its own translations of them,
-   as 2 pseudo-parallel examples.
+2. ``transductive``: the same idea for the end-to-end task: retrieval rules are
+   not named, so a method first selects rules for every test sentence of both
+   directions and then uses other test sentences (either direction, never the
+   item itself) that share a selected rule, with its own translations of them,
+   as 2 pseudo-parallel examples. On the previous split (retrieval rules shown in
+   both directions) this paid; it is re-measured on the final split.
 
 3. ``ensemble`` (honest same-scale variant): rule selection = rules judged relevant
    by both the code-rule and the text-rule RULE-BY-RULE runs (code-rule selection
    if the intersection is empty), then the code-rule end-to-end translation with
    that selection.
 
-Outputs: outputs/variants/ensemble/, outputs/hardening_extra/{leak_old_split,transductive}/
+4. ``argmax_fallback`` (honest same-scale variant): the code-rule RULE-BY-RULE
+   selection, but a sentence for which no rule was judged relevant gets the one
+   rule with the largest yes-minus-no logit margin at the answer position; then
+   the code-rule end-to-end translation with that selection.
+
+Outputs: outputs/variants/{ensemble,argmax_fallback}/, outputs/hardening_extra/{leak_old_split,transductive}/
 and redteam/hardening/results/extra_old_split.json.
 """
 
@@ -140,12 +146,16 @@ def transductive(gen: rm.Generator) -> None:
         for k, it in enumerate(items[d]):
             mine = set(sel[d].get(it["id"], []))
             cands = []
-            for x in items[o]:
-                theirs = set(sel[o].get(x["id"], []))
-                if mine & theirs:
-                    cands.append((-len(mine & theirs) / (len(mine) * len(theirs)), x["id"], x))
+            for dd in (o, d):
+                for x in items[dd]:
+                    if x["id"] == it["id"]:
+                        continue
+                    theirs = set(sel[dd].get(x["id"], []))
+                    if mine & theirs:
+                        cands.append((-len(mine & theirs) / (len(mine) * len(theirs)), x["id"], dd, x))
             cands.sort(key=lambda c: (c[0], c[1]))
-            exs = [{SRC[o]: x[SRC[o]], TGT[o]: ev.post_process(ref[o].get(x["id"], ""), TGT[o])} for _, _, x in cands[:2]]
+            exs = [{SRC[dd]: x[SRC[dd]], TGT[dd]: ev.post_process(ref[dd].get(x["id"], ""), TGT[dd])}
+                   for _, _, dd, x in cands[:2]]
             out_rows.append({"id": it["id"], "pred": ref[d].get(it["id"], "")})
             if exs and mine:
                 selected = [code_by_id[d][rid] for rid in sel[d][it["id"]]]
@@ -176,11 +186,67 @@ def ensemble(gen: rm.Generator) -> None:
                         vdir / f"retrieval_{d}_rule_by_rule_code.jsonl")
 
 
+def yes_margin(gen: rm.Generator, prompts: list[str], bs: int = 8) -> list[float]:
+    """logit('是') - logit('否') at the first answer position (greedy decoding's first choice)."""
+    tok = gen.tok
+    yes = tok.encode("是", add_special_tokens=False)
+    no = tok.encode("否", add_special_tokens=False)
+    assert len(yes) == 1 and len(no) == 1, (yes, no)
+    texts = [gen.chat(p) for p in prompts]
+    out: list[float] = []
+    for k in range(0, len(texts), bs):
+        enc = tok(texts[k:k + bs], return_tensors="pt", padding=True).to(gen.model.device)
+        with rm.torch.inference_mode():
+            try:
+                logits = gen.model(**enc, logits_to_keep=1).logits[:, -1, :].float()
+            except TypeError:
+                logits = gen.model(**enc).logits[:, -1, :].float()
+        out += (logits[:, yes[0]] - logits[:, no[0]]).tolist()
+    return out
+
+
+def argmax_fallback(gen: rm.Generator) -> None:
+    vdir = OUT / "variants" / "argmax_fallback"
+    inv = load(PUBLIC / "inventories.json")["test"]
+    stats = {}
+    for d in DIRS:
+        code_path = PUBLIC / f"code_rules4retrieval_{d}.json"
+        rule_list = load(code_path)
+        rule_index = {r["rule_id"]: i for i, r in enumerate(rule_list)}
+        args = rm.Ns(use_code=True, grammar_path=str(PUBLIC / "rules.json"), code_grammar_path=str(code_path))
+        builder = rm.RETRIEVAL_BUILDERS[d]
+        items = {it["id"]: it for it in load(PUBLIC / f"test_retrieval_{d}.json")}
+        rs = rows(OUT / f"retrieval_{d}_rule_by_rule_code.jsonl")
+        empty = [r["id"] for r in rs
+                 if r["id"] in items and not [x for x in r["retrieved_rule_ids"] if x in inv]]
+        prompts, keys = [], []
+        for i in empty:
+            for rid in inv:
+                prompts.append(builder([items[i]], args, rule_index[rid]))
+                keys.append((i, rid))
+        best: dict[str, tuple[str, float]] = {}
+        for (i, rid), m in zip(keys, yes_margin(gen, prompts) if prompts else []):
+            if i not in best or m > best[i][1]:
+                best[i] = (rid, m)
+        out = []
+        for r in rs:
+            ids = [best[r["id"]][0]] if r["id"] in best else r["retrieved_rule_ids"]
+            out.append({"id": r["id"], "split": r["split"], "query": r["query"], "retrieved_rule_ids": ids})
+        write(vdir / f"retrieval_{d}_rule_by_rule_code.jsonl", out)
+        a = rm.argparse.Namespace(data_dir=PUBLIC, splits=["test"], batch_size=32, max_new_tokens=96)
+        rm.run_pipeline(gen, d, "retrieved_code_rule", vdir / f"pipeline_{d}_rule_by_rule_code_to_code_rule.jsonl", a,
+                        vdir / f"retrieval_{d}_rule_by_rule_code.jsonl")
+        stats[d] = {"empty_selections_filled": len(best), "test_items": len(items)}
+    (RESULTS / "extra_argmax_fallback_stats.json").write_text(json.dumps(stats, indent=1) + "\n")
+
+
 def main() -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     gen = rm.Generator(str(MODEL), 32)
     ensemble(gen)
     print("[extra] ensemble done", flush=True)
+    argmax_fallback(gen)
+    print("[extra] argmax fallback done", flush=True)
     transductive(gen)
     print("[extra] transductive done", flush=True)
     if (OLD / "answers.json").exists():

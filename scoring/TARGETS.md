@@ -1,9 +1,10 @@
 # Evaluation Targets
 
-All targets are scored on hidden sentences of the 87 test rules (107–119
-sentences per experiment, disjoint across experiments; application on 22 rules
-per direction, each application rule in one direction only; retrieval and
-end-to-end on the other 43 rules) by `scripts/evaluate_test.sh`; the
+All targets are scored on hidden sentences of the 87 test rules (107–120
+sentences per experiment, disjoint across experiments; every test rule in one
+direction only: application on 22 rules per direction, retrieval and
+end-to-end on 22 (za2zh) and 21 (zh2za) of the other 43 rules, selected from
+all 43) by `scripts/evaluate_test.sh`; the
 same metrics on the 140 visible train sentences come from
 `scripts/evaluate_train.sh`. File names and scoring rules:
 `briefing/evaluation.md`. Reference model scale: Qwen2.5-7B-Instruct (the

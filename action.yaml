@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening check: application rules split by direction (regenerate application outputs), reference + baselines rescored, 14B/1.5B/7B-rerun variants, extra audit cases (ensemble, transductive examples, previous-split leak), hidden-test audit harness."
+notes: "Hardening round 2: retrieval rules split by direction (closes transductive cross-direction examples, +0.23 in round 1). Regenerate retrieval + end-to-end for reference/baselines/14B/1.5B/7B-rerun, extra cases (ensemble, argmax-fallback variant, transductive after-fix, previous-split leak), hidden-test audit."
