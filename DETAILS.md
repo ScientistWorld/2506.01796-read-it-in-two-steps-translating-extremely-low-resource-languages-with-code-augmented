@@ -33,33 +33,55 @@ application.
 
 # Problem
 
-Translate between Zhuang and Chinese in an extremely low-resource setting where
-no supervised training corpus is assumed. Each test item provides a source
-sentence and a sentence-level bilingual lexicon; the workspace also provides a
-small grammar-resource collection and example material.
+Translate between Zhuang (an extremely low-resource language) and Chinese when
+no parallel training corpus exists. What is available is a small grammar book:
+109 atomic grammar rules written in Chinese (each also given in a code-like
+form, in two versions), a bilingual lexicon covering the words of each sentence,
+and, for some rules, a handful of example sentences.
 
-The reusable task is to produce translations for the released ZHUANGRULES
-examples. A method may use the grammar resources, lexicon, and examples under
-`data/`, but evaluation reads only the generated JSONL outputs.
+Every sentence to translate was chosen so that translating it correctly needs
+one specific grammar rule (word order, an affix, a particle, ...). The lexicon
+removes most of the vocabulary problem, so what remains is grammar: knowing
+which rule a sentence needs, and applying it.
 
-## Research Question
+## What a method sees
 
-Can a general language model use limited linguistic resources to translate an
-extremely low-resource language more accurately than it can with lexical
-information alone?
+Everything under `data/zhuangrules_public/` (see `data/README.md`):
 
-## Why It Matters
+- all 109 rules; 22 *train rules* come with all their example sentences and
+  translations (`train.json`, 140 sentences); the other 87 *test rules* publish
+  no example sentence at all (44 of them are used for the application test
+  inputs, 43 for the retrieval test inputs, see `split` in `rules.json`);
+- test inputs, each a source sentence plus its lexicon, under opaque ids:
+  - `test_application_<dir>.json`: the required rule is given (`rule_id`);
+  - `test_retrieval_<dir>.json`: the rule is not given. These sentences are
+    used both for selecting the rule and for translating with no rule given.
 
-Most languages do not have enough parallel data for conventional machine
-translation training. A good solution would make existing dictionaries,
-grammars, and small example sets useful for translation without requiring a new
-large corpus.
+`<dir>` is `za2zh` (Zhuang to Chinese) or `zh2za` (Chinese to Zhuang). Every
+test sentence belongs to a test rule, appears in exactly one test file, and its
+translation (and, for the retrieval files, its rule) is hidden. No sentence of a
+retrieval rule is labelled with its rule anywhere. The candidate rules of a
+sentence are listed in `inventories.json`: the 43 retrieval rules for test
+sentences; for train sentences, the 22 train rules plus 21 application rules as
+distractors (same size).
 
-## Success Criteria
+## Research question
 
-A successful system should produce higher-quality translations in both
-directions and, when it performs grammar selection, should identify relevant
-grammar entries without simply selecting the whole resource for every sentence.
+Can a general language model use a grammar book, written for humans, to
+translate an extremely low-resource language better than it can with the
+lexicon alone, and can it find the rules a sentence needs on its own?
+
+## Why it matters
+
+Most of the world's languages have dictionaries and descriptive grammars but no
+parallel corpus. Making grammar books usable by language models would bring
+translation to languages that conventional machine translation cannot serve.
+
+## Success criteria
+
+Better translations in both directions, both when the required rule is given
+and when it must be found in the book, and rule selection that finds the
+required rule without selecting large parts of the book for every sentence.
 
 ---
 
@@ -71,89 +93,136 @@ The paper decomposes grammar-book translation into two stages:
 2. Apply the selected rule or rules in an LLM prompt to generate the
    translation.
 
-## Key Contribution
+## Key contribution
 
-The key contribution is representing grammar rules as code-like Python
-pseudocode. Each code rule contains a short description and a function body that
-spells out the procedural steps for applying the rule during translation.
+Grammar rules are represented as code-like Python pseudocode. Each code rule
+holds the rule text and a function body that spells out the procedural steps
+(one version for checking whether a rule applies, one for applying it).
 
 ## Approach
 
-For rule retrieval, the paper compares full-book prompting with a
-RULE-BY-RULE strategy. The latter asks the model to judge each candidate rule's
-relevance to a test sentence independently, reducing the context length and
-turning retrieval into repeated binary decisions.
+**Retrieval (RULE-BY-RULE).** For each candidate rule, the model receives one
+rule (textual, or textual plus the retrieval-version code) and one sentence with
+its lexicon, and answers yes/no. The selected set is every rule answered "yes".
+The baseline FULL-BOOK prompt and BM25 over rule texts are the paper's
+comparisons; the gym runs BM25 top-1/top-5.
 
-For rule application, the model receives the test sentence, a bilingual
-lexicon, optional parallel examples, and either no grammar rule, a textual
-grammar rule, or a code-format grammar rule. It then greedily decodes the
-translation. The proposed best-practice pipeline converts grammar entries to
-code, performs rule-by-rule retrieval over the code entries, and applies the
-retrieved code rules during translation.
+**Application.** The model receives the sentence, its lexicon and either no
+rule, the textual rule, or the code rule, and greedily decodes the translation
+(zero-shot: the paper's Gold Textual/Code Rule rows).
 
-This workspace uses the authors' released ZHUANGRULES repository under
-`method/ZhuangRules` and wraps its prompt builders in
-`method/run_application.py` and `method/run_retrieval.py` for local model
-inference. `scripts/pipeline.sh` runs the end-to-end setting by applying the
-rules selected in retrieval output files.
+**End to end.** The rules selected by retrieval are put into the translation
+prompt (textual rules after textual retrieval, code rules after code
+retrieval). Baselines: the whole textual book in the prompt (no retrieval) and
+no rule.
 
-## Main Claims
+## Implementation in this workspace
 
-The primary claim is that code-format grammar rules improve translation quality
-when the relevant rule is supplied. A second claim is that code-format rules and
-rule-by-rule retrieval improve the rule-selection bottleneck. Together these
-support the end-to-end claim that grammar books are more useful when rules are
-selected and represented procedurally.
+`method/run_method.py` wraps the authors' released prompt builders
+(`method/ZhuangRules/src/`) for local inference with Qwen2.5-7B-Instruct:
+greedy decoding with the upstream repetition penalty 1.05, prompts batched with
+left padding, one rule and one sentence per retrieval prompt (the upstream
+default). `scripts/reproduce.sh` runs every reference and baseline output for
+train and test items in one model load, then the BM25 baselines and both
+evaluators. `scripts/method.sh` runs the proposed method only.
+
+## Main claims
+
+Code-format rules improve rule application when the relevant rule is supplied,
+and code-format rules with rule-by-rule judgement improve rule retrieval.
+Together they improve end-to-end translation over prompting with the whole
+grammar book.
 
 ---
 
 # Evaluation
 
-Evaluation reads method outputs from an outputs directory and writes
-`scoring/scores.json`. It does not import from `method/`, so future methods can
-be scored as long as they write the same JSONL formats.
+The evaluators read method outputs only; they never import `method/` and never
+read any label, score or flag a method writes.
 
-Application rows must contain at least `id` and `pred`. Retrieval rows must
-contain at least `id` and `retrieved_rule_ids`. The evaluator loads references
-and gold grammar-rule ids independently from `data/`; any `gold` or
-`gold_rule_id` fields in method outputs are ignored and kept only for
-backward-compatible artifact readability.
+## Output files
+
+Write JSONL files at the top level of `outputs/`:
+
+| file | experiment | required row fields |
+|---|---|---|
+| `application_<dir>_<method>.jsonl` | `rule_application_<dir>` | `id`, `pred` (translation string) |
+| `retrieval_<dir>_<method>.jsonl` | `rule_retrieval_<dir>` | `id`, `retrieved_rule_ids` (list of rule ids) |
+| `pipeline_<dir>_<method>.jsonl` | `end_to_end_pipeline_<dir>` | `id`, `pred` |
+
+`<dir>` is `za2zh` or `zh2za`; `<method>` is any name made of letters, digits,
+`_`, `.`, `-`. Every such file is scored as one method. The ranked row of each
+experiment (the proposed-method slot) is
+
+- `rule_application_<dir>`: `gold_code_rule`
+- `rule_retrieval_<dir>`: `rule_by_rule_code`
+- `end_to_end_pipeline_<dir>`: `rule_by_rule_code_to_code_rule`
+
+so a new method writes `application_<dir>_gold_code_rule.jsonl`,
+`retrieval_<dir>_rule_by_rule_code.jsonl` and
+`pipeline_<dir>_rule_by_rule_code_to_code_rule.jsonl` (the names are slot
+labels, not a requirement on how the outputs are produced). Other files (for
+example baselines) are reported but not ranked.
+
+One file may hold train and test rows together; each evaluator scores only its
+own item ids and ignores the others.
+
+- Application rows: items of `train.json` (train) and of
+  `test_application_<dir>.json` (test).
+- Retrieval and pipeline rows: items of `train.json` (train) and of
+  `test_retrieval_<dir>.json` (test).
+
+## Scoring rules
+
+- Each experiment is scored on a fixed item set. An item with no row counts as
+  an empty translation or an empty rule selection.
+- Rows whose id is not in the item set are ignored.
+- An unreadable file, a line that is not a JSON object, or the same id twice
+  fails that method for that experiment: it gets the worst value of every
+  metric (0 for quality metrics; the inventory size for
+  `avg_retrieved_rules`).
+- The ranked row of every experiment is always written; if its file is
+  missing or fails, it gets the worst values.
+- Selected rule ids outside the candidate inventory are ignored; duplicates are
+  counted once. Inventories (43 rules each): `data/zhuangrules_public/inventories.json`
+  (`train` for train items, `test` for test items).
+- Translations are normalised (first line; for Zhuang the first Latin-script
+  span; trailing period removed) and cut to at most
+  `2 * len(reference) + 10` characters before scoring.
 
 ## Metrics
 
-Translation quality is measured with corpus BLEU and chrF++ averaged by
-grammar-rule group. Higher values are better.
+Translation (`rule_application_*`, `end_to_end_pipeline_*`): corpus chrF++
+(`sacrebleu`, word order 2, lowercased), corpus BLEU (Chinese tokenizer for
+Chinese output) and exact match, each computed per grammar rule and averaged
+over rules. Higher is better.
 
-Grammar selection is measured with recall, the percentage of examples whose
-gold grammar entry appears in the retrieved set. The evaluator also reports the
-average number of retrieved rules. Higher recall is better; for a fixed recall,
-fewer retrieved rules is better because selecting too many rules weakens the
-selection constraint.
+Rule selection (`rule_retrieval_*`):
 
-## Baselines and Targets
+- `recall`: percentage of sentences whose required rule is selected;
+- `selection_f1`: per sentence 0 on a miss and `2 / (1 + k)` on a hit with
+  `k` selected rules, averaged (percent);
+- `avg_retrieved_rules`: average number of selected inventory rules (lower is
+  better at fixed recall).
 
-`scoring/reference.json` contains the paper's reported numbers for the
-translation-quality settings, grammar-selection settings, and optional
-end-to-end settings. `scoring/TARGETS.md` defines the currently claimed score
-surface. The reproduced scores may use smaller local models, but should
-preserve experiment names when the protocol matches and should document
-model-scale deviations.
-
-## Evaluation Protocol
-
-Run:
+## Commands
 
 ```bash
-bash scripts/evaluate.sh <outputs-dir>
+bash scripts/evaluate_train.sh     # visible train items  -> scoring/scores_train.json
+bash scripts/evaluate.sh           # same scorer          -> scoring/scores.json
 ```
 
-The script scans for application files named like
-`za2zh_code_rule.jsonl`, retrieval files named like
-`retrieval_za2zh_code.jsonl`, and, when present, optional pipeline files named
-like `pipeline_za2zh_code.jsonl`. It computes all available metrics and writes
-the standard score file. These names are artifact interface labels; future
-methods may produce them by any internal procedure that satisfies the required
-row fields.
+The hidden test (`scripts/evaluate_test.sh`, no arguments) applies the same
+rules to the hidden test items and writes `scoring/scores_test.json`. It
+deletes any existing `scoring/scores_test.json` first.
+
+## Reference numbers
+
+`scoring/reference.json` holds the paper's reported numbers. The application and
+retrieval rows are the paper's Qwen-2.5-7B numbers (the gym's scale); the
+end-to-end rows exist only for Qwen-2.5-72B in the paper, so the gym's values
+are expected to be lower. Rows whose names start with `_` are paper numbers at
+another scale, kept for reference.
 
 ---
 
@@ -779,6 +848,72 @@ row fields.
 - **Milestone**: `core_claim_plus` | **Status**: error
 - **Working time**: 3m | **GPU**: 0.0h
 - **Jobs**: 9 total (8 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-19 22:45] - core_claim
+- Implemented and ran the paper's prompt-based rule application with no-rule,
+  textual-rule, and code-rule conditions on released ZHUANGRULES examples.
+- Implemented and ran RULE-BY-RULE retrieval with text and code rules.
+- Added the missing end-to-end retrieved-rule application pipeline for the
+  paper's Table 6 setting and prepared a job to regenerate those scores.
+
+### [2026-06-19 22:52] - core_claim
+- Audited the continued workspace against the current files and outputs.
+- Confirmed `scoring/scores.json` contains the validated core application and
+  retrieval experiments, including benefit metrics and retrieval constraints.
+- Aligned `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, `PROGRESS.md`, and
+  `CHECKLIST.md` with the current scored surface; the end-to-end pipeline is
+  implemented but remains an optional unscored extension.
+
+### [2026-06-19 23:08] - core_claim_plus
+- Re-audited the implementation, evaluator, scripts, and documentation from the
+  current worktree.
+- Restored `core_claim_plus`: code-format grammar rules improve translation in
+  both directions, and code-format rule-by-rule retrieval improves recall in
+  both directions while reporting retrieved-rule count as a constraint.
+- Made optional end-to-end pipeline execution opt-in so default reproduction
+  scripts regenerate the current validated score surface.
+
+### [2026-06-19 23:32] - core_claim_plus
+- Hardened evaluation so labels are loaded from `data/`, not from method
+  output artifacts.
+- Prepared a GPU job to run the implemented end-to-end retrieved-rule
+  translation pipeline and regenerate train/test scores. Milestone remains
+  `core_claim_plus` until those job results are available.
+
+### [2026-06-19 23:37] - core_claim_plus
+- Completed final verification of folder structure, scoring, train/test
+  wiring, method-agnostic documentation, and download URL reachability.
+- Kept `core_claim_plus`: the scored surface covers rule application and rule
+  retrieval in both directions; the optional end-to-end pipeline remains
+  implemented but unscored.
+
+### [2026-06-19 23:40] - core_claim_plus
+- Added `exact_match` and `selection_f1` to the main evaluator so
+  `scoring/scores.json` matches the metric contract already used by the
+  train/test evaluators.
+- Prepared a GPU validation job to run the implemented retrieved-rule
+  application pipeline from existing retrieval artifacts, then regenerate all
+  score files inside the reproducible container.
+
+### [2026-06-19 23:55] - core_claim_plus
+- Completed final verification of method/problem separation, scoring
+  coefficients, train/test wiring, download portability, and root cleanliness.
+- Backfilled the newly declared auxiliary metrics into `scoring/scores.json`
+  from existing method artifacts and confirmed `python validate.py --compare`
+  passes.
+- Kept `core_claim_plus`: the gym validates rule application and rule
+  retrieval in both directions; optional end-to-end pipeline scoring remains a
+  documented extension.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: error
+- **Working time**: 44m | **GPU**: 1.1h
+- **Jobs**: 10 total (9 completed, 1 failed)
 
 <details>
 <summary>Progress Log</summary>
