@@ -51,7 +51,10 @@ Everything under `data/zhuangrules_public/` (see `data/README.md`):
 - all 109 rules; 22 *train rules* come with all their example sentences and
   translations (`train.json`, 140 sentences); the other 87 *test rules* publish
   no example sentence at all (44 of them are used for the application test
-  inputs, 43 for the retrieval test inputs, see `split` in `rules.json`);
+  inputs, 43 for the retrieval test inputs, see `split` in `rules.json`).
+  Each test rule is tested in one direction only (application: 22 rules per
+  direction; retrieval: 22 za2zh, 21 zh2za), so no sentence of a test rule is
+  shown in the other direction;
 - test inputs, each a source sentence plus its lexicon, under opaque ids:
   - `test_application_<dir>.json`: the required rule is given (`rule_id`);
   - `test_retrieval_<dir>.json`: the rule is not given. These sentences are
@@ -914,6 +917,72 @@ another scale, kept for reference.
 - **Milestone**: `core_claim_plus` | **Status**: error
 - **Working time**: 44m | **GPU**: 1.1h
 - **Jobs**: 10 total (9 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-19 22:45] - core_claim
+- Implemented and ran the paper's prompt-based rule application with no-rule,
+  textual-rule, and code-rule conditions on released ZHUANGRULES examples.
+- Implemented and ran RULE-BY-RULE retrieval with text and code rules.
+- Added the missing end-to-end retrieved-rule application pipeline for the
+  paper's Table 6 setting and prepared a job to regenerate those scores.
+
+### [2026-06-19 22:52] - core_claim
+- Audited the continued workspace against the current files and outputs.
+- Confirmed `scoring/scores.json` contains the validated core application and
+  retrieval experiments, including benefit metrics and retrieval constraints.
+- Aligned `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, `PROGRESS.md`, and
+  `CHECKLIST.md` with the current scored surface; the end-to-end pipeline is
+  implemented but remains an optional unscored extension.
+
+### [2026-06-19 23:08] - core_claim_plus
+- Re-audited the implementation, evaluator, scripts, and documentation from the
+  current worktree.
+- Restored `core_claim_plus`: code-format grammar rules improve translation in
+  both directions, and code-format rule-by-rule retrieval improves recall in
+  both directions while reporting retrieved-rule count as a constraint.
+- Made optional end-to-end pipeline execution opt-in so default reproduction
+  scripts regenerate the current validated score surface.
+
+### [2026-06-19 23:32] - core_claim_plus
+- Hardened evaluation so labels are loaded from `data/`, not from method
+  output artifacts.
+- Prepared a GPU job to run the implemented end-to-end retrieved-rule
+  translation pipeline and regenerate train/test scores. Milestone remains
+  `core_claim_plus` until those job results are available.
+
+### [2026-06-19 23:37] - core_claim_plus
+- Completed final verification of folder structure, scoring, train/test
+  wiring, method-agnostic documentation, and download URL reachability.
+- Kept `core_claim_plus`: the scored surface covers rule application and rule
+  retrieval in both directions; the optional end-to-end pipeline remains
+  implemented but unscored.
+
+### [2026-06-19 23:40] - core_claim_plus
+- Added `exact_match` and `selection_f1` to the main evaluator so
+  `scoring/scores.json` matches the metric contract already used by the
+  train/test evaluators.
+- Prepared a GPU validation job to run the implemented retrieved-rule
+  application pipeline from existing retrieval artifacts, then regenerate all
+  score files inside the reproducible container.
+
+### [2026-06-19 23:55] - core_claim_plus
+- Completed final verification of method/problem separation, scoring
+  coefficients, train/test wiring, download portability, and root cleanliness.
+- Backfilled the newly declared auxiliary metrics into `scoring/scores.json`
+  from existing method artifacts and confirmed `python validate.py --compare`
+  passes.
+- Kept `core_claim_plus`: the gym validates rule application and rule
+  retrieval in both directions; optional end-to-end pipeline scoring remains a
+  documented extension.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: error
+- **Working time**: 24m | **GPU**: 1.9h
+- **Jobs**: 12 total (11 completed, 1 failed)
 
 <details>
 <summary>Progress Log</summary>
