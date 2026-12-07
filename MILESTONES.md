@@ -59,3 +59,13 @@
 - Kept `core_claim_plus`: the gym validates rule application and rule
   retrieval in both directions; optional end-to-end pipeline scoring remains a
   documented extension.
+
+### [2026-12-07] - core_claim_plus (hardening)
+- Rebuilt the hidden test: rule-level split, test answers only in `eval/test/`, opaque
+  ids, every test rule in one direction only; fixed-item evaluator with worst values for
+  missing or failed outputs.
+- Reference restored to the paper's settings: Qwen2.5-7B for every step, zero-shot
+  gold-rule application, RULE-BY-RULE retrieval one rule and one sentence per prompt on
+  every hidden item; end-to-end pipeline (Table 6) now scored.
+- Code > text > no rule holds in both directions for application, retrieval recall and
+  end-to-end translation. Audit, shortcut scores and remaining limits: `HARDENING.md`.

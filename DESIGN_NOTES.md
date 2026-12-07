@@ -1,5 +1,10 @@
 # Train/Test Evaluation Design Notes
 
+> **Superseded (iteration 11 hardening).** This file describes an earlier state of the gym
+> (Qwen2.5-1.5B translation, 32-item retrieval slice, `data/zhuangrules_release`). The current
+> gym, its split, evaluator, reference settings and audit are described in `HARDENING.md`,
+> `briefing/` and `scoring/`.
+
 ## Checks Performed
 
 - Reviewed `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script calls `eval/train/` and writes `scoring/scores_train.json`; the test script calls `eval/test/` and writes `scoring/scores_test.json`.

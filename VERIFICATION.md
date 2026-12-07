@@ -1,5 +1,10 @@
 # Verification Report
 
+> **Superseded (iteration 11 hardening).** This file describes an earlier state of the gym
+> (Qwen2.5-1.5B translation, 32-item retrieval slice, `data/zhuangrules_release`). The current
+> gym, its split, evaluator, reference settings and audit are described in `HARDENING.md`,
+> `briefing/` and `scoring/`.
+
 ## Initial Assessment
 
 The workspace claimed `core_claim_plus` and contains a working implementation

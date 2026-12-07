@@ -227,7 +227,7 @@
       }
     },
     "end_to_end_pipeline_za2zh": {
-      "description": "End-to-end translation, Zhuang to Chinese, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct on hidden sentences of 22 (za2zh) / 21 (zh2za) rules, each test rule in one direction only, selecting from a 43-rule inventory, so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
+      "description": "End-to-end translation with no rule given: select rules from the grammar book, then translate (Zhuang to Chinese; paper Table 6). The paper reports this table for Qwen-2.5-72B only, so its numbers are kept under '_paper_qwen72b_*' keys (not on the gym's scale); the proposed row repeats the paper's 72B value only because a proposed row needs a paper number, and the gym's 7B values are expected to be lower. The gym runs Qwen2.5-7B-Instruct on hidden sentences of 22 (za2zh) / 21 (zh2za) rules, each test rule in one direction only, selecting from a 43-rule inventory. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
       "weight": 0.2,
       "primary_metric": "chrf++",
       "metrics": {
@@ -252,15 +252,25 @@
           "type": "baseline"
         },
         "no_retrieval_text_rule": {
-          "type": "baseline",
-          "chrf++": 42.6
+          "type": "baseline"
         },
         "rule_by_rule_text_to_text_rule": {
-          "type": "baseline",
-          "chrf++": 46.8
+          "type": "baseline"
         },
         "rule_by_rule_code_to_code_rule": {
           "type": "proposed",
+          "chrf++": 55.7
+        },
+        "_paper_qwen72b_no_retrieval_text_rule": {
+          "type": "baseline",
+          "chrf++": 42.6
+        },
+        "_paper_qwen72b_rule_by_rule_text_to_text_rule": {
+          "type": "baseline",
+          "chrf++": 46.8
+        },
+        "_paper_qwen72b_rule_by_rule_code_to_code_rule": {
+          "type": "baseline",
           "chrf++": 55.7
         },
         "_paper_qwen72b_full_book_to_code_rule": {
@@ -274,7 +284,7 @@
       }
     },
     "end_to_end_pipeline_zh2za": {
-      "description": "End-to-end translation, Chinese to Zhuang, with no rule given: select rules from the grammar book, then translate (paper Table 6). The paper reports Qwen-2.5-72B only (these values); the gym runs Qwen2.5-7B-Instruct on hidden sentences of 22 (za2zh) / 21 (zh2za) rules, each test rule in one direction only, selecting from a 43-rule inventory, so lower values are expected. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
+      "description": "End-to-end translation with no rule given: select rules from the grammar book, then translate (Chinese to Zhuang; paper Table 6). The paper reports this table for Qwen-2.5-72B only, so its numbers are kept under '_paper_qwen72b_*' keys (not on the gym's scale); the proposed row repeats the paper's 72B value only because a proposed row needs a paper number, and the gym's 7B values are expected to be lower. The gym runs Qwen2.5-7B-Instruct on hidden sentences of 22 (za2zh) / 21 (zh2za) rules, each test rule in one direction only, selecting from a 43-rule inventory. 'no_retrieval_text_rule' is the paper's 'w/o Retrieval + Text Rule' (whole book in the prompt); 'no_rule' (lexicon only) has no Table 6 value.",
       "weight": 0.2,
       "primary_metric": "chrf++",
       "metrics": {
@@ -299,15 +309,25 @@
           "type": "baseline"
         },
         "no_retrieval_text_rule": {
-          "type": "baseline",
-          "chrf++": 64.2
+          "type": "baseline"
         },
         "rule_by_rule_text_to_text_rule": {
-          "type": "baseline",
-          "chrf++": 69.9
+          "type": "baseline"
         },
         "rule_by_rule_code_to_code_rule": {
           "type": "proposed",
+          "chrf++": 74.3
+        },
+        "_paper_qwen72b_no_retrieval_text_rule": {
+          "type": "baseline",
+          "chrf++": 64.2
+        },
+        "_paper_qwen72b_rule_by_rule_text_to_text_rule": {
+          "type": "baseline",
+          "chrf++": 69.9
+        },
+        "_paper_qwen72b_rule_by_rule_code_to_code_rule": {
+          "type": "baseline",
           "chrf++": 74.3
         },
         "_paper_qwen72b_full_book_to_code_rule": {
