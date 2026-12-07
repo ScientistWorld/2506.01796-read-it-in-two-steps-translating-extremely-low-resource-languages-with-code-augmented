@@ -4,19 +4,19 @@
     "rule_application_za2zh": {
       "results": {
         "gold_code_rule": {
-          "bleu": 59.9296,
-          "chrf++": 58.2284,
-          "exact_match": 45.7774
+          "bleu": 57.9642,
+          "chrf++": 55.8522,
+          "exact_match": 41.6108
         },
         "gold_text_rule": {
-          "bleu": 43.3212,
-          "chrf++": 44.3088,
+          "bleu": 43.337,
+          "chrf++": 44.2187,
           "exact_match": 28.5245
         },
         "no_rule": {
-          "bleu": 28.2372,
-          "chrf++": 26.8416,
-          "exact_match": 10.7955
+          "bleu": 27.1142,
+          "chrf++": 25.9065,
+          "exact_match": 9.4697
         }
       }
     },
@@ -71,19 +71,19 @@
     "rule_application_zh2za": {
       "results": {
         "gold_code_rule": {
-          "bleu": 56.3028,
-          "chrf++": 79.3508,
+          "bleu": 56.5861,
+          "chrf++": 79.3247,
           "exact_match": 43.9196
         },
         "gold_text_rule": {
-          "bleu": 38.4473,
-          "chrf++": 69.1916,
+          "bleu": 38.9324,
+          "chrf++": 69.4381,
           "exact_match": 26.3041
         },
         "no_rule": {
-          "bleu": 16.0247,
-          "chrf++": 42.9926,
-          "exact_match": 2.3106
+          "bleu": 15.971,
+          "chrf++": 43.0475,
+          "exact_match": 2.6136
         }
       }
     },

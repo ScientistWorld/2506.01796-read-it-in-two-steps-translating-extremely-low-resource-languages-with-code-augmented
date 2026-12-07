@@ -1,0 +1,41 @@
+{
+ "rule_application_za2zh": {
+  "items_with_examples": 108,
+  "items": 108,
+  "reference": {
+   "bleu": 48.1763,
+   "chrf++": 45.1337,
+   "exact_match": 25.1136
+  },
+  "gold_text_rule": {
+   "bleu": 40.9494,
+   "chrf++": 38.218,
+   "exact_match": 18.1061
+  },
+  "leak": {
+   "bleu": 58.1786,
+   "chrf++": 54.4527,
+   "exact_match": 37.8788
+  }
+ },
+ "rule_application_zh2za": {
+  "items_with_examples": 107,
+  "items": 107,
+  "reference": {
+   "bleu": 51.4525,
+   "chrf++": 73.67,
+   "exact_match": 28.0303
+  },
+  "gold_text_rule": {
+   "bleu": 32.9628,
+   "chrf++": 61.2799,
+   "exact_match": 10.2273
+  },
+  "leak": {
+   "bleu": 64.4112,
+   "chrf++": 82.3301,
+   "exact_match": 54.3939
+  }
+ },
+ "new_split_shared_application_rules": 0
+}

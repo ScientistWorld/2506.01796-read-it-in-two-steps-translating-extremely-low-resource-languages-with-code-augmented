@@ -4,19 +4,19 @@
     "rule_application_za2zh": {
       "results": {
         "gold_code_rule": {
-          "bleu": 48.1763,
-          "chrf++": 45.1337,
-          "exact_match": 25.1136
+          "bleu": 45.1622,
+          "chrf++": 43.6765,
+          "exact_match": 26.1364
         },
         "gold_text_rule": {
-          "bleu": 40.9494,
-          "chrf++": 38.218,
-          "exact_match": 18.1061
+          "bleu": 33.6671,
+          "chrf++": 35.1947,
+          "exact_match": 18.6364
         },
         "no_rule": {
-          "bleu": 32.6411,
-          "chrf++": 26.6322,
-          "exact_match": 8.3333
+          "bleu": 29.6501,
+          "chrf++": 26.9237,
+          "exact_match": 12.6515
         }
       }
     },
@@ -71,19 +71,19 @@
     "rule_application_zh2za": {
       "results": {
         "gold_code_rule": {
-          "bleu": 51.4525,
-          "chrf++": 73.67,
-          "exact_match": 28.0303
+          "bleu": 51.7782,
+          "chrf++": 77.8736,
+          "exact_match": 33.84
         },
         "gold_text_rule": {
-          "bleu": 32.9628,
-          "chrf++": 61.2799,
-          "exact_match": 10.2273
+          "bleu": 36.4908,
+          "chrf++": 65.6552,
+          "exact_match": 15.0384
         },
         "no_rule": {
-          "bleu": 21.9018,
-          "chrf++": 44.7778,
-          "exact_match": 4.5455
+          "bleu": 24.1641,
+          "chrf++": 50.6066,
+          "exact_match": 8.3333
         }
       }
     },
@@ -138,7 +138,7 @@
   },
   "diagnostics": {
     "rule_application_za2zh": {
-      "n_items": 108,
+      "n_items": 107,
       "methods": {
         "gold_code_rule": "ok",
         "gold_text_rule": "ok",
@@ -164,7 +164,7 @@
       }
     },
     "rule_application_zh2za": {
-      "n_items": 107,
+      "n_items": 108,
       "methods": {
         "gold_code_rule": "ok",
         "gold_text_rule": "ok",
